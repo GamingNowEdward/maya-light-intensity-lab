@@ -1,0 +1,78 @@
+{
+  "schema": "maya_light_lab_redshift_normalized_v1",
+  "variants": {
+    "redshift_normalize_true": {
+      "description": "RedshiftPhysicalLight with normalize=True explicitly enabled (not the fresh-node default).",
+      "constants": {
+        "g_redshift_normalized": 0.0036126438455627834,
+        "arnold_per_redshift_normalized": 1.000093578058513,
+        "redshift_normalized_per_arnold": 0.9999064306975208,
+        "redshift_normalized_per_vray": 4.00653478741319,
+        "vray_per_redshift_normalized": 0.2495922419397356
+      },
+      "fit_quality": {
+        "through_origin_max_abs_rel_error": 0.00010615539654213245,
+        "through_origin_rms_rel_error": 4.472478959088514e-05,
+        "free_law_intensity_exponent": 0.9999844375368836,
+        "free_law_intensity_exponent_stderr": 1.2227937886886249e-05,
+        "free_law_rms_ln_residual": 3.390304268142938e-05,
+        "free_law_max_abs_rel_residual": 7.0638256994493e-05,
+        "free_law_exposure_coefficient": 0.6931387761182229,
+        "free_law_exposure_coefficient_stderr": 8.475760670357345e-06,
+        "free_law_implied_exposure_base": 1.9999831911871897
+      },
+      "size_probe": {
+        "probes": [
+          {
+            "case_id": "size_redshift_s0.50",
+            "intensity": 100.0,
+            "exposure": 0.0,
+            "light_scale": 0.5,
+            "native_effective": 100.0,
+            "measured_mean_luma": 0.374202452900827,
+            "predicted_unit_scale_mean_luma": 0.36126438455627835,
+            "ratio_to_unit_scale_prediction": 1.0358132960170978
+          },
+          {
+            "case_id": "size_redshift_s2.00",
+            "intensity": 100.0,
+            "exposure": 0.0,
+            "light_scale": 2.0,
+            "native_effective": 100.0,
+            "measured_mean_luma": 0.3177329873754929,
+            "predicted_unit_scale_mean_luma": 0.36126438455627835,
+            "ratio_to_unit_scale_prediction": 0.8795026605397243
+          }
+        ],
+        "ratio_to_unit_scale_prediction": [
+          1.0358132960170978,
+          0.8795026605397243
+        ],
+        "brightness_scale_exponent": -0.11800206776738166
+      }
+    }
+  },
+  "calibration_fit": {
+    "free_law": {
+      "renderer": "redshift",
+      "n": 9,
+      "c0": -5.623239227450212,
+      "intensity_exponent": 0.9999844375368836,
+      "intensity_exponent_stderr": 1.2227937886886249e-05,
+      "rms_ln_residual": 3.390304268142938e-05,
+      "max_abs_rel_residual": 7.0638256994493e-05,
+      "mean_abs_rel_residual": 2.649920984759074e-05,
+      "exposure_coefficient": 0.6931387761182229,
+      "exposure_coefficient_stderr": 8.475760670357345e-06,
+      "implied_exposure_base": 1.9999831911871897,
+      "expected_exposure_coefficient_ln2": 0.6931471805599453
+    },
+    "through_origin": {
+      "g": 0.0036126438455627834,
+      "n": 9,
+      "max_abs_rel_error": 0.00010615539654213245,
+      "mean_abs_rel_error": 3.2704440444608835e-05,
+      "rms_rel_error": 4.472478959088514e-05
+    }
+  }
+}

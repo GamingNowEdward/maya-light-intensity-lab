@@ -1,0 +1,93 @@
+{
+  "schema": "maya_light_lab_size_probe_v1",
+  "description": "Primary calibration: measured brightness ratio relative to unit-scale prediction when uniformly scaling the light transform (area scales with scale^2).",
+  "renderers": {
+    "arnold": {
+      "probes": [
+        {
+          "case_id": "size_arnold_s0.50",
+          "intensity": 128.0,
+          "exposure": 0.0,
+          "light_scale": 0.5,
+          "native_effective": 128.0,
+          "measured_mean_luma": 0.4789091041266147,
+          "predicted_unit_scale_mean_luma": 0.4623751440637502,
+          "ratio_to_unit_scale_prediction": 1.0357587562288704
+        },
+        {
+          "case_id": "size_arnold_s2.00",
+          "intensity": 128.0,
+          "exposure": 0.0,
+          "light_scale": 2.0,
+          "native_effective": 128.0,
+          "measured_mean_luma": 0.40669902661420565,
+          "predicted_unit_scale_mean_luma": 0.4623751440637502,
+          "ratio_to_unit_scale_prediction": 0.8795866988865038
+        }
+      ],
+      "ratio_to_unit_scale_prediction": [
+        1.0357587562288704,
+        0.8795866988865038
+      ],
+      "brightness_scale_exponent": -0.11789516188837187
+    },
+    "redshift": {
+      "probes": [
+        {
+          "case_id": "size_redshift_s0.50",
+          "intensity": 100.0,
+          "exposure": 0.0,
+          "light_scale": 0.5,
+          "native_effective": 100.0,
+          "measured_mean_luma": 0.374202452900827,
+          "predicted_unit_scale_mean_luma": 1.4450575397736247,
+          "ratio_to_unit_scale_prediction": 0.25895332372678226
+        },
+        {
+          "case_id": "size_redshift_s2.00",
+          "intensity": 100.0,
+          "exposure": 0.0,
+          "light_scale": 2.0,
+          "native_effective": 100.0,
+          "measured_mean_luma": 5.083821694409089,
+          "predicted_unit_scale_mean_luma": 1.4450575397736247,
+          "ratio_to_unit_scale_prediction": 3.5180756160100684
+        }
+      ],
+      "ratio_to_unit_scale_prediction": [
+        0.25895332372678226,
+        3.5180756160100684
+      ],
+      "brightness_scale_exponent": 1.8820112553910135
+    },
+    "vray": {
+      "probes": [
+        {
+          "case_id": "size_vray_s0.50",
+          "intensity": 30.0,
+          "exposure": 0.0,
+          "light_scale": 0.5,
+          "native_effective": 30.0,
+          "measured_mean_luma": 0.11242902694743862,
+          "predicted_unit_scale_mean_luma": 0.43422549725344367,
+          "ratio_to_unit_scale_prediction": 0.2589185288716875
+        },
+        {
+          "case_id": "size_vray_s2.00",
+          "intensity": 30.0,
+          "exposure": 0.0,
+          "light_scale": 2.0,
+          "native_effective": 30.0,
+          "measured_mean_luma": 1.527402755021285,
+          "predicted_unit_scale_mean_luma": 0.43422549725344367,
+          "ratio_to_unit_scale_prediction": 3.5175335503842797
+        }
+      ],
+      "ratio_to_unit_scale_prediction": [
+        0.2589185288716875,
+        3.5175335503842797
+      ],
+      "brightness_scale_exponent": 1.8819970335122458
+    }
+  }
+}

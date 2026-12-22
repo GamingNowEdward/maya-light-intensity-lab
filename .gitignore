@@ -1,0 +1,17 @@
+# Local run artifacts (renders, logs, isolated Maya profiles, temporary scenes)
+/outputs/
+
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

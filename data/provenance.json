@@ -1,0 +1,633 @@
+{
+  "schema": "maya_light_lab_provenance_v2",
+  "runs": {
+    "calibration": {
+      "run_relpath": "outputs/calibration_primary",
+      "phase": "calibration",
+      "redshift_normalize": false,
+      "resolution": [
+        256,
+        256
+      ],
+      "scene_profiles": [
+        "lab"
+      ],
+      "started_utc": "2026-12-20T10:42:35Z",
+      "finished_utc": "2026-12-20T10:46:52Z",
+      "elapsed_sec": 256.435,
+      "case_count": 32,
+      "renderers": {
+        "arnold": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "mtoa",
+            "loaded": true,
+            "version": "5.5.6.2",
+            "file": "C:/Program Files/Autodesk/Arnold/maya2024/plug-ins/mtoa.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/arnold.ma",
+          "scene_sha256": "46ed37588b4a0fb45cba4388e2c7ea1451ed6ba794ce64bc2b0a5dc1c3e988cc",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "cal_arnold_i032_e-02",
+            "cal_arnold_i032_e+00",
+            "cal_arnold_i032_e+02",
+            "cal_arnold_i128_e-02",
+            "cal_arnold_i128_e+00",
+            "cal_arnold_i128_e+02",
+            "cal_arnold_i512_e-02",
+            "cal_arnold_i512_e+00",
+            "cal_arnold_i512_e+02",
+            "size_arnold_s0.50",
+            "size_arnold_s2.00"
+          ]
+        },
+        "redshift": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "redshift4maya",
+            "loaded": true,
+            "version": "2027.1.0",
+            "file": "C:/Program Files/Maxon Redshift 2027/Plugins/Maya/2024/nt-x86-64/redshift4maya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/redshift.ma",
+          "scene_sha256": "c2ef60abdf283efc18b9a4bba87d37d3ae6ba49936591d71b0d6e02cdbd9385b",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "cal_redshift_i010_e-02",
+            "cal_redshift_i010_e+00",
+            "cal_redshift_i010_e+02",
+            "cal_redshift_i040_e-02",
+            "cal_redshift_i040_e+00",
+            "cal_redshift_i040_e+02",
+            "cal_redshift_i160_e-02",
+            "cal_redshift_i160_e+00",
+            "cal_redshift_i160_e+02",
+            "size_redshift_s0.50",
+            "size_redshift_s2.00"
+          ]
+        },
+        "vray": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "vrayformaya",
+            "loaded": true,
+            "version": "7",
+            "file": "C:/Program Files/Chaos/V-Ray/Maya 2024 for x64/maya_vray/plug-ins/vrayformaya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/vray.ma",
+          "scene_sha256": "9bcd83a1968e1073d45f4a9136ae23c8bcbfd8151da2261a3afd24173fc186c4",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "cal_vray_i02.50",
+            "cal_vray_i05.00",
+            "cal_vray_i10.00",
+            "cal_vray_i20.00",
+            "cal_vray_i40.00",
+            "cal_vray_i80.00",
+            "cal_vray_i160.00",
+            "cal_vray_i320.00",
+            "size_vray_s0.50",
+            "size_vray_s2.00"
+          ]
+        }
+      },
+      "processes": {
+        "build_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 11.185,
+          "watermark_license_hits": []
+        },
+        "render_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 24.612,
+          "watermark_license_hits": []
+        },
+        "build_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 12.551,
+          "watermark_license_hits": []
+        },
+        "render_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 165.082,
+          "watermark_license_hits": []
+        },
+        "build_vray": {
+          "returncode": 0,
+          "elapsed_sec": 17.207,
+          "watermark_license_hits": []
+        },
+        "render_vray": {
+          "returncode": 0,
+          "elapsed_sec": 20.327,
+          "watermark_license_hits": []
+        }
+      }
+    },
+    "validation": {
+      "run_relpath": "outputs/validation_primary",
+      "phase": "validation",
+      "redshift_normalize": false,
+      "resolution": [
+        256,
+        256
+      ],
+      "scene_profiles": [
+        "lab"
+      ],
+      "started_utc": "2026-12-20T10:47:23Z",
+      "finished_utc": "2026-12-20T10:50:48Z",
+      "elapsed_sec": 205.801,
+      "case_count": 20,
+      "renderers": {
+        "arnold": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "mtoa",
+            "loaded": true,
+            "version": "5.5.6.2",
+            "file": "C:/Program Files/Autodesk/Arnold/maya2024/plug-ins/mtoa.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/arnold.ma",
+          "scene_sha256": "234c36d5345571eaee228248c0e96a0b1e7081a3437ff6079448ae072a7fdbae",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "val_v012_arnold_exposure",
+            "val_v012_arnold_fixed_i4",
+            "val_v048_arnold_exposure",
+            "val_v048_arnold_fixed_i4",
+            "val_v192_arnold_exposure",
+            "val_v192_arnold_fixed_i4",
+            "val_v768_arnold_exposure",
+            "val_v768_arnold_fixed_i4"
+          ]
+        },
+        "redshift": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "redshift4maya",
+            "loaded": true,
+            "version": "2027.1.0",
+            "file": "C:/Program Files/Maxon Redshift 2027/Plugins/Maya/2024/nt-x86-64/redshift4maya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/redshift.ma",
+          "scene_sha256": "d8aad231e44561d7486bacf5a813fb906d35d3f115513cbc03eed0327ae8d80b",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "val_v012_redshift_exposure",
+            "val_v012_redshift_fixed_i4",
+            "val_v048_redshift_exposure",
+            "val_v048_redshift_fixed_i4",
+            "val_v192_redshift_exposure",
+            "val_v192_redshift_fixed_i4",
+            "val_v768_redshift_exposure",
+            "val_v768_redshift_fixed_i4"
+          ]
+        },
+        "vray": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "vrayformaya",
+            "loaded": true,
+            "version": "7",
+            "file": "C:/Program Files/Chaos/V-Ray/Maya 2024 for x64/maya_vray/plug-ins/vrayformaya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false
+          },
+          "scene_relpath": "scenes/vray.ma",
+          "scene_sha256": "80445816805292b811566d038f690a1946672c45fe2ff80a2a7eff3266f4a6c1",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "val_v012_vray_intensity",
+            "val_v048_vray_intensity",
+            "val_v192_vray_intensity",
+            "val_v768_vray_intensity"
+          ]
+        }
+      },
+      "processes": {
+        "build_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 11.351,
+          "watermark_license_hits": []
+        },
+        "render_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 22.712,
+          "watermark_license_hits": []
+        },
+        "build_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 12.616,
+          "watermark_license_hits": []
+        },
+        "render_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 120.152,
+          "watermark_license_hits": []
+        },
+        "build_vray": {
+          "returncode": 0,
+          "elapsed_sec": 17.173,
+          "watermark_license_hits": []
+        },
+        "render_vray": {
+          "returncode": 0,
+          "elapsed_sec": 17.842,
+          "watermark_license_hits": []
+        }
+      }
+    },
+    "redshift_normalized_calibration": {
+      "run_relpath": "outputs/calibration_redshift_normalized",
+      "phase": "calibration_redshift_normalized",
+      "redshift_normalize": true,
+      "resolution": [
+        256,
+        256
+      ],
+      "scene_profiles": [
+        "lab"
+      ],
+      "started_utc": "2026-12-20T10:51:01Z",
+      "finished_utc": "2026-12-20T10:54:01Z",
+      "elapsed_sec": 179.668,
+      "case_count": 11,
+      "renderers": {
+        "redshift": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "redshift4maya",
+            "loaded": true,
+            "version": "2027.1.0",
+            "file": "C:/Program Files/Maxon Redshift 2027/Plugins/Maya/2024/nt-x86-64/redshift4maya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": true
+          },
+          "scene_relpath": "scenes/redshift.ma",
+          "scene_sha256": "26a3f1ebddcac4bcd999afd99863b3e680332de3e8c853c934328ab9485c60c8",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "cal_redshift_i010_e-02",
+            "cal_redshift_i010_e+00",
+            "cal_redshift_i010_e+02",
+            "cal_redshift_i040_e-02",
+            "cal_redshift_i040_e+00",
+            "cal_redshift_i040_e+02",
+            "cal_redshift_i160_e-02",
+            "cal_redshift_i160_e+00",
+            "cal_redshift_i160_e+02",
+            "size_redshift_s0.50",
+            "size_redshift_s2.00"
+          ]
+        }
+      },
+      "processes": {
+        "build_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 12.724,
+          "watermark_license_hits": []
+        },
+        "render_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 165.01,
+          "watermark_license_hits": []
+        }
+      }
+    },
+    "real_size_validation": {
+      "run_relpath": "outputs/real_size_primary",
+      "phase": "real_size",
+      "redshift_normalize": false,
+      "resolution": [
+        256,
+        256
+      ],
+      "scene_profiles": [
+        "real_cm"
+      ],
+      "started_utc": "2026-12-20T14:40:24Z",
+      "finished_utc": "2026-12-20T14:43:56Z",
+      "elapsed_sec": 212.021,
+      "case_count": 24,
+      "renderers": {
+        "arnold": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "mtoa",
+            "loaded": true,
+            "version": "5.5.6.2",
+            "file": "C:/Program Files/Autodesk/Arnold/maya2024/plug-ins/mtoa.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false,
+            "scene_profile": "real_cm"
+          },
+          "scene_relpath": "scenes/arnold.ma",
+          "scene_sha256": "80d07f7ef9c4616774b307466d4a47db966f63f585ea48f9ac7776700f947844",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "real_arnold_sq2p5",
+            "real_arnold_sq5",
+            "real_arnold_sq10",
+            "real_arnold_sq20",
+            "real_arnold_rect10x2p5",
+            "real_arnold_rect2p5x10",
+            "real_arnold_rect20x5",
+            "real_arnold_rect5x20"
+          ]
+        },
+        "redshift": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "redshift4maya",
+            "loaded": true,
+            "version": "2027.1.0",
+            "file": "C:/Program Files/Maxon Redshift 2027/Plugins/Maya/2024/nt-x86-64/redshift4maya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false,
+            "scene_profile": "real_cm"
+          },
+          "scene_relpath": "scenes/redshift.ma",
+          "scene_sha256": "73aea14ad773f030b173a224b32e0fd45e1552d662fcfd491b78228e88c7dedd",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "real_redshift_sq2p5",
+            "real_redshift_sq5",
+            "real_redshift_sq10",
+            "real_redshift_sq20",
+            "real_redshift_rect10x2p5",
+            "real_redshift_rect2p5x10",
+            "real_redshift_rect20x5",
+            "real_redshift_rect5x20"
+          ]
+        },
+        "vray": {
+          "maya_version": "2024",
+          "maya_api_version": 20240200,
+          "plugin": {
+            "name": "vrayformaya",
+            "loaded": true,
+            "version": "7",
+            "file": "C:/Program Files/Chaos/V-Ray/Maya 2024 for x64/maya_vray/plug-ins/vrayformaya.mll"
+          },
+          "ocio_config": "Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio",
+          "color_management": {
+            "cmEnabled": true,
+            "renderingSpaceName": "ACEScg",
+            "displayName": "sRGB - Display",
+            "viewTransformName": "ACES 1.0 - SDR Video (sRGB - Display)",
+            "inputSpaceNames_has_ACEScg": true
+          },
+          "camera_shape": "lab_orthoShape1",
+          "resolution": {
+            "width": 256,
+            "height": 256
+          },
+          "light_shape": "|areaLight|areaLightShape",
+          "options": {
+            "redshift_normalize": false,
+            "scene_profile": "real_cm"
+          },
+          "scene_relpath": "scenes/vray.ma",
+          "scene_sha256": "58b8a9d2d4e731f156515367042660f03987319240966e79fd320f7f71807034",
+          "renderer_settings_missing_optional": [],
+          "case_ids": [
+            "real_vray_sq2p5",
+            "real_vray_sq5",
+            "real_vray_sq10",
+            "real_vray_sq20",
+            "real_vray_rect10x2p5",
+            "real_vray_rect2p5x10",
+            "real_vray_rect20x5",
+            "real_vray_rect5x20"
+          ]
+        }
+      },
+      "processes": {
+        "build_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 11.576,
+          "watermark_license_hits": []
+        },
+        "render_arnold": {
+          "returncode": 0,
+          "elapsed_sec": 21.443,
+          "watermark_license_hits": []
+        },
+        "build_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 12.943,
+          "watermark_license_hits": []
+        },
+        "render_redshift": {
+          "returncode": 0,
+          "elapsed_sec": 124.779,
+          "watermark_license_hits": []
+        },
+        "build_vray": {
+          "returncode": 0,
+          "elapsed_sec": 17.41,
+          "watermark_license_hits": []
+        },
+        "render_vray": {
+          "returncode": 0,
+          "elapsed_sec": 19.262,
+          "watermark_license_hits": []
+        }
+      }
+    }
+  },
+  "lookdev_scene_test": {
+    "run_relpath": "outputs/lookdev_scene_test_final",
+    "source_scene": "F:\\iCloudDrive\\Work\\lookDev\\scenes\\lookDev_v01_1_ARN.mb",
+    "status": "ok",
+    "elapsed_sec": 164.099,
+    "processes": {
+      "build_arnold": {
+        "returncode": 0,
+        "elapsed_sec": 22.765,
+        "watermark_license_hits": []
+      },
+      "render_arnold": {
+        "returncode": 0,
+        "elapsed_sec": 34.259,
+        "watermark_license_hits": []
+      },
+      "build_redshift": {
+        "returncode": 0,
+        "elapsed_sec": 28.113,
+        "watermark_license_hits": []
+      },
+      "render_redshift": {
+        "returncode": 0,
+        "elapsed_sec": 31.44,
+        "watermark_license_hits": []
+      },
+      "build_vray": {
+        "returncode": 0,
+        "elapsed_sec": 22.64,
+        "watermark_license_hits": []
+      },
+      "render_vray": {
+        "returncode": 0,
+        "elapsed_sec": 22.97,
+        "watermark_license_hits": []
+      }
+    }
+  }
+}

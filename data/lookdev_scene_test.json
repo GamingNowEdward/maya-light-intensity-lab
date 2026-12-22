@@ -1,0 +1,384 @@
+{
+  "schema": "maya_light_lab_lookdev_scene_test_v1",
+  "source_scene": "F:\\iCloudDrive\\Work\\lookDev\\scenes\\lookDev_v01_1_ARN.mb",
+  "note": "Derived copy only: source scene never modified. Light textures disconnected/set white, dome removed, mesh materials replaced by pure diffuse gray 0.5, three 50x50 cm aiAreaLight transforms preserved. Arnold source exposures shifted by -2 stops for Redshift headroom; Redshift/V-Ray target lights converted with area_cm2=2500 per light.",
+  "exposure_shift": -2.0,
+  "resolution": [
+    500,
+    400
+  ],
+  "renderers": {
+    "arnold": {
+      "mean_luma": 0.1673822607088182,
+      "mean_rgb": [
+        0.1673822607088182,
+        0.1673822607088182,
+        0.1673822607088182
+      ],
+      "min_rgb": 0.020099187269806862,
+      "max_rgb": 2.1853561401367188,
+      "center_mean_luma": 0.03042309781468282,
+      "patch_cell_means": [
+        0.49557097133877687,
+        0.803916914419271,
+        0.9801537523868028,
+        0.7945498613363597,
+        0.48179493643017485,
+        0.029264089724048974,
+        0.03257224076217972,
+        0.03097421198990196,
+        0.028158102025277913,
+        0.024844916273839772,
+        0.027668395318323748,
+        0.031587518637068566,
+        0.030589912579394876,
+        0.027480989545816556,
+        0.023705551207531244,
+        0.037265787491807714,
+        0.042438697041478006,
+        0.03058495041076094,
+        0.027813645982416348,
+        0.023588346851523966,
+        0.044452540264232086,
+        0.05438076121592894,
+        0.02993041350878775,
+        0.02783517741691321,
+        0.023433833561837675
+      ],
+      "lights_converted": [
+        {
+          "name": "lgt_fill",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 14.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 14.0
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 14.0,
+            "normalize": true,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "aiSamples": 4
+          }
+        },
+        {
+          "name": "lgt_key",
+          "area_cm2": 2499.999999999999,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 15.5,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 15.5
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 15.5,
+            "normalize": true,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "aiSamples": 4
+          }
+        },
+        {
+          "name": "lgt_rim",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 19.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 19.0
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 19.0,
+            "normalize": true,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "aiSamples": 4
+          }
+        }
+      ],
+      "watermark_license_hits": []
+    },
+    "redshift": {
+      "mean_luma": 0.1674318317190245,
+      "mean_rgb": [
+        0.16742715683751738,
+        0.16743367813104765,
+        0.1674273071473744
+      ],
+      "min_rgb": 0.019813528284430504,
+      "max_rgb": 2.2455012798309326,
+      "center_mean_luma": 0.030432606832204556,
+      "patch_cell_means": [
+        0.49563503542168,
+        0.8039418618814335,
+        0.9806389023350566,
+        0.7947959623305847,
+        0.4818372625322951,
+        0.029273310743500095,
+        0.032575831743156564,
+        0.03100273380213039,
+        0.028202997545576373,
+        0.02488721157542466,
+        0.02767718100763613,
+        0.03157470446875649,
+        0.03059124780473074,
+        0.02752347283785896,
+        0.02371741156474999,
+        0.03725960189983273,
+        0.042442778627872005,
+        0.030605038502859352,
+        0.02783168970731751,
+        0.02359222869490394,
+        0.04448277114340826,
+        0.054504774052555036,
+        0.029927569588494404,
+        0.0278363531545333,
+        0.023437860009203063
+      ],
+      "lights_converted": [
+        {
+          "name": "lgt_fill",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 14.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 0.7121526206199588
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 0.7121526002883911,
+            "normalize": false,
+            "lightIntensity": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "areaShape": 0,
+            "areaSamples": 16
+          }
+        },
+        {
+          "name": "lgt_key",
+          "area_cm2": 2499.999999999999,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 15.5,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 2.2121526206199595
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 2.2121527194976807,
+            "normalize": false,
+            "lightIntensity": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "areaShape": 0,
+            "areaSamples": 16
+          }
+        },
+        {
+          "name": "lgt_rim",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 19.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.0,
+            "exposure": 5.712152620619959
+          },
+          "target_readback": {
+            "intensity": 1.0,
+            "exposure": 5.712152481079102,
+            "normalize": false,
+            "lightIntensity": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "areaShape": 0,
+            "areaSamples": 16
+          }
+        }
+      ],
+      "watermark_license_hits": []
+    },
+    "vray": {
+      "mean_luma": 0.1670977230247017,
+      "mean_rgb": [
+        0.1670977230247017,
+        0.1670977230247017,
+        0.1670977230247017
+      ],
+      "min_rgb": 0.01921401545405388,
+      "max_rgb": 2.193676471710205,
+      "center_mean_luma": 0.03035832457246051,
+      "patch_cell_means": [
+        0.49467789171426557,
+        0.8025602911673486,
+        0.9786342412875966,
+        0.7933596861136611,
+        0.4809028696578462,
+        0.02920742405648343,
+        0.03250963232619688,
+        0.030898584458744154,
+        0.028101492869667708,
+        0.024794595728628337,
+        0.027615080561256035,
+        0.03152637466718443,
+        0.030519248923519628,
+        0.02742562186019495,
+        0.023666017040843142,
+        0.03710488802799955,
+        0.042338723805034534,
+        0.03053538381238468,
+        0.027775025157257913,
+        0.023550353252794594,
+        0.044391096918378024,
+        0.05431368275498971,
+        0.029869350884342567,
+        0.027779734313488007,
+        0.023385784257436173
+      ],
+      "lights_converted": [
+        {
+          "name": "lgt_fill",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 14.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 1.6355746628747463,
+            "exposure": 0.0
+          },
+          "target_readback": {
+            "intensityMult": 1.6355746984481812,
+            "uSize": 1.0,
+            "vSize": 1.0,
+            "units": 0,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "lgt_key",
+          "area_cm2": 2499.999999999999,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 15.5,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 4.62610374102254,
+            "exposure": 0.0
+          },
+          "target_readback": {
+            "intensityMult": 4.62610387802124,
+            "uSize": 1.0,
+            "vSize": 1.0,
+            "units": 0,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "lgt_rim",
+          "area_cm2": 2500.0,
+          "source_arnold": {
+            "intensity": 1.0,
+            "exposure": 19.0,
+            "exposure_shift_from_scene": -2.0
+          },
+          "target_requested": {
+            "intensity": 52.33838921199188,
+            "exposure": 0.0
+          },
+          "target_readback": {
+            "intensityMult": 52.3383903503418,
+            "uSize": 1.0,
+            "vSize": 1.0,
+            "units": 0,
+            "color": [
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      ],
+      "watermark_license_hits": []
+    }
+  },
+  "summary": {
+    "mean_luma_overall": 0.16730393848418146,
+    "mean_luma_spread_pct": 0.19970163126459273,
+    "relative_to_overall_mean_pct": {
+      "arnold": 0.046814334047584616,
+      "redshift": 0.07644364860850406,
+      "vray": -0.12325798265607757
+    },
+    "max_patch_relative_spread_pct": 0.43240812670377615,
+    "mean_patch_relative_spread_pct": 0.24578097602816076,
+    "elapsed_sec": 164.095
+  }
+}

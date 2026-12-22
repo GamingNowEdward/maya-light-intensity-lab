@@ -1,0 +1,76 @@
+{
+  "schema": "maya_light_lab_validation_v1",
+  "case_count": 20,
+  "max_abs_rel_error_pct": 0.017046245347424265,
+  "mean_abs_rel_error_pct": 0.0035799790779922807,
+  "groups": {
+    "v012": {
+      "target_arnold_equivalent": 12.0,
+      "case_count": 5,
+      "measured_mean_overall": 0.04334914010975011,
+      "spread_pct_all": 0.005558299740396532,
+      "max_abs_rel_error_pct": 0.0066209289500568785,
+      "mean_abs_rel_error_pct": 0.003392001881091232,
+      "canonical_cases": {
+        "renderers": [
+          "arnold",
+          "redshift",
+          "vray"
+        ],
+        "spread_pct": 0.005558275657543953,
+        "max_abs_rel_error_pct": 0.0066209289500568785
+      }
+    },
+    "v048": {
+      "target_arnold_equivalent": 48.0,
+      "case_count": 5,
+      "measured_mean_overall": 0.1733977026276112,
+      "spread_pct_all": 0.02054841049640046,
+      "max_abs_rel_error_pct": 0.017046245347424265,
+      "mean_abs_rel_error_pct": 0.005451937916510758,
+      "canonical_cases": {
+        "renderers": [
+          "arnold",
+          "redshift",
+          "vray"
+        ],
+        "spread_pct": 0.01661156359798843,
+        "max_abs_rel_error_pct": 0.017046245347424265
+      }
+    },
+    "v192": {
+      "target_arnold_equivalent": 192.0,
+      "case_count": 5,
+      "measured_mean_overall": 0.6935771315778544,
+      "spread_pct_all": 0.006922237283563397,
+      "max_abs_rel_error_pct": 0.006389117554185555,
+      "mean_abs_rel_error_pct": 0.0022917738915079846,
+      "canonical_cases": {
+        "renderers": [
+          "arnold",
+          "redshift",
+          "vray"
+        ],
+        "spread_pct": 0.005470179579726568,
+        "max_abs_rel_error_pct": 0.006389117554185555
+      }
+    },
+    "v768": {
+      "target_arnold_equivalent": 768.0,
+      "case_count": 5,
+      "measured_mean_overall": 2.774314367241914,
+      "spread_pct_all": 0.007863554662651156,
+      "max_abs_rel_error_pct": 0.00562575127387079,
+      "mean_abs_rel_error_pct": 0.003184202622859149,
+      "canonical_cases": {
+        "renderers": [
+          "arnold",
+          "redshift",
+          "vray"
+        ],
+        "spread_pct": 0.005101866387031249,
+        "max_abs_rel_error_pct": 0.00562575127387079
+      }
+    }
+  }
+}

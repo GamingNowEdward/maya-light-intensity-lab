@@ -1,0 +1,87 @@
+{
+  "schema": "maya_light_lab_calibration_fit_v2",
+  "mode": "primary: Arnold normalize=True, Redshift normalize=False (fresh default), V-Ray units=0",
+  "constants": {
+    "g_arnold": 0.0036123058129980483,
+    "g_redshift": 0.014450575397736247,
+    "g_vray": 0.014474183241781456,
+    "arnold_per_redshift": 4.000374316520818,
+    "arnold_per_vray": 4.0069097111599605,
+    "redshift_per_vray": 1.0016336957799554,
+    "redshift_per_arnold": 0.2499766074065074,
+    "vray_per_arnold": 0.24956888776775307,
+    "vray_per_redshift": 0.998368968828786
+  },
+  "per_renderer": {
+    "arnold": {
+      "free_law": {
+        "renderer": "arnold",
+        "n": 9,
+        "c0": -5.623383172747387,
+        "intensity_exponent": 0.9999977284210436,
+        "intensity_exponent_stderr": 3.5107861628091357e-06,
+        "rms_ln_residual": 9.733966121200077e-06,
+        "max_abs_rel_residual": 1.3181491449132388e-05,
+        "mean_abs_rel_residual": 9.166521214496212e-06,
+        "exposure_coefficient": 0.6931442862246477,
+        "exposure_coefficient_stderr": 2.433491530300019e-06,
+        "implied_exposure_base": 1.999994211337782,
+        "expected_exposure_coefficient_ln2": 0.6931471805599453
+      },
+      "through_origin": {
+        "g": 0.0036123058129980483,
+        "n": 9,
+        "max_abs_rel_error": 3.222337771378242e-05,
+        "mean_abs_rel_error": 1.5244483478342715e-05,
+        "rms_rel_error": 1.850234441777028e-05
+      }
+    },
+    "redshift": {
+      "free_law": {
+        "renderer": "redshift",
+        "n": 9,
+        "c0": -4.236967035760305,
+        "intensity_exponent": 0.9999892446316107,
+        "intensity_exponent_stderr": 1.0281275063330843e-05,
+        "rms_ln_residual": 2.8505747290836212e-05,
+        "max_abs_rel_residual": 5.953369870670411e-05,
+        "mean_abs_rel_residual": 2.1557491107524226e-05,
+        "exposure_coefficient": 0.6931421104402605,
+        "exposure_coefficient_stderr": 7.126436822709052e-06,
+        "implied_exposure_base": 1.9999898597863366,
+        "expected_exposure_coefficient_ln2": 0.6931471805599453
+      },
+      "through_origin": {
+        "g": 0.014450575397736247,
+        "n": 9,
+        "max_abs_rel_error": 6.617348039797649e-05,
+        "mean_abs_rel_error": 2.8261701345442493e-05,
+        "rms_rel_error": 3.513907857455624e-05
+      }
+    },
+    "vray": {
+      "free_law": {
+        "renderer": "vray",
+        "n": 8,
+        "c0": -4.2352141049987635,
+        "intensity_exponent": 0.9999682965021064,
+        "intensity_exponent_stderr": 1.4998932981821426e-05,
+        "rms_ln_residual": 5.835003253762353e-05,
+        "max_abs_rel_residual": 0.00011024139803406108,
+        "mean_abs_rel_residual": 4.241025392964781e-05
+      },
+      "through_origin": {
+        "g": 0.014474183241781456,
+        "n": 8,
+        "max_abs_rel_error": 0.0002337607386620282,
+        "mean_abs_rel_error": 7.491729514499194e-05,
+        "rms_rel_error": 0.00010317947651862612
+      }
+    }
+  },
+  "consistency": {
+    "arnold_per_redshift_times_redshift_per_vray": 4.0069097111599605,
+    "arnold_per_vray": 4.0069097111599605,
+    "relative_closure_error": 0.0
+  }
+}

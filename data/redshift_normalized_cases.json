@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cal_redshift_i010_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i010_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i010_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "size_redshift_s0.50",
+    "renderer": "redshift",
+    "role": "size_probe",
+    "intensity": 100.0,
+    "exposure": 0.0,
+    "light_scale": 0.5
+  },
+  {
+    "id": "size_redshift_s2.00",
+    "renderer": "redshift",
+    "role": "size_probe",
+    "intensity": 100.0,
+    "exposure": 0.0,
+    "light_scale": 2.0
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "schema": "maya_light_lab_mapping_v2",
+  "scope": {
+    "light": "1x1 unit white rectangular area light (same transform in all renderers)",
+    "receiver": "4x4 pure diffuse plane, linear albedo 0.5; orthographic camera; direct lighting only",
+    "normalization": "Primary: Arnold aiAreaLight.normalize=True; Redshift RedshiftPhysicalLight.normalize=False (fresh-node default, unitsType=0); V-Ray VRayLightRectShape.units=0 (default/image), shapeType=0 (Rectangle). Secondary variant: Redshift normalize=True in variants.redshift_normalize_true. Area-aware calibration files: data/real_size_validation.json + data/real_size_measurements.csv (rectangular lights 6.25-400 cm^2, aspect 1:1/4:1/1:4, 10x10 cm diffuse card at ~34.4 cm).",
+    "output": "un-tone-mapped 32-bit float linear EXR; measured as mean scene-linear luminance over the full frame",
+    "versions": "Maya 2024 (API 20240200); Arnold 7.4.5.2 / MtoA 5.5.6.2; Redshift 2027.1.0; V-Ray 7 update 4 (7.40.02)"
+  },
+  "formulas": {
+    "native_effective": {
+      "arnold": "J_A = intensity * 2**exposure",
+      "redshift": "J_R = intensity * 2**exposure  (RedshiftPhysicalLight normalize=False, fresh default)",
+      "vray": "J_V = intensity (Maya attribute: intensityMult; no exposure)"
+    },
+    "common_scale": "S = J_A = arnold_per_redshift * area_cm2 * J_R = arnold_per_vray * area_cm2 * J_V (Redshift normalize=False; area_cm2 = rectangular light area in Maya cm^2 relative to the 1x1 cm reference; area_cm2=1 gives the 1x1 constants)",
+    "redshift_normalize_true": "S = J_A = arnold_per_redshift_normalized * J_R when RedshiftPhysicalLight.normalize=True (area-normalized, no area_cm2)",
+    "equal_brightness": [
+      "intensity_A * 2**exposure_A = arnold_per_redshift * area_cm2 * intensity_R * 2**exposure_R  (Redshift normalize=False)",
+      "intensity_A * 2**exposure_A = arnold_per_vray * area_cm2 * intensity_V  (V-Ray units=0)",
+      "intensity_R * 2**exposure_R = redshift_per_vray * intensity_V  (Redshift normalize=False, area_cm2 cancels)",
+      "when Redshift normalize=True: intensity_A * 2**exposure_A = arnold_per_redshift_normalized * intensity_R * 2**exposure_R"
+    ],
+    "area_coefficient": "area_cm2 = light_width_cm * light_height_cm for a rectangular light (Maya default unit cm); relative to the 1x1 cm reference light. Validated on 6.25-400 cm^2 rectangles (aspect 1:1, 4:1, 1:4) in data/real_size_validation.json.",
+    "maya_attribute_names": {
+      "arnold": {
+        "intensity": "intensity",
+        "exposure": "exposure (alias aiExposure)",
+        "node": "aiAreaLight"
+      },
+      "redshift": {
+        "intensity": "intensity",
+        "exposure": "exposure",
+        "node": "RedshiftPhysicalLight",
+        "normalize_default": false
+      },
+      "vray": {
+        "intensity": "intensityMult (alias intensity)",
+        "node": "VRayLightRectShape"
+      }
+    },
+    "split_rule": "For Arnold/Redshift, one effective scale maps to two attributes: default intensity=1 and exposure=log2(J_target); alternatively keep target intensity or exposure and solve the other. V-Ray only accepts intensityMult."
+  },
+  "constants": {
+    "g_arnold": 0.0036123058129980483,
+    "g_redshift": 0.014450575397736247,
+    "g_vray": 0.014474183241781456,
+    "arnold_per_redshift": 4.000374316520818,
+    "arnold_per_vray": 4.0069097111599605,
+    "redshift_per_vray": 1.0016336957799554,
+    "redshift_per_arnold": 0.2499766074065074,
+    "vray_per_arnold": 0.24956888776775307,
+    "vray_per_redshift": 0.998368968828786
+  },
+  "variants": {
+    "redshift_normalize_true": {
+      "description": "RedshiftPhysicalLight with normalize=True explicitly enabled (not the fresh-node default).",
+      "constants": {
+        "g_redshift_normalized": 0.0036126438455627834,
+        "arnold_per_redshift_normalized": 1.000093578058513,
+        "redshift_normalized_per_arnold": 0.9999064306975208,
+        "redshift_normalized_per_vray": 4.00653478741319,
+        "vray_per_redshift_normalized": 0.2495922419397356
+      },
+      "fit_quality": {
+        "through_origin_max_abs_rel_error": 0.00010615539654213245,
+        "through_origin_rms_rel_error": 4.472478959088514e-05,
+        "free_law_intensity_exponent": 0.9999844375368836,
+        "free_law_intensity_exponent_stderr": 1.2227937886886249e-05,
+        "free_law_rms_ln_residual": 3.390304268142938e-05,
+        "free_law_max_abs_rel_residual": 7.0638256994493e-05,
+        "free_law_exposure_coefficient": 0.6931387761182229,
+        "free_law_exposure_coefficient_stderr": 8.475760670357345e-06,
+        "free_law_implied_exposure_base": 1.9999831911871897
+      },
+      "size_probe": {
+        "probes": [
+          {
+            "case_id": "size_redshift_s0.50",
+            "intensity": 100.0,
+            "exposure": 0.0,
+            "light_scale": 0.5,
+            "native_effective": 100.0,
+            "measured_mean_luma": 0.374202452900827,
+            "predicted_unit_scale_mean_luma": 0.36126438455627835,
+            "ratio_to_unit_scale_prediction": 1.0358132960170978
+          },
+          {
+            "case_id": "size_redshift_s2.00",
+            "intensity": 100.0,
+            "exposure": 0.0,
+            "light_scale": 2.0,
+            "native_effective": 100.0,
+            "measured_mean_luma": 0.3177329873754929,
+            "predicted_unit_scale_mean_luma": 0.36126438455627835,
+            "ratio_to_unit_scale_prediction": 0.8795026605397243
+          }
+        ],
+        "ratio_to_unit_scale_prediction": [
+          1.0358132960170978,
+          0.8795026605397243
+        ],
+        "brightness_scale_exponent": -0.11800206776738166
+      }
+    }
+  },
+  "fit_quality": {
+    "arnold": {
+      "through_origin_max_abs_rel_error": 3.222337771378242e-05,
+      "through_origin_rms_rel_error": 1.850234441777028e-05,
+      "free_law_intensity_exponent": 0.9999977284210436,
+      "free_law_intensity_exponent_stderr": 3.5107861628091357e-06,
+      "free_law_rms_ln_residual": 9.733966121200077e-06,
+      "free_law_max_abs_rel_residual": 1.3181491449132388e-05,
+      "free_law_exposure_coefficient": 0.6931442862246477,
+      "free_law_exposure_coefficient_stderr": 2.433491530300019e-06,
+      "free_law_implied_exposure_base": 1.999994211337782
+    },
+    "redshift": {
+      "through_origin_max_abs_rel_error": 6.617348039797649e-05,
+      "through_origin_rms_rel_error": 3.513907857455624e-05,
+      "free_law_intensity_exponent": 0.9999892446316107,
+      "free_law_intensity_exponent_stderr": 1.0281275063330843e-05,
+      "free_law_rms_ln_residual": 2.8505747290836212e-05,
+      "free_law_max_abs_rel_residual": 5.953369870670411e-05,
+      "free_law_exposure_coefficient": 0.6931421104402605,
+      "free_law_exposure_coefficient_stderr": 7.126436822709052e-06,
+      "free_law_implied_exposure_base": 1.9999898597863366
+    },
+    "vray": {
+      "through_origin_max_abs_rel_error": 0.0002337607386620282,
+      "through_origin_rms_rel_error": 0.00010317947651862612,
+      "free_law_intensity_exponent": 0.9999682965021064,
+      "free_law_intensity_exponent_stderr": 1.4998932981821426e-05,
+      "free_law_rms_ln_residual": 5.835003253762353e-05,
+      "free_law_max_abs_rel_residual": 0.00011024139803406108
+    }
+  }
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "cal_arnold_i032_e-02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 32.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i032_e+00",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 32.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i032_e+02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 32.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i128_e-02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 128.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i128_e+00",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 128.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i128_e+02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 128.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i512_e-02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 512.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i512_e+00",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 512.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_arnold_i512_e+02",
+    "renderer": "arnold",
+    "role": "calibration",
+    "intensity": 512.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i010_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i010_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i010_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i040_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e-02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": -2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e+00",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_redshift_i160_e+02",
+    "renderer": "redshift",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": 2.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i02.50",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 2.5,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i05.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 5.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i10.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 10.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i20.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 20.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i40.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 40.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i80.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 80.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i160.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 160.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "cal_vray_i320.00",
+    "renderer": "vray",
+    "role": "calibration",
+    "intensity": 320.0,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "size_arnold_s0.50",
+    "renderer": "arnold",
+    "role": "size_probe",
+    "intensity": 128.0,
+    "exposure": 0.0,
+    "light_scale": 0.5
+  },
+  {
+    "id": "size_arnold_s2.00",
+    "renderer": "arnold",
+    "role": "size_probe",
+    "intensity": 128.0,
+    "exposure": 0.0,
+    "light_scale": 2.0
+  },
+  {
+    "id": "size_redshift_s0.50",
+    "renderer": "redshift",
+    "role": "size_probe",
+    "intensity": 100.0,
+    "exposure": 0.0,
+    "light_scale": 0.5
+  },
+  {
+    "id": "size_redshift_s2.00",
+    "renderer": "redshift",
+    "role": "size_probe",
+    "intensity": 100.0,
+    "exposure": 0.0,
+    "light_scale": 2.0
+  },
+  {
+    "id": "size_vray_s0.50",
+    "renderer": "vray",
+    "role": "size_probe",
+    "intensity": 30.0,
+    "exposure": 0.0,
+    "light_scale": 0.5
+  },
+  {
+    "id": "size_vray_s2.00",
+    "renderer": "vray",
+    "role": "size_probe",
+    "intensity": 30.0,
+    "exposure": 0.0,
+    "light_scale": 2.0
+  }
+]

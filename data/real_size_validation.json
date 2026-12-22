@@ -1,0 +1,507 @@
+{
+  "schema": "maya_light_lab_real_size_validation_v1",
+  "description": "Real-size cm scene (10x10 cm diffuse card, light ~34.4 cm away). Fixed native params: Arnold I=1,E=7.643991 (J_A=200.0187), Redshift default I=1,E=1 (J_R=2), V-Ray intensityMult=1.996738; all three target equal brightness at 5x5 cm under the area-aware model.",
+  "scene_profile": "real_cm",
+  "run_dir_rel": "outputs/real_size_primary",
+  "constants_used": {
+    "arnold_per_redshift": 4.000374316520818,
+    "arnold_per_vray": 4.0069097111599605,
+    "redshift_per_vray": 1.0016336957799554
+  },
+  "shapes": [
+    {
+      "shape_label": "sq2p5",
+      "width_cm": 2.5,
+      "height_cm": 2.5,
+      "area_cm2": 6.25,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_sq2p5",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.021480797719888756,
+          "per_effective": 0.00010739393876806466,
+          "max_rgb": 0.029366955161094666,
+          "patch_rel_std": 0.14041496981592566
+        },
+        "redshift": {
+          "case_id": "real_redshift_sq2p5",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.0053710002172652925,
+          "per_effective": 0.0026855001086326462,
+          "max_rgb": 0.007503474596887827,
+          "patch_rel_std": 0.14036377844722134
+        },
+        "vray": {
+          "case_id": "real_vray_sq2p5",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.005362150535784593,
+          "per_effective": 0.0026854553292431954,
+          "max_rgb": 0.007356429006904364,
+          "patch_rel_std": 0.14053420121864235
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 25.006067748687727,
+        "vray_over_arnold": 25.005650784844473,
+        "redshift_over_vray": 1.0000166747847052
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 25.002339478255113,
+        "vray_over_arnold": 25.043185694749752,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": 0.01491168630782802,
+        "vray_over_arnold": -0.1498807314803785,
+        "redshift_over_vray": -0.16143835836024412
+      }
+    },
+    {
+      "shape_label": "sq5",
+      "width_cm": 5.0,
+      "height_cm": 5.0,
+      "area_cm2": 25.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_sq5",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.02104689544245275,
+          "per_effective": 0.00010522463038287647,
+          "max_rgb": 0.028615588322281837,
+          "patch_rel_std": 0.13753951962505204
+        },
+        "redshift": {
+          "case_id": "real_redshift_sq5",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.021047210826230848,
+          "per_effective": 0.010523605413115424,
+          "max_rgb": 0.028675321489572525,
+          "patch_rel_std": 0.13751843773441103
+        },
+        "vray": {
+          "case_id": "real_vray_sq5",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.02102917489629874,
+          "per_effective": 0.010531765085291385,
+          "max_rgb": 0.028836986050009727,
+          "patch_rel_std": 0.13770754006074326
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 100.01085653447886,
+        "vray_over_arnold": 100.08840180259975,
+        "redshift_over_vray": 0.9992252322274681
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 100.00935791302045,
+        "vray_over_arnold": 100.17274277899901,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": 0.0014984812318319385,
+        "vray_over_arnold": -0.08419553469284358,
+        "redshift_over_vray": -0.2404535273358488
+      }
+    },
+    {
+      "shape_label": "sq10",
+      "width_cm": 10.0,
+      "height_cm": 10.0,
+      "area_cm2": 100.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_sq10",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.019479167259589758,
+          "per_effective": 9.738672293312327e-05,
+          "max_rgb": 0.025947848334908485,
+          "patch_rel_std": 0.12755706422716487
+        },
+        "redshift": {
+          "case_id": "real_redshift_sq10",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.07791336352415665,
+          "per_effective": 0.038956681762078324,
+          "max_rgb": 0.104098379611969,
+          "patch_rel_std": 0.12741903964097379
+        },
+        "vray": {
+          "case_id": "real_vray_sq10",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.07784787805405813,
+          "per_effective": 0.03898752890195677,
+          "max_rgb": 0.10550215095281601,
+          "patch_rel_std": 0.1276713537414161
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 400.0204605799333,
+        "vray_over_arnold": 400.3372095057558,
+        "redshift_over_vray": 0.9992087946903223
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 400.0374316520818,
+        "vray_over_arnold": 400.69097111599604,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.004242371039742121,
+        "vray_over_arnold": -0.08828789160257866,
+        "redshift_over_vray": -0.24209460003687955
+      }
+    },
+    {
+      "shape_label": "sq20",
+      "width_cm": 20.0,
+      "height_cm": 20.0,
+      "area_cm2": 400.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_sq20",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.015042404526028008,
+          "per_effective": 7.52049850130555e-05,
+          "max_rgb": 0.018863333389163017,
+          "patch_rel_std": 0.09902675760775388
+        },
+        "redshift": {
+          "case_id": "real_redshift_sq20",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.24063524652311,
+          "per_effective": 0.120317623261555,
+          "max_rgb": 0.31321725249290466,
+          "patch_rel_std": 0.09910978085531802
+        },
+        "vray": {
+          "case_id": "real_vray_sq20",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.24044405938934688,
+          "per_effective": 0.12041843591724331,
+          "max_rgb": 0.3048585057258606,
+          "patch_rel_std": 0.09907024160663244
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 1599.8623394535348,
+        "vray_over_arnold": 1601.202844417013,
+        "redshift_over_vray": 0.9991628137758108
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 1600.1497266083272,
+        "vray_over_arnold": 1602.7638844639841,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.017960016491802566,
+        "vray_over_arnold": -0.0973967570708778,
+        "redshift_over_vray": -0.246685191857543
+      }
+    },
+    {
+      "shape_label": "rect10x2p5",
+      "width_cm": 10.0,
+      "height_cm": 2.5,
+      "area_cm2": 25.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_rect10x2p5",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.02043612346523105,
+          "per_effective": 0.00010217105624757955,
+          "max_rgb": 0.027548525482416153,
+          "patch_rel_std": 0.1329643013711957
+        },
+        "redshift": {
+          "case_id": "real_redshift_rect10x2p5",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.020435763909685725,
+          "per_effective": 0.010217881954842863,
+          "max_rgb": 0.027538834139704704,
+          "patch_rel_std": 0.13283616522630973
+        },
+        "vray": {
+          "case_id": "real_vray_rect10x2p5",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.020410881156777805,
+          "per_effective": 0.010222113163594403,
+          "max_rgb": 0.02798595279455185,
+          "patch_rel_std": 0.13318037254858
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 100.00759833668575,
+        "vray_over_arnold": 100.04901132493252,
+        "redshift_over_vray": 0.9995860729886449
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 100.00935791302045,
+        "vray_over_arnold": 100.17274277899901,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.0017594116904939838,
+        "vray_over_arnold": -0.12351808549303511,
+        "redshift_over_vray": -0.2044283054711049
+      }
+    },
+    {
+      "shape_label": "rect2p5x10",
+      "width_cm": 2.5,
+      "height_cm": 10.0,
+      "area_cm2": 25.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_rect2p5x10",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.020452083931601805,
+          "per_effective": 0.0001022508511122993,
+          "max_rgb": 0.027622321620583534,
+          "patch_rel_std": 0.13474319569266746
+        },
+        "redshift": {
+          "case_id": "real_redshift_rect2p5x10",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.020451052938650367,
+          "per_effective": 0.010225526469325183,
+          "max_rgb": 0.027634497731924057,
+          "patch_rel_std": 0.13463664616308293
+        },
+        "vray": {
+          "case_id": "real_vray_rect2p5x10",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.020433494265560626,
+          "per_effective": 0.010233438189456009,
+          "max_rgb": 0.027864020317792892,
+          "patch_rel_std": 0.13487551911189685
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 100.00431642466006,
+        "vray_over_arnold": 100.08169201659658,
+        "redshift_over_vray": 0.9992268756614978
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 100.00935791302045,
+        "vray_over_arnold": 100.17274277899901,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.005041016626439188,
+        "vray_over_arnold": -0.0908937500127216,
+        "redshift_over_vray": -0.24028945198208973
+      }
+    },
+    {
+      "shape_label": "rect20x5",
+      "width_cm": 20.0,
+      "height_cm": 5.0,
+      "area_cm2": 100.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_rect20x5",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.017677744032880582,
+          "per_effective": 8.838044959880239e-05,
+          "max_rgb": 0.022972526028752327,
+          "patch_rel_std": 0.11474001124544987
+        },
+        "redshift": {
+          "case_id": "real_redshift_rect20x5",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.07070708463296005,
+          "per_effective": 0.035353542316480024,
+          "max_rgb": 0.09296149015426636,
+          "patch_rel_std": 0.11448093504921934
+        },
+        "vray": {
+          "case_id": "real_vray_rect20x5",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.07063243182489032,
+          "per_effective": 0.03537391186534532,
+          "max_rgb": 0.09356352686882019,
+          "patch_rel_std": 0.11480285265521384
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 400.0154160446711,
+        "vray_over_arnold": 400.2458917772314,
+        "redshift_over_vray": 0.9994241646515423
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 400.0374316520818,
+        "vray_over_arnold": 400.69097111599604,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.005503386850524983,
+        "vray_over_arnold": -0.11107795554389233,
+        "redshift_over_vray": -0.22059273142689406
+      }
+    },
+    {
+      "shape_label": "rect5x20",
+      "width_cm": 5.0,
+      "height_cm": 20.0,
+      "area_cm2": 100.0,
+      "renderers": {
+        "arnold": {
+          "case_id": "real_arnold_rect5x20",
+          "intensity": 1.0,
+          "exposure": 7.643991189605316,
+          "native_effective": 200.01871582604085,
+          "measured_mean_luma": 0.017713537626661946,
+          "per_effective": 8.855940082160944e-05,
+          "max_rgb": 0.023174645379185677,
+          "patch_rel_std": 0.12031129259241206
+        },
+        "redshift": {
+          "case_id": "real_redshift_rect5x20",
+          "intensity": 1.0,
+          "exposure": 1.0,
+          "native_effective": 2.0,
+          "measured_mean_luma": 0.0708452788006452,
+          "per_effective": 0.0354226394003226,
+          "max_rgb": 0.09294670075178146,
+          "patch_rel_std": 0.12027965356369899
+        },
+        "vray": {
+          "case_id": "real_vray_rect5x20",
+          "intensity": 1.9967379376575718,
+          "exposure": 0.0,
+          "native_effective": 1.9967379376575718,
+          "measured_mean_luma": 0.07078260069096132,
+          "per_effective": 0.03544911896350221,
+          "max_rgb": 0.0935133844614029,
+          "patch_rel_std": 0.12045625796432229
+        }
+      },
+      "measured_per_effective_ratio": {
+        "redshift_over_arnold": 399.9873426388302,
+        "vray_over_arnold": 400.28634605274164,
+        "redshift_over_vray": 0.9992530261977209
+      },
+      "expected_per_effective_ratio": {
+        "redshift_over_arnold": 400.0374316520818,
+        "vray_over_arnold": 400.69097111599604,
+        "redshift_over_vray": 1.0016336957799554
+      },
+      "relative_error_pct": {
+        "redshift_over_arnold": -0.012521081600969097,
+        "vray_over_arnold": -0.10098182699935787,
+        "redshift_over_vray": -0.23767866359375445
+      }
+    }
+  ],
+  "matched_5x5_cm": {
+    "shape_label": "sq5",
+    "measured_mean_luma": {
+      "arnold": 0.02104689544245275,
+      "redshift": 0.021047210826230848,
+      "vray": 0.02102917489629874
+    },
+    "mean": 0.02104109372166078,
+    "spread_pct": 0.08571764458013645,
+    "relative_to_mean_pct": {
+      "arnold": 0.027573285251802915,
+      "redshift": 0.029072179664169084,
+      "vray": -0.0566454649159609
+    }
+  },
+  "summary": {
+    "shape_count": 8,
+    "area_range_cm2": [
+      6.25,
+      400.0
+    ],
+    "aspect_ratios": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "max_abs_relative_error_pct": {
+      "redshift_over_arnold": 0.017960016491802566,
+      "vray_over_arnold": 0.1498807314803785,
+      "redshift_over_vray": 0.246685191857543
+    },
+    "log_log_fit_all_shapes": {
+      "count": 8,
+      "redshift_over_arnold": {
+        "log_log_intercept": 1.3866214638920993,
+        "area_exponent": 0.9999305207828197,
+        "implied_k_at_1cm2": 4.001308625104616,
+        "max_abs_log_residual": 6.0294484645062596e-05,
+        "expected_area_exponent": 1.0,
+        "expected_k_at_1cm2": 4.000374316520818
+      },
+      "vray_over_arnold": {
+        "log_log_intercept": 1.3865952928361502,
+        "area_exponent": 1.0000937198290891,
+        "implied_k_at_1cm2": 4.001203908003004,
+        "max_abs_log_residual": 0.0002810233037680021,
+        "expected_area_exponent": 1.0,
+        "expected_k_at_1cm2": 4.0069097111599605
+      }
+    },
+    "log_log_fit_squares_only": {
+      "count": 4,
+      "redshift_over_arnold": {
+        "log_log_intercept": 1.3866679377407416,
+        "area_exponent": 0.9999247219448273,
+        "implied_k_at_1cm2": 4.001494585637148,
+        "max_abs_log_residual": 2.4241776130473625e-05,
+        "expected_area_exponent": 1.0,
+        "expected_k_at_1cm2": 4.000374316520818
+      },
+      "vray_over_arnold": {
+        "log_log_intercept": 1.3865370007050295,
+        "area_exponent": 1.000110763597152,
+        "implied_k_at_1cm2": 4.000970676098016,
+        "max_abs_log_residual": 0.0002844536619059923,
+        "expected_area_exponent": 1.0,
+        "expected_k_at_1cm2": 4.0069097111599605
+      }
+    }
+  }
+}

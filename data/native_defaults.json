@@ -1,0 +1,558 @@
+{
+  "schema": "maya_light_lab_native_defaults_v1",
+  "renderers": {
+    "arnold": {
+      "plugin": {
+        "name": "mtoa",
+        "loaded": true,
+        "version": "5.5.6.2",
+        "file": "C:/Program Files/Autodesk/Arnold/maya2024/plug-ins/mtoa.mll"
+      },
+      "node_type": "aiAreaLight",
+      "light_transform": "areaLight",
+      "light_shape": "|areaLight|areaLightShape",
+      "fresh_defaults": {
+        "intensity": 1.0,
+        "exposure": 0.0,
+        "aiExposure": 0.0,
+        "normalize": true,
+        "aiNormalize": true,
+        "aiSamples": 1,
+        "color": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "aiSpread": 1.0,
+        "decayRate": 2,
+        "aiDiffuse": 1.0,
+        "aiSpecular": 1.0
+      },
+      "enums": {},
+      "attribute_presence": {
+        "exposure": {
+          "exists": true,
+          "niceName": "Ai Exposure"
+        },
+        "aiExposure": {
+          "exists": true,
+          "niceName": "Ai Exposure"
+        },
+        "normalize": {
+          "exists": true,
+          "niceName": "Ai Normalize"
+        },
+        "aiNormalize": {
+          "exists": true,
+          "niceName": "Ai Normalize"
+        },
+        "intensity": {
+          "exists": true,
+          "niceName": "Intensity"
+        },
+        "intensityMult": {
+          "exists": false
+        },
+        "uSize": {
+          "exists": false
+        },
+        "vSize": {
+          "exists": false
+        },
+        "units": {
+          "exists": false
+        },
+        "lightIntensity": {
+          "exists": true,
+          "niceName": "Light Intensity"
+        }
+      },
+      "experiment_configured": {
+        "configured": {
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "normalize": true,
+          "aiNormalize": true,
+          "aiSamples": 4,
+          "aiSpread": 1.0,
+          "decayRate": 2.0,
+          "aiDiffuse": 1.0,
+          "aiSpecular": 1.0,
+          "aiUseColorTemperature": false,
+          "aiColorTemperature": 6500.0
+        },
+        "readback": {
+          "color": [
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "normalize": true,
+          "aiNormalize": true,
+          "aiSamples": 4,
+          "aiSpread": 1.0,
+          "decayRate": 2,
+          "aiDiffuse": 1.0,
+          "aiSpecular": 1.0
+        }
+      },
+      "options": {
+        "redshift_normalize": false
+      },
+      "receiver_material_type": "aiStandardSurface",
+      "receiver_material_readback": {
+        "base": 1.0,
+        "baseColor": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "coat": 0.0,
+        "emission": 0.0,
+        "sheen": 0.0,
+        "specular": 0.0,
+        "subsurface": 0.0,
+        "transmission": 0.0
+      },
+      "renderer_settings_readback": {
+        "options": {
+          "AASamples": 5,
+          "AA_seed": 0.0,
+          "GIDiffuseDepth": 0,
+          "GIDiffuseSamples": 0,
+          "GISpecularDepth": 0,
+          "GISpecularSamples": 0,
+          "GITotalDepth": 0,
+          "GITransmissionDepth": 0,
+          "GITransmissionSamples": 0,
+          "GIVolumeDepth": 0,
+          "GIVolumeSamples": 0,
+          "abortOnLicenseFail": true,
+          "denoiseBeauty": false,
+          "enableAdaptiveSampling": false,
+          "ignoreImagers": true,
+          "lightSamples": 4,
+          "use_sample_clamp": false
+        },
+        "driver": {
+          "aiTranslator": "exr",
+          "colorManagement": 0,
+          "exrCompression": 3,
+          "exrTiled": false,
+          "halfPrecision": false
+        }
+      }
+    },
+    "redshift": {
+      "plugin": {
+        "name": "redshift4maya",
+        "loaded": true,
+        "version": "2027.1.0",
+        "file": "C:/Program Files/Maxon Redshift 2027/Plugins/Maya/2024/nt-x86-64/redshift4maya.mll"
+      },
+      "node_type": "RedshiftPhysicalLight",
+      "light_transform": "areaLight",
+      "light_shape": "|areaLight|areaLightShape",
+      "fresh_defaults": {
+        "intensity": 100.0,
+        "exposure": 0.0,
+        "normalize": false,
+        "unitsType": 0,
+        "areaShape": 0,
+        "areaSamples": 16,
+        "areaSpread": 1.0,
+        "areaVisibleInRender": false,
+        "legacyNonAreaLightIntensity": true,
+        "enableLegacyNonAreaLightIntensity": false,
+        "colorMode": 0,
+        "temperature": 6500.0,
+        "decayType": 0,
+        "shadingSamples": 1,
+        "maxShadingSamples": 1
+      },
+      "enums": {
+        "unitsType": "Image:Luminous Power (lm):Luminance (cd/m^2):Radiant Power (W):Radiance (W/sr/m^2)",
+        "areaShape": "Rectangle:Disc:Sphere:Cylinder:Mesh",
+        "colorMode": "Color:Temperature:Temperature And Color",
+        "decayType": "Inverse-square:None:Linear"
+      },
+      "attribute_presence": {
+        "exposure": {
+          "exists": true,
+          "niceName": "Exposure"
+        },
+        "aiExposure": {
+          "exists": false
+        },
+        "normalize": {
+          "exists": true,
+          "niceName": "Normalize"
+        },
+        "aiNormalize": {
+          "exists": false
+        },
+        "intensity": {
+          "exists": true,
+          "niceName": "Intensity"
+        },
+        "intensityMult": {
+          "exists": false
+        },
+        "uSize": {
+          "exists": false
+        },
+        "vSize": {
+          "exists": false
+        },
+        "units": {
+          "exists": false
+        },
+        "lightIntensity": {
+          "exists": true,
+          "niceName": "Light Intensity"
+        }
+      },
+      "experiment_configured": {
+        "configured": {
+          "normalize": false,
+          "unitsType": 0,
+          "areaShape": 0,
+          "areaSamples": 16,
+          "areaSpread": 1.0,
+          "areaVisibleInRender": false,
+          "colorMode": 0,
+          "temperature": 6500.0,
+          "decayType": 0,
+          "on": true,
+          "visibleInReflections": false,
+          "visibleInRefractions": false,
+          "areaBidirectional": false,
+          "enableLegacyNonAreaLightIntensity": false
+        },
+        "readback": {
+          "intensity": 100.0,
+          "exposure": 0.0,
+          "normalize": false,
+          "unitsType": 0,
+          "areaShape": 0,
+          "areaSamples": 16,
+          "areaSpread": 1.0,
+          "areaVisibleInRender": false,
+          "colorMode": 0,
+          "temperature": 6500.0,
+          "decayType": 0,
+          "on": true
+        }
+      },
+      "options": {
+        "redshift_normalize": false
+      },
+      "receiver_material_type": "RedshiftMaterial",
+      "receiver_material_readback": {
+        "coat_weight": 0.0,
+        "diffuse_color": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "diffuse_direct": 1.0,
+        "diffuse_indirect": 0.0,
+        "diffuse_roughness": 0.0,
+        "diffuse_weight": 1.0,
+        "emission_weight": 0.0,
+        "refl_weight": 0.0,
+        "refr_weight": 0.0,
+        "sheen_weight": 0.0,
+        "transl_weight": 0.0
+      },
+      "renderer_settings_readback": {
+        "GIEnabled": false,
+        "abortOnLicenseFail": true,
+        "applyColorManagementToHdrFiles": false,
+        "applyColorManagementToLdrFiles": false,
+        "applyColorManagementToMaya": false,
+        "applyPostEffectsToHdrFiles": false,
+        "applyPostEffectsToLdrFiles": false,
+        "applyPostEffectsToMaya": false,
+        "applyTonemappingToHdrFiles": false,
+        "applyTonemappingToLdrFiles": false,
+        "applyTonemappingToMaya": false,
+        "autocrop": false,
+        "denoisingEnabled": false,
+        "denoisingEnabledLive": false,
+        "exrBits": 32,
+        "exrCompression": 4,
+        "exrForceMultilayer": false,
+        "exrIsTiled": 0,
+        "exrMultipart": false,
+        "fileGammaMode": 0,
+        "fileGammaValue": 1.0,
+        "gammaCorrectColorAttributes": 0,
+        "gammaCorrectColorInputs": false,
+        "imageFormat": 1,
+        "logLevel": 2,
+        "noSaveImage": false,
+        "progressiveRenderingEnabled": false,
+        "quantizeTo8BitAndDither": false,
+        "unifiedMaxSamples": 16,
+        "unifiedMinSamples": 16,
+        "useOcioFileRules": false
+      }
+    },
+    "vray": {
+      "plugin": {
+        "name": "vrayformaya",
+        "loaded": true,
+        "version": "7",
+        "file": "C:/Program Files/Chaos/V-Ray/Maya 2024 for x64/maya_vray/plug-ins/vrayformaya.mll"
+      },
+      "node_type": "VRayLightRectShape",
+      "light_transform": "areaLight",
+      "light_shape": "|areaLight|areaLightShape",
+      "fresh_defaults": {
+        "intensityMult": 30.0,
+        "uSize": 1.0,
+        "vSize": 1.0,
+        "units": 0,
+        "shapeType": 0,
+        "colorMode": 0,
+        "color": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "invisible": false,
+        "decayRate": 2,
+        "noDecay": false,
+        "useRectTex": false,
+        "subdivs": 8
+      },
+      "enums": {
+        "units": "default:Lumens:lm/m/m/sr:Watts:w/m/m/sr",
+        "shapeType": "Rectangle:Disc",
+        "colorMode": "Color:Temperature"
+      },
+      "attribute_presence": {
+        "exposure": {
+          "exists": false
+        },
+        "aiExposure": {
+          "exists": false
+        },
+        "normalize": {
+          "exists": false
+        },
+        "aiNormalize": {
+          "exists": false
+        },
+        "intensity": {
+          "exists": true,
+          "niceName": "Intensity"
+        },
+        "intensityMult": {
+          "exists": true,
+          "niceName": "Intensity"
+        },
+        "uSize": {
+          "exists": true,
+          "niceName": "U Size"
+        },
+        "vSize": {
+          "exists": true,
+          "niceName": "V Size"
+        },
+        "units": {
+          "exists": true,
+          "niceName": "Units"
+        },
+        "lightIntensity": {
+          "exists": true,
+          "niceName": "Light Intensity"
+        }
+      },
+      "experiment_configured": {
+        "configured": {
+          "units": 0,
+          "shapeType": 0,
+          "colorMode": 0,
+          "uSize": 1.0,
+          "vSize": 1.0,
+          "invisible": true,
+          "decayRate": 2.0,
+          "noDecay": false,
+          "useRectTex": false,
+          "enabled": true,
+          "shadows": true,
+          "affectDiffuse": true,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lightColor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "temperature": 6500.0,
+          "intensityMult": 30.0
+        },
+        "readback": {
+          "intensityMult": 30.0,
+          "uSize": 1.0,
+          "vSize": 1.0,
+          "units": 0,
+          "shapeType": 0,
+          "colorMode": 0,
+          "color": [
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "invisible": true,
+          "decayRate": 2,
+          "noDecay": false,
+          "useRectTex": false,
+          "enabled": true,
+          "shadows": true
+        }
+      },
+      "options": {
+        "redshift_normalize": false
+      },
+      "receiver_material_type": "VRayMtl",
+      "receiver_material_readback": {
+        "color": [
+          [
+            0.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "diffuseColorAmount": 1.0,
+        "opacityMap": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "reflectionColor": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "refractionColor": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "renderer_settings_readback": {
+        "adaptiveSampling": false,
+        "cam_autoExposure": false,
+        "cam_dofOn": false,
+        "cam_mbOn": false,
+        "cmap_adaptationOnly": 0,
+        "cmap_affectBackground": false,
+        "cmap_brightMult": 1.0,
+        "cmap_clampOutput": false,
+        "cmap_darkMult": 1.0,
+        "cmap_gamma": 1.0,
+        "cmap_subpixelMapping": false,
+        "cmap_type": 0,
+        "fixedSubdivs": 4,
+        "giOn": false,
+        "globopt_light_doDefaultLights": false,
+        "globopt_ray_maxIntens_on": false,
+        "height": 256,
+        "imageFormatStr": "exr",
+        "imgOpt_exr_autoDataWindow": 0,
+        "imgOpt_exr_bitsPerChannel": 32,
+        "imgOpt_exr_compression": 3,
+        "imgOpt_exr_multiPart": false,
+        "rtv_denoise": false,
+        "sRGBOn": false,
+        "samplerType": 4,
+        "useFixedSampler": true,
+        "width": 256
+      }
+    }
+  },
+  "variants": {
+    "redshift_normalize_true": {
+      "options": {
+        "redshift_normalize": true
+      },
+      "experiment_configured": {
+        "configured": {
+          "normalize": true,
+          "unitsType": 0,
+          "areaShape": 0,
+          "areaSamples": 16,
+          "areaSpread": 1.0,
+          "areaVisibleInRender": false,
+          "colorMode": 0,
+          "temperature": 6500.0,
+          "decayType": 0,
+          "on": true,
+          "visibleInReflections": false,
+          "visibleInRefractions": false,
+          "areaBidirectional": false,
+          "enableLegacyNonAreaLightIntensity": false
+        },
+        "readback": {
+          "intensity": 100.0,
+          "exposure": 0.0,
+          "normalize": true,
+          "unitsType": 0,
+          "areaShape": 0,
+          "areaSamples": 16,
+          "areaSpread": 1.0,
+          "areaVisibleInRender": false,
+          "colorMode": 0,
+          "temperature": 6500.0,
+          "decayType": 0,
+          "on": true
+        }
+      },
+      "keyframes_sample_first": {
+        "frame": 1,
+        "case_id": "cal_redshift_i010_e-02",
+        "requested": {
+          "intensity": 10.0,
+          "exposure": -2.0,
+          "light_scale": 1.0
+        },
+        "readback": {
+          "intensity": 10.0,
+          "exposure": -2.0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

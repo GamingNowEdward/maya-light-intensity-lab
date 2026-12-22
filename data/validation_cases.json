@@ -1,0 +1,222 @@
+[
+  {
+    "id": "val_v012_arnold_exposure",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v012",
+    "split_mode": "exposure",
+    "arnold_equivalent": 12.0,
+    "intensity": 1.0,
+    "exposure": 3.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v012_arnold_fixed_i4",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v012",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 12.0,
+    "intensity": 4.0,
+    "exposure": 1.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v012_redshift_exposure",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v012",
+    "split_mode": "exposure",
+    "arnold_equivalent": 12.0,
+    "intensity": 1.0,
+    "exposure": 1.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v012_redshift_fixed_i4",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v012",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 12.0,
+    "intensity": 4.0,
+    "exposure": -0.415172499109,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v012_vray_intensity",
+    "renderer": "vray",
+    "role": "validation",
+    "group": "v012",
+    "split_mode": "intensity_only",
+    "arnold_equivalent": 12.0,
+    "intensity": 2.994826653213,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v048_arnold_exposure",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v048",
+    "split_mode": "exposure",
+    "arnold_equivalent": 48.0,
+    "intensity": 1.0,
+    "exposure": 5.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v048_arnold_fixed_i4",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v048",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 48.0,
+    "intensity": 4.0,
+    "exposure": 3.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v048_redshift_exposure",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v048",
+    "split_mode": "exposure",
+    "arnold_equivalent": 48.0,
+    "intensity": 1.0,
+    "exposure": 3.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v048_redshift_fixed_i4",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v048",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 48.0,
+    "intensity": 4.0,
+    "exposure": 1.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v048_vray_intensity",
+    "renderer": "vray",
+    "role": "validation",
+    "group": "v048",
+    "split_mode": "intensity_only",
+    "arnold_equivalent": 48.0,
+    "intensity": 11.979306612852,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v192_arnold_exposure",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v192",
+    "split_mode": "exposure",
+    "arnold_equivalent": 192.0,
+    "intensity": 1.0,
+    "exposure": 7.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v192_arnold_fixed_i4",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v192",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 192.0,
+    "intensity": 4.0,
+    "exposure": 5.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v192_redshift_exposure",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v192",
+    "split_mode": "exposure",
+    "arnold_equivalent": 192.0,
+    "intensity": 1.0,
+    "exposure": 5.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v192_redshift_fixed_i4",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v192",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 192.0,
+    "intensity": 4.0,
+    "exposure": 3.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v192_vray_intensity",
+    "renderer": "vray",
+    "role": "validation",
+    "group": "v192",
+    "split_mode": "intensity_only",
+    "arnold_equivalent": 192.0,
+    "intensity": 47.917226451409,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v768_arnold_exposure",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v768",
+    "split_mode": "exposure",
+    "arnold_equivalent": 768.0,
+    "intensity": 1.0,
+    "exposure": 9.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v768_arnold_fixed_i4",
+    "renderer": "arnold",
+    "role": "validation",
+    "group": "v768",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 768.0,
+    "intensity": 4.0,
+    "exposure": 7.584962500721,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v768_redshift_exposure",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v768",
+    "split_mode": "exposure",
+    "arnold_equivalent": 768.0,
+    "intensity": 1.0,
+    "exposure": 7.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v768_redshift_fixed_i4",
+    "renderer": "redshift",
+    "role": "validation",
+    "group": "v768",
+    "split_mode": "fixed_intensity",
+    "arnold_equivalent": 768.0,
+    "intensity": 4.0,
+    "exposure": 5.584827500891,
+    "light_scale": 1.0
+  },
+  {
+    "id": "val_v768_vray_intensity",
+    "renderer": "vray",
+    "role": "validation",
+    "group": "v768",
+    "split_mode": "intensity_only",
+    "arnold_equivalent": 768.0,
+    "intensity": 191.668905805634,
+    "exposure": 0.0,
+    "light_scale": 1.0
+  }
+]
