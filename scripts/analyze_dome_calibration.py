@@ -22,6 +22,15 @@ if ROOT not in sys.path:
 from light_lab import analysis  # noqa: E402
 from light_lab.pfm import read_pfm  # noqa: E402
 
+SCHEMA = "maya_light_lab_dome_calibration_v2"
+ILLUMINATION_RUN_ID = "dome_illumination"
+ORIENTATION_RUN_ID = "dome_orientation"
+PROBE_RUN_ID_SUFFIX = {"em1": "neg1", "e1": "pos1"}
+
+
+def exposure_probe_run_id(mode, label):
+    return "dome_exposure_probe_%s_%s" % (mode, PROBE_RUN_ID_SUFFIX[label])
+
 
 def read_json(path):
     with open(path, "r", encoding="utf-8") as handle:
@@ -145,7 +154,7 @@ def analyze_illumination(run_dir):
                 "max_abs_deviation_from_arnold_pct": max(abs(v - 1.0) for v in values) * 100.0,
             }
     return {
-        "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
+        "run_id": ILLUMINATION_RUN_ID,
         "schema": raw.get("schema"),
         "case_count": raw.get("case_count"),
         "hdr_asset": raw.get("hdr_asset"),
@@ -228,7 +237,7 @@ def analyze_orientation(run_dir):
             rotations[renderer] = _compare_rgb(images[(renderer, yaw_set[-1])],
                                                images[(renderer, yaw_set[0])])
     return {
-        "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
+        "run_id": ORIENTATION_RUN_ID,
         "case_count": raw.get("case_count"),
         "hdr_asset": raw.get("hdr_asset"),
         "hdr_color_space": raw.get("hdr_color_space"),
@@ -300,7 +309,7 @@ def analyze_redshift_exposure_probe(probe_root):
                 "exposure0_readback": (
                     rec.get("keyframe_readback") or {}).get("readback", {}).get("exposure0"),
                 "exposure_applies": rec.get("exposure_applies"),
-                "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
+                "run_id": exposure_probe_run_id(mode, label),
                 "exr_relpath": rec["exr_relpath"],
                 "exr_sha256": rec["exr_sha256"],
             }
@@ -325,8 +334,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--illumination-run", required=True)
     parser.add_argument("--orientation-run", required=True)
-    parser.add_argument("--redshift-exposure-probe", default=os.path.join(
-        ROOT, "outputs", "p1_dome_probe_rs"))
+    parser.add_argument("--redshift-exposure-probe", default=None,
+                        help="optional Redshift exposure-probe run root")
     parser.add_argument("--out-dir", required=True)
     args = parser.parse_args(argv)
     illumination, rows = analyze_illumination(args.illumination_run)
@@ -335,8 +344,8 @@ def main(argv=None):
     scope_asset = dict(illumination.get("hdr_asset") or {})
     for key, value in (orientation.get("hdr_asset") or {}).items():
         scope_asset.setdefault(key, value)
-    write_json(os.path.join(args.out_dir, "p1_dome_calibration.json"), {
-        "schema": "maya_light_lab_p1_dome_calibration_v1",
+    write_json(os.path.join(args.out_dir, "dome_calibration.json"), {
+        "schema": SCHEMA,
         "scope": {
             "luminance_proxy": "full-frame mean of Rec.709-weighted raw linear EXR RGB (not ACEScg physical luminance)",
             "illumination_scene": "lab gray diffuse card (albedo 0.5), orthographic camera, direct dome lighting, GI off",
@@ -348,8 +357,8 @@ def main(argv=None):
         "orientation": orientation,
         "redshift_exposure_mode_probe": redshift_probe,
     })
-    write_measurements_csv(os.path.join(args.out_dir, "p1_dome_measurements.csv"), rows)
-    print("wrote %s/p1_dome_calibration.json and p1_dome_measurements.csv" % args.out_dir)
+    write_measurements_csv(os.path.join(args.out_dir, "dome_measurements.csv"), rows)
+    print("wrote %s/dome_calibration.json and dome_measurements.csv" % args.out_dir)
 
 
 if __name__ == "__main__":

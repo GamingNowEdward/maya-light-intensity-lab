@@ -53,7 +53,7 @@
 
 ### 4.2 次要变体（Redshift `normalize=True`，9 个网格帧）
 
-次要对照标定（`outputs/calibration_redshift_normalized`，`data/redshift_normalized_cases.json`）：Redshift 显式 `normalize=True`，使用与主标定相同的网格 `intensity {10,40,160} × exposure {-2,0,+2}`，`J_R = 2.5 … 640`（最大亮度 2.31，远低于饱和上限；9 帧 + 2 尺寸探针）。
+次要对照标定（`--redshift-normalized-run <redshift-normalized-run-dir>`，`data/redshift_normalized_cases.json`）：Redshift 显式 `normalize=True`，使用与主标定相同的网格 `intensity {10,40,160} × exposure {-2,0,+2}`，`J_R = 2.5 … 640`（最大亮度 2.31，远低于饱和上限；9 帧 + 2 尺寸探针）。
 
 分析（`light_lab/analysis.py`）：
 
@@ -84,7 +84,7 @@
 
 ### 5.1 lookDev 场景派生测试（3 帧）
 
-`scripts/run_lookdev_test.py` 只读打开 `lookDev_v01_1_ARN.mb`，在 `outputs/lookdev_scene_test_final/` 生成三个派生 `.mb` 并各渲染 1 帧（`500×400`，原始线性 EXR，仅直接光）：
+`scripts/run_lookdev_test.py` 只读打开 `--source-scene` 指定的 `lookDev_v01_1_ARN.mb`，在 `<lookdev-run-dir>/` 生成三个派生 `.mb` 并各渲染 1 帧（`500×400`，原始线性 EXR，仅直接光）：
 
 - 断开 3 盏面光颜色贴图、设白色 `(1,1,1)`；删除 dome 灯、dome HDR 与灯光贴图节点；3 个 mesh 统一替换为纯漫反射灰材质（albedo 0.5，各渲染器原生 shader）。
 - 保留原三盏面光 `lgt_fill / lgt_key / lgt_rim` 的实际 transform（`50×50 cm`，`area_cm2=2500`，世界位置/旋转/缩放不变）。
@@ -138,8 +138,8 @@
 
 实景验证的完整数值、全图/区域/像素指标、GI 0/1/4 与遮挡/几何对照结果及未测项见 [FINDINGS_zh.md](FINDINGS_zh.md) §9 与 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)；精炼数据见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)。该研究只限定实景多灯/GI 下的精度边界，不修改本仓标定常数与代码。
 
-### 8.6 P1 补充实验方法（2026-12-23）
+### 8.6 Dome、面光模式与几何补充实验方法（2026-12-23）
 
 - **Dome**：256×256 lab 灰卡（albedo 0.5、正交、GI 关、直接光）；白色/彩色常量与指定 8k HDRI 分开构建场景；每个渲染器的 Maya `file` 节点统一 `Linear Rec.709 (sRGB)`、`colorManagementEnabled=true`、OCIO `ACEScg`，HDRI Dome Transform 按 `yaw_degrees` 基准对齐。Arnold/Redshift 用 4 帧 `intensity×exposure` 网格并分别测试 `normalize` true/false；V-Ray 用 4 个 `intensityMult`。过原点与自由幂律拟合按渲染器/模式/材质分组；HDRI 的 Redshift Shader 模式另以静态 `exposure0=±1` 探针确认曝光是否生效。方向用 256×256 背景透视相机（焦距 8mm）在世界 yaw 0°/30° 与 V-Ray 参考逐像素比较（Pearson 相关、平均/最大绝对通道差、L1 相对差、同引擎旋转前后相关）。
 - **Area**：lab 1×1 参考网格（Arnold `normalize=false` 9+2 帧；V-Ray units 1..4 各 4+2 帧）拟合 `g`/线性；
-  real_cm 8 形状（16 帧 Arnold/每 V-Ray mode 8 帧）与既有 `real_size_primary` Arnold 基线比较得到面积指数和最大误差。几何：40×40 cm 灰卡、3 cm 正交视图、256×256，按模型调节原生参数保持 `S_ref=48`，每 mode 8 帧（参考 2×2 cm、8 cm、0°；距离 4/16 cm；面积 side 1/4 cm；入射 30/60/75°）。结果与完整边界见 [P1 标定](p1-calibration/README_zh.md)。
+  real_cm 8 形状（16 帧 Arnold/每 V-Ray mode 8 帧）与 `--real-baseline-run <real-size-run-dir>` 的 Arnold 基线比较得到面积指数和最大误差。几何：40×40 cm 灰卡、3 cm 正交视图、256×256，按模型调节原生参数保持 `S_ref=48`，每 mode 8 帧（参考 2×2 cm、8 cm、0°；距离 4/16 cm；面积 side 1/4 cm；入射 30/60/75°）。结果与完整边界见 [Dome、面光模式与几何标定](dome-area-calibration/README_zh.md)。

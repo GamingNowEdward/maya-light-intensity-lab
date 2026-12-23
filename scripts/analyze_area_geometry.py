@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Analyze P1 area geometry-applicability runs (area, distance, incidence)."""
+"""Analyze area geometry-applicability runs (area, distance, incidence)."""
 
 from __future__ import annotations
 
@@ -26,6 +26,11 @@ MODES = (
     ("vray_units3", "vray"),
     ("vray_units4", "vray"),
 )
+SCHEMA = "maya_light_lab_area_geometry_v2"
+
+
+def run_id_for_mode(mode):
+    return "area_geometry_%s" % mode
 
 
 def read_json(path):
@@ -40,7 +45,7 @@ def write_json(path, payload):
         handle.write("\n")
 
 
-def load_mode(run_dir):
+def load_mode(run_dir, run_id):
     cases = {case["id"]: case for case in read_json(os.path.join(run_dir, "cases.json"))}
     raw = read_json(os.path.join(run_dir, "json", "measurements_raw.json"))
     rows = []
@@ -64,14 +69,17 @@ def load_mode(run_dir):
             "exr_sha256": rec["exr_sha256"],
         })
     return {
-        "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
+        "run_id": run_id,
         "rows": rows,
     }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-root", default=os.path.join(ROOT, "outputs", "p1_geometry"))
+    parser.add_argument(
+        "--run-root", required=True,
+        help="area geometry run root containing geometry_<mode> subdirectories "
+             "for the nine geometry modes")
     parser.add_argument("--out-dir", default=os.path.join(ROOT, "data"))
     args = parser.parse_args(argv)
     mapping = load_mapping()
@@ -80,7 +88,7 @@ def main(argv=None):
         run_dir = os.path.join(args.run_root, "geometry_%s" % name)
         if not os.path.isdir(run_dir):
             continue
-        loaded = load_mode(run_dir)
+        loaded = load_mode(run_dir, run_id_for_mode(name))
         loaded["renderer"] = renderer
         modes[name] = loaded
 
@@ -93,7 +101,7 @@ def main(argv=None):
         requested_conditions.append(row["condition_label"])
 
     output = {
-        "schema": "maya_light_lab_p1_geometry_v1",
+        "schema": SCHEMA,
         "description": "Synthetic 40x40 cm gray diffuse card, 3 cm orthographic view, GI off, 256x256 linear EXR. Each mode keeps S_ref=48 at the reference condition using the calibrated model; area-axis native parameters are adjusted by the model and distance/incidence keep fixed area=4 cm2 and reference parameters.",
         "scene": {
             "receiver_cm": [40.0, 40.0],
@@ -175,15 +183,15 @@ def main(argv=None):
             }
         output["modes"][name] = {
             "renderer": loaded["renderer"],
-            "run_dir_rel": loaded["run_dir_rel"],
+            "run_id": loaded["run_id"],
             "reference_condition": "ref_side2_d8_a0",
             "reference_mean_luma": ref["mean_luma"],
             "reference_ratio_to_arnold_default_pct": (ref_ratio - 1.0) * 100.0,
             "conditions": by_axis,
             "axis_summaries": summaries,
         }
-    write_json(os.path.join(args.out_dir, "p1_geometry.json"), output)
-    csv_path = os.path.join(args.out_dir, "p1_geometry_measurements.csv")
+    write_json(os.path.join(args.out_dir, "area_geometry.json"), output)
+    csv_path = os.path.join(args.out_dir, "area_geometry_measurements.csv")
     fields = list(csv_rows[0].keys()) if csv_rows else []
     with open(csv_path, "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)

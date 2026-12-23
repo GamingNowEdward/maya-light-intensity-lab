@@ -7,9 +7,9 @@ asset is never written or committed. All generated files stay under --out-dir.
 
 Example:
   python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json \
-      --hdr <path-to-hdr> --out-dir outputs/dome_illumination --overwrite
+      --hdr <path-to-hdr> --out-dir <dome-illumination-run-dir> --overwrite
   python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json \
-      --hdr <path-to-hdr> --out-dir outputs/dome_orientation --overwrite
+      --hdr <path-to-hdr> --out-dir <dome-orientation-run-dir> --overwrite
 """
 
 from __future__ import annotations

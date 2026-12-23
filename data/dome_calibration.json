@@ -1,5 +1,5 @@
 {
-  "schema": "maya_light_lab_p1_dome_calibration_v1",
+  "schema": "maya_light_lab_dome_calibration_v2",
   "scope": {
     "luminance_proxy": "full-frame mean of Rec.709-weighted raw linear EXR RGB (not ACEScg physical luminance)",
     "illumination_scene": "lab gray diffuse card (albedo 0.5), orthographic camera, direct dome lighting, GI off",
@@ -16,7 +16,7 @@
     }
   },
   "illumination": {
-    "run_dir_rel": "outputs/p1_dome_illumination_256",
+    "run_id": "dome_illumination",
     "schema": "maya_light_lab_dome_measurements_raw_v1",
     "case_count": 60,
     "hdr_asset": {
@@ -1105,7 +1105,7 @@
     }
   },
   "orientation": {
-    "run_dir_rel": "outputs/p1_dome_orientation_256",
+    "run_id": "dome_orientation",
     "case_count": 6,
     "hdr_asset": {
       "basename": "brown_photostudio_07_8k_adj.hdr",
@@ -1234,7 +1234,7 @@
           "mean_luma": 0.21641431961626478,
           "exposure0_readback": -1.0,
           "exposure_applies": null,
-          "run_dir_rel": "outputs/p1_dome_probe_rs/run_shader_em1",
+          "run_id": "dome_exposure_probe_shader_neg1",
           "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
           "exr_sha256": "a2250ae535c385abc3bf60032aa119626a968999a40e1ca2045ed5406b02bd34"
         },
@@ -1245,7 +1245,7 @@
           "mean_luma": 0.21641431961626478,
           "exposure0_readback": 1.0,
           "exposure_applies": null,
-          "run_dir_rel": "outputs/p1_dome_probe_rs/run_shader_e1",
+          "run_id": "dome_exposure_probe_shader_pos1",
           "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
           "exr_sha256": "c9ebcff55308e4204f3161f8c2a317fe70a9c893c0b83452dba0bcd48645ef68"
         }
@@ -1264,7 +1264,7 @@
           "mean_luma": 0.10823259937077946,
           "exposure0_readback": -1.0,
           "exposure_applies": null,
-          "run_dir_rel": "outputs/p1_dome_probe_rs/run_texture_em1",
+          "run_id": "dome_exposure_probe_texture_neg1",
           "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
           "exr_sha256": "a06e5b233b776542766d8542165c0cbe2a853a9173e9bf1a89ae830c65e504bc"
         },
@@ -1275,7 +1275,7 @@
           "mean_luma": 0.4329288856774611,
           "exposure0_readback": 1.0,
           "exposure_applies": null,
-          "run_dir_rel": "outputs/p1_dome_probe_rs/run_texture_e1",
+          "run_id": "dome_exposure_probe_texture_pos1",
           "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
           "exr_sha256": "2909be488500cd354af2a04e4248696feb0c49d6c4f64034e1dc225cd37dafb1"
         }

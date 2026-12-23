@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate case JSON files for the P1 area-mode follow-up runs.
+"""Generate case JSON files for the area-mode calibration runs.
 
 Covers:
   - Arnold normalize=false (lab calibration grid + size probes, real_cm shapes)
@@ -89,7 +89,7 @@ def real_cases(renderer, intensity, exposure):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", default=os.path.join(ROOT, "outputs", "p1_area_modes", "cases"))
+    parser.add_argument("--out-dir", default=os.path.join(ROOT, "outputs", "area_modes", "cases"))
     args = parser.parse_args()
     out_dir = os.path.abspath(args.out_dir)
 
@@ -121,7 +121,7 @@ def main():
         write_json(os.path.join(out_dir, "vray_u%d_lab.json" % units), vray_lab)
         write_json(os.path.join(out_dir, "vray_u%d_real.json" % units),
                    real_cases("vray", *VRAY_REAL_PARAMS[units]))
-    print("wrote P1 area-mode cases to %s" % out_dir)
+    print("wrote area-mode cases to %s" % out_dir)
 
 
 if __name__ == "__main__":

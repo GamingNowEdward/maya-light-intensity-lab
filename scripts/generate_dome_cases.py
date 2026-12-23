@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate deterministic P1 dome case lists.
+"""Generate deterministic dome case lists.
 
 Writes the case JSON files consumed by scripts/run_dome_experiment.py. The
 cases cover white and colored constant domes plus an HDRI, varying intensity

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Analyze the P1 area-mode runs (Arnold normalize=false, V-Ray units=1..4).
+"""Analyze the area-mode calibration runs (Arnold normalize=false, V-Ray units=1..4).
 
 Combines each mode's lab 1x1 calibration run (k at 1x1, linearity check) with
 its real_cm shape run (area exponent and area-range check) and compares the
@@ -29,6 +29,16 @@ MODES = (
     ("vray_u3", "vray", {"vray_units": 3}),
     ("vray_u4", "vray", {"vray_units": 4}),
 )
+SCHEMA = "maya_light_lab_area_modes_v2"
+BASELINE_RUN_ID = "real_size_arnold_normalize_true"
+
+
+def lab_run_id(mode):
+    return "area_modes_%s_lab" % mode
+
+
+def real_run_id(mode):
+    return "area_modes_%s_real_size" % mode
 
 
 def read_json(path):
@@ -55,7 +65,7 @@ def fit_slope(xs, ys):
     return intercept, slope, max(abs(r) for r in resid)
 
 
-def analyze_lab(run_dir):
+def analyze_lab(run_dir, run_id):
     cases = read_json(os.path.join(run_dir, "cases.json"))
     raw = read_json(os.path.join(run_dir, "json", "measurements_raw.json"))
     calibration = [r for r in raw["measurements"] if r.get("role") == "calibration"]
@@ -79,7 +89,7 @@ def analyze_lab(run_dir):
             "ratio_to_unit_scale_prediction": ratio,
         })
     return {
-        "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
+        "run_id": run_id,
         "case_count": len(raw["measurements"]),
         "free_law": free,
         "through_origin": through,
@@ -125,7 +135,8 @@ def load_shape_rows(run_dir):
     return rows
 
 
-def analyze_real(run_dir, baseline_run_dir, k_lab):
+def analyze_real(run_dir, baseline_run_dir, k_lab, run_id,
+                 baseline_run_id=BASELINE_RUN_ID):
     mode_rows = load_shape_rows(run_dir)
     baseline_rows = load_shape_rows(baseline_run_dir)
     shapes = []
@@ -159,8 +170,8 @@ def analyze_real(run_dir, baseline_run_dir, k_lab):
             s["measured_ratio_to_arnold_default"] /
             (k_fit * (s["area_cm2"] ** slope)) - 1.0) * 100.0
     return {
-        "run_dir_rel": os.path.relpath(os.path.abspath(run_dir), ROOT).replace("\\", "/"),
-        "baseline_run_dir_rel": os.path.relpath(os.path.abspath(baseline_run_dir), ROOT).replace("\\", "/"),
+        "run_id": run_id,
+        "baseline_run_id": baseline_run_id,
         "shapes": shapes,
         "area_range_cm2": [min(s["area_cm2"] for s in shapes), max(s["area_cm2"] for s in shapes)],
         "log_log_fit": {
@@ -179,15 +190,20 @@ def analyze_real(run_dir, baseline_run_dir, k_lab):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-root", default=os.path.join(ROOT, "outputs", "p1_area_modes"))
-    parser.add_argument("--real-baseline-run", default=os.path.join(ROOT, "outputs", "real_size_primary"))
+    parser.add_argument(
+        "--run-root", required=True,
+        help="area-mode run root containing <mode>_lab and <mode>_real "
+             "subdirectories for arnold_unnorm and vray_u1..vray_u4")
+    parser.add_argument(
+        "--real-baseline-run", required=True,
+        help="real_size run directory used as the Arnold normalize=true baseline")
     parser.add_argument("--out-dir", default=os.path.join(ROOT, "data"))
     args = parser.parse_args(argv)
     mapping = load_mapping()
     g_arnold = mapping["constants"]["g_arnold"]
     output = {
-        "schema": "maya_light_lab_p1_area_modes_v1",
-        "description": "P1 area follow-up modes: Arnold normalize=false and V-Ray units=1..4, lab 1x1 calibration plus real_cm shape validation against the existing Arnold normalize=true real_size baseline.",
+        "schema": SCHEMA,
+        "description": "Area-mode calibration: Arnold normalize=false and V-Ray units=1..4, lab 1x1 calibration plus real_cm shape validation against the existing Arnold normalize=true real_size baseline.",
         "baseline": {
             "g_arnold_normalized_lab": g_arnold,
             "existing_constants": mapping["constants"],
@@ -199,9 +215,10 @@ def main(argv=None):
     for name, renderer, options in MODES:
         lab_dir = os.path.join(args.run_root, "%s_lab" % name)
         real_dir = os.path.join(args.run_root, "%s_real" % name)
-        lab = analyze_lab(lab_dir)
+        lab = analyze_lab(lab_dir, lab_run_id(name))
         k_lab = lab["through_origin"]["g"] / g_arnold
-        real = analyze_real(real_dir, args.real_baseline_run, k_lab)
+        real = analyze_real(real_dir, args.real_baseline_run, k_lab,
+                            real_run_id(name), BASELINE_RUN_ID)
         fit = real["log_log_fit"]
         output["modes"][name] = {
             "renderer": renderer,
@@ -233,8 +250,8 @@ def main(argv=None):
                 "exr_relpath": shape["mode"]["exr_relpath"],
                 "exr_sha256": shape["mode"]["exr_sha256"],
             })
-    write_json(os.path.join(args.out_dir, "p1_area_modes.json"), output)
-    csv_path = os.path.join(args.out_dir, "p1_area_modes_real_size.csv")
+    write_json(os.path.join(args.out_dir, "area_modes.json"), output)
+    csv_path = os.path.join(args.out_dir, "area_modes_real_size.csv")
     os.makedirs(os.path.dirname(os.path.abspath(csv_path)), exist_ok=True)
     fields = list(all_shapes_rows[0].keys()) if all_shapes_rows else []
     with open(csv_path, "w", encoding="utf-8", newline="") as handle:

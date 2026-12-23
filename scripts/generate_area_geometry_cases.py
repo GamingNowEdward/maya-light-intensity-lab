@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate case JSON files for the P1 area geometry-applicability sweep.
+"""Generate case JSON files for the area geometry-applicability sweep.
 
 The synthetic geometry scene is a 40x40 cm gray diffuse card with a 3 cm
 orthographic view. Each mode keeps one common predicted brightness S_ref=48
@@ -127,7 +127,7 @@ def cases_for_mode(key, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", default=os.path.join(ROOT, "outputs", "p1_geometry", "cases"))
+    parser.add_argument("--out-dir", default=os.path.join(ROOT, "outputs", "area_geometry", "cases"))
     args = parser.parse_args()
     out_dir = os.path.abspath(args.out_dir)
     for key, mode in MODES.items():

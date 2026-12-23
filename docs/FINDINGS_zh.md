@@ -120,7 +120,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 | 5×5 cm 三渲染器实测 mean luma（A / R / V） | `0.0210469 / 0.0210472 / 0.0210292` | 离散度 `0.0857%` |
 
 - 全图像素有限、无饱和（全 24 帧最大像素 `0.313`，远低于 Redshift 约 `21.1` 上限）；各形状的长宽比不改变 `area_cm2` 标度律（同面积 25 cm² 的 5×5、10×2.5、2.5×10 三形状 `R/A` 误差分别 `+0.0015% / -0.0018% / -0.0050%`）。
-- 证据：`data/real_size_validation.json`、`data/real_size_measurements.csv`、`outputs/real_size_primary`。离线模型/CLI 通过 `--area-cm2`（默认 `1.0`）提供同一公式。
+- 证据：`data/real_size_validation.json`、`data/real_size_measurements.csv`（原始运行目录见实验命令参数 `--run-dir <real-size-run-dir>`）。离线模型/CLI 通过 `--area-cm2`（默认 `1.0`）提供同一公式。
 
 ## 5. 换算公式与两参数拆分
 
@@ -226,7 +226,7 @@ V-Ray 目标只能设 `intensityMult = J_V`。
 
 这两个原场景是不同灯光角色、带纹理颜色、不同面积/缩放且包含 dome 灯的美术 look 场景，Arnold 与 V-Ray 两侧的强度比值随灯变化（不是等亮度配对），因此不直接拿原场景做标定。
 
-**派生副本真实场景测试**（`scripts/run_lookdev_test.py`，`data/lookdev_scene_test.json`）：只读打开 `lookDev_v01_1_ARN.mb`，在 `outputs/lookdev_scene_test_final/` 生成三个派生 `.mb`（不写回源场景）：
+**派生副本真实场景测试**（`scripts/run_lookdev_test.py`，`data/lookdev_scene_test.json`）：只读打开 `--source-scene` 指定的 `lookDev_v01_1_ARN.mb`，在 `<lookdev-run-dir>/` 生成三个派生 `.mb`（不写回源场景）：
 
 - 断开 3 盏面光颜色贴图并设为白色；删除 dome 灯、dome HDR 与灯光贴图节点；3 个 mesh 替换为纯漫反射灰材质（albedo 0.5，各渲染器原生 shader）；保留 3 盏面光原始世界 transform（位置/旋转/`50×50 cm` 缩放，`area_cm2=2500`）。
 - Arnold 源灯：`intensity=1, normalize=True`，曝光较原场景统一降 2 档为 `14.0 / 15.5 / 19.0`（避开 Redshift 约 21.1 饱和）；Redshift 默认目标灯用面积感知模型换算为 `I=1, E≈0.712153 / 2.212153 / 5.712153`；V-Ray 目标灯换算为 `intensityMult≈1.635575 / 4.626104 / 52.338389`（均在相同世界位置/缩放创建并回读）。
@@ -318,9 +318,9 @@ GI 关下全图 `mean Y`（A/B/C 为单灯，D 为三灯）：
 - **lookDev 派生测试边界**：为进行跨渲染器亮度对比，派生副本将原场景 3 个 mesh 的材质统一替换为纯漫反射灰、移除 dome 与缺失 HDR、断开灯光贴图并统一白色、Arnold 曝光整体降 2 档；因此该测试验证的是灯光几何/面积/多灯位置与换算的一致性，不覆盖原 lookDev 的贴图灯光颜色、dome 补光、复杂 PBR 材质或间接光。
 - **非插件**：本仓库只测量与提供离线换算模型/常数，不实现灯光转换插件、不修改 `materialConvert` 或其它产品代码。
 
-## 11. P1 补充：Dome、归一化/单位模式与几何范围（2026-12-23）
+## 11. Dome、面光模式与几何标定（2026-12-23）
 
-P1 独立实验完整报告、方法、表格和复现命令见 [P1 标定（中文）](p1-calibration/README_zh.md) / [English](p1-calibration/README.md)，精炼数据在 `data/p1_dome_calibration.json`、`data/p1_area_modes.json`、`data/p1_geometry.json`。既有面积常数未改动。
+该组独立实验完整报告、方法、表格和复现命令见 [Dome、面光模式与几何标定（中文）](dome-area-calibration/README_zh.md) / [English](dome-area-calibration/README.md)，精炼数据在 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`。既有面积常数未改动。
 
 - **Dome**：只读 `brown_photostudio_07_8k_adj.hdr`（8192×4096，SHA-256 `473b16b4…137bb9`，`Linear Rec.709 (sRGB)` → ACEScg）与白/彩色常量，在 256×256 灰卡直接光场景覆盖强度/曝光与 normalize true/false。相对 Arnold 默认，常量差 ≤0.037%、HDRI 差 ≤0.313%；过原点线性残差 ≤0.041%。标定 profile 用 `factor=1.0, power=0` 保留原始 `J`，不用固定倍率补偿过滤/采样。Redshift `mapSource=Shader` 忽略 `exposure0`（曝光 ±1 平均亮度均 `0.2164143`），`mapSource=Texture` 生效（`0.1082326/0.4329289`，4×）；配置 `exposure_condition={"mapSource":0}`。HDRI 背景在 yaw 0°/30° 与 V-Ray 亮度相关 `0.995083–0.998825`（对数亮度 `0.996010–0.997079`），旋转 30° 后同引擎相关降到 `0.108–0.115`（对数亮度 `0.192–0.202`）。
 - **Area 新模式的系数**：Arnold `normalize=false`：`k=4.0,p=1`（lab 自由强度指数 0.999998，real_cm 面积斜率 1.000000，最大误差 0.000024%）。V-Ray `units=1..4`：`k=6.377634195707588 / 0.008014286109283243 / 4355.871291817964 / 5.473848845179782`（见数据文件与报告），`p=0 / 1 / 0 / 1`；lab 线性残差 ≤0.0224%，real_cm 5×5 cm 误差 ≤0.157%。Redshift `unitsType=1..4` 未测，不猜测。
@@ -330,17 +330,17 @@ P1 独立实验完整报告、方法、表格和复现命令见 [P1 标定（中
 
 ```powershell
 python -m unittest discover -s tests
-python scripts/run_experiment.py --phase calibration --out-dir outputs/calibration_primary --overwrite
+python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
 python scripts/generate_validation_cases.py
-python scripts/run_experiment.py --phase validation --out-dir outputs/validation_primary --overwrite
-python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir outputs/calibration_redshift_normalized --overwrite
-python scripts/run_experiment.py --phase real_size --out-dir outputs/real_size_primary --overwrite
-python scripts/analyze_real_size.py --run-dir outputs/real_size_primary --out-dir data
-python scripts/run_lookdev_test.py --run-dir outputs/lookdev_scene_test_final
-python scripts/build_curated_data.py --calibration-run outputs/calibration_primary --validation-run outputs/validation_primary --redshift-normalized-run outputs/calibration_redshift_normalized --real-size-run outputs/real_size_primary --lookdev-run outputs/lookdev_scene_test_final --out-dir data
+python scripts/run_experiment.py --phase validation --out-dir <validation-run-dir> --overwrite
+python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
+python scripts/run_experiment.py --phase real_size --out-dir <real-size-run-dir> --overwrite
+python scripts/analyze_real_size.py --run-dir <real-size-run-dir> --out-dir data
+python scripts/run_lookdev_test.py --source-scene <path-to-lookdev-scene> --run-dir <lookdev-run-dir>
+python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --validation-run <validation-run-dir> --redshift-normalized-run <redshift-normalized-run-dir> --real-size-run <real-size-run-dir> --lookdev-run <lookdev-run-dir> --out-dir data
 ```
 
 - 离线模型/CLI：`python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold`（1×1 输出 `exposure=3.000135`）；加 `--area-cm2 25` 输出 5×5 cm 灯的 `exposure=7.643991`；`python -m light_lab convert --from vray --intensity 30 --to redshift`（1×1 默认拆分 `exposure=4.909246`）；`python -m light_lab constants` 同时打印主常数与 `normalize=True` 变体常数。
-- 原始证据：`outputs/calibration_primary`、`outputs/validation_primary`、`outputs/calibration_redshift_normalized`、`outputs/real_size_primary`、`outputs/lookdev_scene_test_final`（EXR/PFM/场景/日志/build_report/render_manifest，被 `.gitignore` 忽略）；精炼数据在 `data/`（含 `real_size_validation.json`、`real_size_measurements.csv`、`lookdev_scene_test.json`、`lookdev_scene_measurements.csv`）。§9 实景验证的精炼数据另见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)，完整表格、图表与原始记录索引见 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)。
+- 原始证据：各实验运行目录（`<calibration-run-dir>`、`<validation-run-dir>`、`<redshift-normalized-run-dir>`、`<real-size-run-dir>`、`<lookdev-run-dir>`；含 EXR/PFM/场景/日志/build_report/render_manifest，运行目录由 `.gitignore` 忽略）；精炼数据在 `data/`（含 `real_size_validation.json`、`real_size_measurements.csv`、`lookdev_scene_test.json`、`lookdev_scene_measurements.csv`）。§9 实景验证的精炼数据另见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)，完整表格、图表与原始记录索引见 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)。
 - 环境与哈希：`data/provenance.json`（Maya/插件/OCIO 版本、场景 sha256、进程耗时、水印许可命中为空记录、Redshift 逐帧进程记录、real_size 与 lookDev 测试进程记录）。
-- 测试：22 个离线 unittest 全部通过（PFM 统计、拟合与闭合、模型换算与拆分、主/次要常数校验、面积感知换算、真实尺寸数据阈值、由 `measurements.csv` 重算常数与验证阈值）。
+- 测试：49 个离线 unittest 全部通过（PFM 统计、拟合与闭合、模型换算与拆分、主/次要常数校验、面积感知换算、真实尺寸数据阈值、由 `measurements.csv` 重算常数与验证阈值、Dome/面积模式/几何精炼数据语义 ID 与输入目录无关性回归）。

@@ -1,4 +1,4 @@
-"""Checks for the P1 area-mode and dome calibration curated data."""
+"""Checks for the dome calibration, area-mode and area-geometry curated data."""
 
 import json
 import math
@@ -10,9 +10,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-AREA_PATH = os.path.join(ROOT, "data", "p1_area_modes.json")
-DOME_PATH = os.path.join(ROOT, "data", "p1_dome_calibration.json")
-GEOMETRY_PATH = os.path.join(ROOT, "data", "p1_geometry.json")
+AREA_PATH = os.path.join(ROOT, "data", "area_modes.json")
+DOME_PATH = os.path.join(ROOT, "data", "dome_calibration.json")
+GEOMETRY_PATH = os.path.join(ROOT, "data", "area_geometry.json")
+LEGACY_PATH_KEYS = {"run_dir_rel", "baseline_run_dir_rel"}
 
 
 def iter_strings(value):
@@ -26,7 +27,32 @@ def iter_strings(value):
         yield value
 
 
-class P1AreaModesDataTests(unittest.TestCase):
+def iter_keys(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield key
+            yield from iter_keys(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from iter_keys(item)
+
+
+def assert_decoupled_run_fields(testcase, doc):
+    testcase.assertFalse(LEGACY_PATH_KEYS.intersection(iter_keys(doc)))
+    for value in iter_strings(doc):
+        lower = value.lower()
+        testcase.assertNotIn("outputs/", lower)
+        testcase.assertNotRegex(lower, r"(?<![a-z0-9])p(?:\d+|x)[_-]")
+        testcase.assertNotIn("\\", value)
+
+
+def assert_sha256_hex(testcase, value):
+    testcase.assertIsInstance(value, str)
+    testcase.assertEqual(len(value), 64)
+    int(value, 16)
+
+
+class AreaModesDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with open(AREA_PATH, "r", encoding="utf-8") as handle:
@@ -34,7 +60,7 @@ class P1AreaModesDataTests(unittest.TestCase):
 
     def test_schema_existing_and_new_constants(self):
         doc = self.doc
-        self.assertEqual(doc["schema"], "maya_light_lab_p1_area_modes_v1")
+        self.assertEqual(doc["schema"], "maya_light_lab_area_modes_v2")
         existing = doc["baseline"]["existing_constants"]
         self.assertAlmostEqual(existing["arnold_per_redshift"], 4.000374316520818, places=12)
         self.assertAlmostEqual(existing["arnold_per_vray"], 4.0069097111599605, places=12)
@@ -70,6 +96,28 @@ class P1AreaModesDataTests(unittest.TestCase):
                                        0.0 if fit["rounded_power"] == 0 else 1.0,
                                        delta=0.002)
                 self.assertEqual(fit["max_abs_log_residual"] < 0.0005, True)
+
+    def test_semantic_run_ids_and_fingerprints(self):
+        doc = self.doc
+        self.assertEqual(
+            set(doc["modes"]),
+            {"arnold_unnorm", "vray_u1", "vray_u2", "vray_u3", "vray_u4"},
+        )
+        for name, info in doc["modes"].items():
+            self.assertEqual(info["lab"]["run_id"], "area_modes_%s_lab" % name)
+            self.assertEqual(info["real_size"]["run_id"],
+                             "area_modes_%s_real_size" % name)
+            self.assertEqual(info["real_size"]["baseline_run_id"],
+                             "real_size_arnold_normalize_true")
+            for shape in info["real_size"]["shapes"]:
+                assert_sha256_hex(self, shape["mode"]["exr_sha256"])
+                assert_sha256_hex(self, shape["arnold_normalized_baseline"]["exr_sha256"])
+        first = doc["modes"]["arnold_unnorm"]["real_size"]["shapes"][0]
+        self.assertEqual(first["mode"]["exr_sha256"],
+                         "9690999aa9bad6597c32bf26b640c97844b8c07632b1d54c0b21d0a011aa88b6")
+        self.assertEqual(first["arnold_normalized_baseline"]["exr_sha256"],
+                         "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247")
+        assert_decoupled_run_fields(self, doc)
 
     def test_no_absolute_paths_in_curated_data(self):
         for value in iter_strings(self.doc):
@@ -135,7 +183,7 @@ class CompareRgbRegressionTests(unittest.TestCase):
         self.assertAlmostEqual(identical["log_luma_pearson"], 1.0, places=12)
 
 
-class P1DomeDataTests(unittest.TestCase):
+class DomeCalibrationDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with open(DOME_PATH, "r", encoding="utf-8") as handle:
@@ -143,11 +191,13 @@ class P1DomeDataTests(unittest.TestCase):
 
     def test_schema_asset_and_color_space(self):
         doc = self.doc
-        self.assertEqual(doc["schema"], "maya_light_lab_p1_dome_calibration_v1")
+        self.assertEqual(doc["schema"], "maya_light_lab_dome_calibration_v2")
         asset = doc["scope"]["hdr_asset"]
         self.assertEqual(asset["basename"], "brown_photostudio_07_8k_adj.hdr")
         self.assertEqual(asset["size_bytes"], 100876871)
-        self.assertEqual(len(asset["sha256"]), 64)
+        self.assertEqual(
+            asset["sha256"],
+            "473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9")
         self.assertEqual(doc["scope"]["hdr_color_space"], "Linear Rec.709 (sRGB)")
 
     def test_illumination_ratios_and_mode_coverage(self):
@@ -172,11 +222,31 @@ class P1DomeDataTests(unittest.TestCase):
 
     def test_redshift_exposure_mode_probe(self):
         probe = self.doc["redshift_exposure_mode_probe"]
+        expected_ids = {
+            ("shader", "-1.0"): "dome_exposure_probe_shader_neg1",
+            ("shader", "1.0"): "dome_exposure_probe_shader_pos1",
+            ("texture", "-1.0"): "dome_exposure_probe_texture_neg1",
+            ("texture", "1.0"): "dome_exposure_probe_texture_pos1",
+        }
+        for mode in ("shader", "texture"):
+            for exposure, run in probe[mode]["runs"].items():
+                self.assertEqual(run["run_id"], expected_ids[(mode, exposure)])
+                assert_sha256_hex(self, run["exr_sha256"])
+                self.assertTrue(run["exr_relpath"].startswith("renders/"))
+        self.assertEqual(
+            probe["shader"]["runs"]["-1.0"]["exr_sha256"],
+            "a2250ae535c385abc3bf60032aa119626a968999a40e1ca2045ed5406b02bd34")
         self.assertAlmostEqual(probe["shader"]["ratio_pos_over_neg"], 1.0, delta=0.01)
         self.assertTrue(probe["shader"]["shader_ignores_exposure0"])
         self.assertFalse(probe["shader"]["resolved_exposure_applies"])
         self.assertAlmostEqual(probe["texture"]["ratio_pos_over_neg"], 4.0, delta=0.05)
         self.assertTrue(probe["texture"]["resolved_exposure_applies"])
+
+    def test_semantic_run_ids_and_decoupled_paths(self):
+        doc = self.doc
+        self.assertEqual(doc["illumination"]["run_id"], "dome_illumination")
+        self.assertEqual(doc["orientation"]["run_id"], "dome_orientation")
+        assert_decoupled_run_fields(self, doc)
 
     def test_orientation_alignment_and_rotation(self):
         orientation = self.doc["orientation"]
@@ -198,8 +268,8 @@ class P1DomeDataTests(unittest.TestCase):
             self.assertNotIn("Program Files", value)
 
 
-@unittest.skipUnless(os.path.isfile(GEOMETRY_PATH), "geometry curated data not generated yet")
-class P1GeometryDataTests(unittest.TestCase):
+@unittest.skipUnless(os.path.isfile(GEOMETRY_PATH), "area geometry curated data not generated yet")
+class AreaGeometryDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with open(GEOMETRY_PATH, "r", encoding="utf-8") as handle:
@@ -207,14 +277,26 @@ class P1GeometryDataTests(unittest.TestCase):
 
     def test_schema_and_mode_coverage(self):
         doc = self.doc
-        self.assertEqual(doc["schema"], "maya_light_lab_p1_geometry_v1")
-        self.assertIn("arnold_norm_true", doc["modes"])
-        for name in ("arnold_norm_false", "redshift_default", "redshift_norm_true",
-                     "vray_units0", "vray_units1", "vray_units2", "vray_units3", "vray_units4"):
+        self.assertEqual(doc["schema"], "maya_light_lab_area_geometry_v2")
+        expected_modes = ("arnold_norm_true", "arnold_norm_false", "redshift_default",
+                          "redshift_norm_true", "vray_units0", "vray_units1",
+                          "vray_units2", "vray_units3", "vray_units4")
+        for name in expected_modes:
             self.assertIn(name, doc["modes"])
+            self.assertEqual(doc["modes"][name]["run_id"],
+                             "area_geometry_%s" % name)
         self.assertEqual(doc["scene"]["axes"]["distance_cm"], [4.0, 8.0, 16.0])
         self.assertEqual(doc["scene"]["axes"]["area_cm2"], [1.0, 4.0, 16.0])
         self.assertEqual(doc["scene"]["axes"]["incidence_angle_deg"], [0.0, 30.0, 60.0, 75.0])
+        for info in doc["modes"].values():
+            for items in info["conditions"].values():
+                for item in items:
+                    assert_sha256_hex(self, item["exr_sha256"])
+                    self.assertTrue(item["exr_relpath"].startswith("renders/"))
+        first = doc["modes"]["arnold_norm_true"]["conditions"]["reference"][0]
+        self.assertEqual(first["exr_sha256"],
+                         "035477c0ed9974e44c76b791c688d63f942e5a8f14315a76c05a5e05ba0f3017")
+        assert_decoupled_run_fields(self, doc)
 
     def test_no_absolute_paths(self):
         for value in iter_strings(self.doc):

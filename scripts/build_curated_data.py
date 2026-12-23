@@ -6,9 +6,9 @@ normalize=False (RedshiftPhysicalLight default), V-Ray units=0.
 
 Usage:
   python scripts/build_curated_data.py \
-      --calibration-run outputs/calibration_primary \
-      --validation-run outputs/validation_primary \
-      --redshift-normalized-run outputs/calibration_redshift_normalized \
+      --calibration-run <calibration-run-dir> \
+      --validation-run <validation-run-dir> \
+      --redshift-normalized-run <redshift-normalized-run-dir> \
       --out-dir data
 """
 

@@ -1,5 +1,5 @@
 {
-  "schema": "maya_light_lab_p1_geometry_v1",
+  "schema": "maya_light_lab_area_geometry_v2",
   "description": "Synthetic 40x40 cm gray diffuse card, 3 cm orthographic view, GI off, 256x256 linear EXR. Each mode keeps S_ref=48 at the reference condition using the calibrated model; area-axis native parameters are adjusted by the model and distance/incidence keep fixed area=4 cm2 and reference parameters.",
   "scene": {
     "receiver_cm": [
@@ -40,7 +40,7 @@
   "modes": {
     "arnold_norm_true": {
       "renderer": "arnold",
-      "run_dir_rel": "outputs/p1_geometry/geometry_arnold_norm_true",
+      "run_id": "area_geometry_arnold_norm_true",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10596697714379388,
       "reference_ratio_to_arnold_default_pct": 0.0,
@@ -251,7 +251,7 @@
     },
     "arnold_norm_false": {
       "renderer": "arnold",
-      "run_dir_rel": "outputs/p1_geometry/geometry_arnold_norm_false",
+      "run_id": "area_geometry_arnold_norm_false",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10596698638050839,
       "reference_ratio_to_arnold_default_pct": 8.716597155178363e-06,
@@ -462,7 +462,7 @@
     },
     "redshift_default": {
       "renderer": "redshift",
-      "run_dir_rel": "outputs/p1_geometry/geometry_redshift_default",
+      "run_id": "area_geometry_redshift_default",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10596812955177991,
       "reference_ratio_to_arnold_default_pct": 0.0010875161461587624,
@@ -673,7 +673,7 @@
     },
     "redshift_norm_true": {
       "renderer": "redshift",
-      "run_dir_rel": "outputs/p1_geometry/geometry_redshift_norm_true",
+      "run_id": "area_geometry_redshift_norm_true",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10596812115180045,
       "reference_ratio_to_arnold_default_pct": 0.0010795891676851355,
@@ -884,7 +884,7 @@
     },
     "vray_units0": {
       "renderer": "vray",
-      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units0",
+      "run_id": "area_geometry_vray_units0",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10625588709854128,
       "reference_ratio_to_arnold_default_pct": 0.2726414988278414,
@@ -1095,7 +1095,7 @@
     },
     "vray_units1": {
       "renderer": "vray",
-      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units1",
+      "run_id": "area_geometry_vray_units1",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10624856156232454,
       "reference_ratio_to_arnold_default_pct": 0.2657284619420164,
@@ -1306,7 +1306,7 @@
     },
     "vray_units2": {
       "renderer": "vray",
-      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units2",
+      "run_id": "area_geometry_vray_units2",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10624969508648974,
       "reference_ratio_to_arnold_default_pct": 0.2667981576111256,
@@ -1517,7 +1517,7 @@
     },
     "vray_units3": {
       "renderer": "vray",
-      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units3",
+      "run_id": "area_geometry_vray_units3",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10624985583376656,
       "reference_ratio_to_arnold_default_pct": 0.26694985324420273,
@@ -1728,7 +1728,7 @@
     },
     "vray_units4": {
       "renderer": "vray",
-      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units4",
+      "run_id": "area_geometry_vray_units4",
       "reference_condition": "ref_side2_d8_a0",
       "reference_mean_luma": 0.10624791023644775,
       "reference_ratio_to_arnold_default_pct": 0.2651138120818963,

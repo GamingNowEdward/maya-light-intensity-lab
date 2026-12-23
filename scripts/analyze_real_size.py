@@ -2,7 +2,7 @@
 """Analyze the real-size cm scene run: validate area-aware cross-renderer mapping.
 
 Usage:
-  python scripts/analyze_real_size.py --run-dir outputs/real_size_primary --out-dir data
+  python scripts/analyze_real_size.py --run-dir <real-size-run-dir> --out-dir data
 """
 
 from __future__ import annotations

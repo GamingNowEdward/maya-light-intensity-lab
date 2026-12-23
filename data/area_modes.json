@@ -1,6 +1,6 @@
 {
-  "schema": "maya_light_lab_p1_area_modes_v1",
-  "description": "P1 area follow-up modes: Arnold normalize=false and V-Ray units=1..4, lab 1x1 calibration plus real_cm shape validation against the existing Arnold normalize=true real_size baseline.",
+  "schema": "maya_light_lab_area_modes_v2",
+  "description": "Area-mode calibration: Arnold normalize=false and V-Ray units=1..4, lab 1x1 calibration plus real_cm shape validation against the existing Arnold normalize=true real_size baseline.",
   "baseline": {
     "g_arnold_normalized_lab": 0.0036123058129980483,
     "existing_constants": {
@@ -29,7 +29,7 @@
         "arnold_normalize": false
       },
       "lab": {
-        "run_dir_rel": "outputs/p1_area_modes/arnold_unnorm_lab",
+        "run_id": "area_modes_arnold_unnorm_lab",
         "case_count": 11,
         "free_law": {
           "renderer": "arnold",
@@ -122,8 +122,8 @@
       },
       "k_lab_relative_to_arnold_default": 4.0,
       "real_size": {
-        "run_dir_rel": "outputs/p1_area_modes/arnold_unnorm_real",
-        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "run_id": "area_modes_arnold_unnorm_real_size",
+        "baseline_run_id": "real_size_arnold_normalize_true",
         "shapes": [
           {
             "shape_label": "rect10x2p5",
@@ -466,7 +466,7 @@
         "vray_units": 1
       },
       "lab": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u1_lab",
+        "run_id": "area_modes_vray_u1_lab",
         "case_count": 6,
         "free_law": {
           "renderer": "vray",
@@ -535,8 +535,8 @@
       },
       "k_lab_relative_to_arnold_default": 6.377634195707588,
       "real_size": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u1_real",
-        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "run_id": "area_modes_vray_u1_real_size",
+        "baseline_run_id": "real_size_arnold_normalize_true",
         "shapes": [
           {
             "shape_label": "rect10x2p5",
@@ -879,7 +879,7 @@
         "vray_units": 2
       },
       "lab": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u2_lab",
+        "run_id": "area_modes_vray_u2_lab",
         "case_count": 6,
         "free_law": {
           "renderer": "vray",
@@ -948,8 +948,8 @@
       },
       "k_lab_relative_to_arnold_default": 0.008014286109283243,
       "real_size": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u2_real",
-        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "run_id": "area_modes_vray_u2_real_size",
+        "baseline_run_id": "real_size_arnold_normalize_true",
         "shapes": [
           {
             "shape_label": "rect10x2p5",
@@ -1292,7 +1292,7 @@
         "vray_units": 3
       },
       "lab": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u3_lab",
+        "run_id": "area_modes_vray_u3_lab",
         "case_count": 6,
         "free_law": {
           "renderer": "vray",
@@ -1361,8 +1361,8 @@
       },
       "k_lab_relative_to_arnold_default": 4355.871291817964,
       "real_size": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u3_real",
-        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "run_id": "area_modes_vray_u3_real_size",
+        "baseline_run_id": "real_size_arnold_normalize_true",
         "shapes": [
           {
             "shape_label": "rect10x2p5",
@@ -1705,7 +1705,7 @@
         "vray_units": 4
       },
       "lab": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u4_lab",
+        "run_id": "area_modes_vray_u4_lab",
         "case_count": 6,
         "free_law": {
           "renderer": "vray",
@@ -1774,8 +1774,8 @@
       },
       "k_lab_relative_to_arnold_default": 5.473848845179782,
       "real_size": {
-        "run_dir_rel": "outputs/p1_area_modes/vray_u4_real",
-        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "run_id": "area_modes_vray_u4_real_size",
+        "baseline_run_id": "real_size_arnold_normalize_true",
         "shapes": [
           {
             "shape_label": "rect10x2p5",

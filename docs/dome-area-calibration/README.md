@@ -1,6 +1,6 @@
-# P1 calibration: dome, area normalization/unit modes and geometric applicability
+# Dome, area-mode and geometry calibration: normalization, unit modes and geometric applicability
 
-[中文](README_zh.md) · 2026-12-23 · Scope: independent `light-intensity-lab` experiments on Maya 2024 using isolated headless `mayapy` + `Render.exe`; existing area coefficients were not changed. Curated results: [`../../data/p1_dome_calibration.json`](../../data/p1_dome_calibration.json), [`../../data/p1_area_modes.json`](../../data/p1_area_modes.json), [`../../data/p1_geometry.json`](../../data/p1_geometry.json).
+[中文](README_zh.md) · 2026-12-23 · Scope: independent `light-intensity-lab` experiments on Maya 2024 using isolated headless `mayapy` + `Render.exe`; existing area coefficients were not changed. Curated results: [`../../data/dome_calibration.json`](../../data/dome_calibration.json), [`../../data/area_modes.json`](../../data/area_modes.json), [`../../data/area_geometry.json`](../../data/area_geometry.json).
 
 ## 1. Dome: white/colored constants, HDRI and orientation
 
@@ -12,8 +12,8 @@
 
 ## 2. Area: new normalization and V-Ray unit modes
 
-- **Method:** 256×256 lab 1×1 reference scene (white rectangular light + 4×4 gray card, orthographic, GI off) calibrated `k` and linearity; real_cm shape scene (8 rectangles, area 6.25–400 cm², aspect 1:1/4:1/1:4, 10×10 cm card, light ~34.4 cm away) checked area exponent and 5×5 cm error against the existing Arnold `normalize=true` real_size baseline.
-- **Results (`data/p1_area_modes.json`):**
+- **Method:** 256×256 lab 1×1 reference scene (white rectangular light + 4×4 gray card, orthographic, GI off) calibrated `k` and linearity; real_cm shape scene (8 rectangles, area 6.25–400 cm², aspect 1:1/4:1/1:4, 10×10 cm card, light ~34.4 cm away) checked area exponent and 5×5 cm error against the Arnold `normalize=true` real_size baseline supplied via `--real-baseline-run <real-size-run-dir>`.
+- **Results (`data/area_modes.json`):**
 
 | Mode | measured `k` vs Arnold normalized | `p` | lab free intensity exponent | lab through-origin max residual | real_cm area slope | max 5×5 cm error |
 |---|---:|---:|---:|---:|---:|---:|
@@ -28,7 +28,7 @@
 ## 3. Area / distance / incidence applicability
 
 - **Method:** synthetic 40×40 cm gray diffuse card (albedo 0.5), 3 cm orthographic view, GI off, 256×256; reference condition is a 2×2 cm light at 8 cm, 0°, with native parameters adjusted by each calibrated model to common predicted `S_ref=48`. Distance `4/8/16 cm`, area side `1/4 cm` (`1/4/16 cm²`), incidence `0/30/60/75°` (light placed at 8 cm along the incidence direction; 2×2 cm light). Eight frames per mode across nine modes (Arnold true/false, Redshift default/norm true, V-Ray units 0..4).
-- **Results (`data/p1_geometry.json`):**
+- **Results (`data/area_geometry.json`):**
 
 | Mode / axis | ratio vs Arnold at reference | condition change vs that ratio (pp) | absolute response range vs reference |
 |---|---:|---:|---:|
@@ -36,30 +36,35 @@
 | Redshift default / norm true | +0.0011% | area −0.0012..+0.0037; distance −0.0087..+0.0028; angle +0.0020..+0.0124 | same scale as Arnold (0.825–1.056 / 0.273–3.054 / 0.278–0.882) |
 | V-Ray units 0..4 | reference `+0.265%..+0.273%` (`units=0` example `+0.273%`) | area `−0.075..+0.021`; distance `−0.202..+0.253`; `units=0` angle `−1.075..−0.115`; after normalizing each mode by its own reference point, mode spread ≤`0.004 pp` (max `0.001787 pp`) | `0.825–1.056 / 0.272–3.062 / 0.275–0.881` |
 
-  V-Ray vs Arnold unnormalized deviations (`units=0..4`, recomputed from `data/p1_geometry_measurements.csv`): at reference 0° they are `+0.265%..+0.273%` (the `+0.273%` quoted elsewhere is the `units=0` example), and at 75° `−0.812%..−0.803%` (`−0.803%` is the `units=0` example); other specific points for `units=0` include 30° `+0.157%`, 60° `−0.298%`, distance 4 cm `+0.526%`, 16 cm `+0.071%`, area side 1 cm `+0.294%`, 4 cm `+0.198%`. At a fixed condition, the raw ratio spread across the five modes is at most `0.008901 pp` (75°); after dividing each mode by its own reference point, the normalized response spread is at most `0.001787 pp` (this is the quantity bounded by `≤0.004 pp`). Incidence is the only sign-changing axis (≈1.07 pp span); distance/area residuals stay within ±0.25 pp. Arnold normalized/unnormalized profiles have identical relative geometry (`factor=4, p=1` relation), as do Redshift normalized/default profiles, supporting the paired-profile model. Normalized-family absolute response still varies strongly with light size/distance/angle (near-field geometric redistribution), so the model is a cross-renderer unit calibration, not an absolute pixel-equivalence prediction; no fixed factor should compensate GI/occlusion differences.
+  V-Ray vs Arnold unnormalized deviations (`units=0..4`, recomputed from `data/area_geometry_measurements.csv`): at reference 0° they are `+0.265%..+0.273%` (the `+0.273%` quoted elsewhere is the `units=0` example), and at 75° `−0.812%..−0.803%` (`−0.803%` is the `units=0` example); other specific points for `units=0` include 30° `+0.157%`, 60° `−0.298%`, distance 4 cm `+0.526%`, 16 cm `+0.071%`, area side 1 cm `+0.294%`, 4 cm `+0.198%`. At a fixed condition, the raw ratio spread across the five modes is at most `0.008901 pp` (75°); after dividing each mode by its own reference point, the normalized response spread is at most `0.001787 pp` (this is the quantity bounded by `≤0.004 pp`). Incidence is the only sign-changing axis (≈1.07 pp span); distance/area residuals stay within ±0.25 pp. Arnold normalized/unnormalized profiles have identical relative geometry (`factor=4, p=1` relation), as do Redshift normalized/default profiles, supporting the paired-profile model. Normalized-family absolute response still varies strongly with light size/distance/angle (near-field geometric redistribution), so the model is a cross-renderer unit calibration, not an absolute pixel-equivalence prediction; no fixed factor should compensate GI/occlusion differences.
 
 ## 4. Reproduction and raw evidence
 
-Disposable profiles live under ignored `outputs/`. Pass the read-only HDRI with `<path-to-hdr>`; no repository script or data hardcodes a local path.
+Disposable profiles and raw run directories are chosen by the user and supplied through CLI placeholders; they are ignored by git. Pass the read-only HDRI with `<path-to-hdr>`; angle-bracket tokens are placeholders to replace with real paths. No repository script or curated data hardcodes a local path.
 
 ```powershell
 python scripts/generate_dome_cases.py
-python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_illumination_256 --width 256 --height 256 --overwrite
-python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_orientation_256 --width 256 --height 256 --overwrite
-python scripts/analyze_dome_calibration.py --illumination-run outputs/p1_dome_illumination_256 --orientation-run outputs/p1_dome_orientation_256 --out-dir data
-python scripts/generate_p1_area_cases.py
-# run each *_lab.json (lab) and *_real.json (real_cm) via run_experiment.py --phase custom;
-# Arnold adds --arnold-normalize false, V-Ray adds --vray-units <1..4>
-python scripts/analyze_p1_area_modes.py
-python scripts/generate_p1_geometry_cases.py
-# run each geometry_<mode>.json via run_experiment.py --phase custom --scene-profile geometry
-python scripts/analyze_p1_geometry.py
+python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir <dome-illumination-run-dir> --width 256 --height 256 --overwrite
+python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir <dome-orientation-run-dir> --width 256 --height 256 --overwrite
+# probe root must contain run_shader_em1/, run_shader_e1/, run_texture_em1/ and run_texture_e1/
+python scripts/analyze_dome_calibration.py --illumination-run <dome-illumination-run-dir> --orientation-run <dome-orientation-run-dir> --redshift-exposure-probe <redshift-exposure-probe-root> --out-dir data
+python scripts/generate_area_mode_cases.py --out-dir <area-mode-case-dir>
+# run each <area-mode-case-dir>/*_lab.json (lab) and *_real.json (real_cm) via run_experiment.py --phase custom;
+# output subdirectories must be <area-modes-run-root>/<mode>_lab and <area-modes-run-root>/<mode>_real
+# for mode in arnold_unnorm, vray_u1, vray_u2, vray_u3, vray_u4; Arnold adds --arnold-normalize false,
+# V-Ray adds --vray-units <1..4>; --real-baseline-run accepts a real_size phase run directory
+python scripts/analyze_area_modes.py --run-root <area-modes-run-root> --real-baseline-run <real-size-run-dir> --out-dir data
+python scripts/generate_area_geometry_cases.py --out-dir <area-geometry-case-dir>
+# run each <area-geometry-case-dir>/geometry_<mode>.json via run_experiment.py --phase custom --scene-profile geometry;
+# output subdirectories must be <area-geometry-run-root>/geometry_<mode> for the nine mode keys
+python scripts/analyze_area_geometry.py --run-root <area-geometry-run-root> --out-dir data
 ```
 
-- Raw dome runs: `outputs/p1_dome_illumination_256/`, `outputs/p1_dome_orientation_256/`, static probe `outputs/p1_dome_probe_rs/` (EXR/PFM, isolated profiles, build reports, manifests, logs).
-- Raw area runs: `outputs/p1_area_modes/{arnold_unnorm,vray_u1..u4}_{lab,real}/`; baseline `outputs/real_size_primary/`.
-- Raw geometry runs: `outputs/p1_geometry/geometry_<mode>/` (9 modes × 8 frames, 256×256).
-- Curated data: `data/p1_dome_calibration.json`, `data/p1_dome_measurements.csv`, `data/p1_area_modes.json`, `data/p1_area_modes_real_size.csv`, `data/p1_geometry.json`, `data/p1_geometry_measurements.csv`, `data/dome_illumination_cases.json`, `data/dome_orientation_cases.json`. Raw outputs are ignored by git; regenerate with the commands above.
+- Raw dome runs: `<dome-illumination-run-dir>/` (EXR/PFM, isolated profiles, build reports, manifests, logs), `<dome-orientation-run-dir>/`, and optional exposure probe `<redshift-exposure-probe-root>/` with `run_shader_em1/`, `run_shader_e1/`, `run_texture_em1/`, `run_texture_e1/`.
+- Raw area runs: `<area-modes-run-root>/{arnold_unnorm,vray_u1..u4}_{lab,real}/` (each run directory contains `json/measurements_raw.json`, EXR/PFM, build reports, manifests, logs); baseline real_size run `<real-size-run-dir>/`.
+- Raw geometry runs: `<area-geometry-run-root>/geometry_<mode>/` (9 modes × 8 frames, 256×256).
+- Curated data: `data/dome_calibration.json`, `data/dome_measurements.csv`, `data/area_modes.json`, `data/area_modes_real_size.csv`, `data/area_geometry.json`, `data/area_geometry_measurements.csv`, `data/dome_illumination_cases.json`, `data/dome_orientation_cases.json`. Raw outputs are ignored by git; regenerate with the commands above.
+- **Schema v2 and provenance decoupling:** the three curated JSONs upgrade from v1 (`maya_light_lab_dome_calibration_v1`, `maya_light_lab_area_modes_v1`, `maya_light_lab_area_geometry_v1`) to `maya_light_lab_dome_calibration_v2`, `maya_light_lab_area_modes_v2` and `maya_light_lab_area_geometry_v2`. The v1 `run_dir_rel` / `baseline_run_dir_rel` fields are removed and replaced by path-independent semantic IDs: `illumination.run_id = dome_illumination`, `orientation.run_id = dome_orientation`, `dome_exposure_probe_<shader|texture>_<neg1|pos1>`, `area_modes_<mode>_lab`, `area_modes_<mode>_real_size`, `real_size_arnold_normalize_true` (`baseline_run_id`) and `area_geometry_<mode>`. This is a breaking field-level change for v1 readers: read `run_id` / `baseline_run_id` instead. Raw run locations are supplied only through the analyzer CLI and never stored in curated JSON. Run-relative `exr_relpath` and the real fingerprints (`exr_sha256`, HDR asset SHA-256) are preserved for traceability; see [DATA_zh.md](../DATA_zh.md) for the field table.
 
 ## 5. Limits
 

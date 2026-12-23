@@ -21,7 +21,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 
 `area_cm2` 因子只作用于面积敏感渲染器（`Redshift normalize=False`、`V-Ray units=0`）；Arnold `normalize=True` 与 Redshift `normalize=True` 为面积归一化，不使用该项。V-Ray `intensityMult` 与 Redshift 默认有效强度几乎 1:1（`1.00163`）；Arnold 归一化有效强度在 1×1 cm 下约为它们的 1/4。Redshift `normalize=True` 与 Arnold 约 1:1（`1.00009`）。
 
-本仓库是独立研究仓，不修改给定 lookDev 场景、`materialConvert` 或任何其它产品仓库，也不是它们的运行时依赖。全部几何由脚本合成生成（另在忽略目录 `outputs/` 下生成给定 lookDev 场景的派生副本）；每次渲染均使用无头 `mayapy` + `Render.exe` 在隔离 Maya profile 中完成，不驱动前台 Maya 客户端。
+本仓库是独立研究仓，不修改给定 lookDev 场景、`materialConvert` 或任何其它产品仓库，也不是它们的运行时依赖。全部几何由脚本合成生成（另在用户指定的忽略运行目录下生成给定 lookDev 场景的派生副本）；每次渲染均使用无头 `mayapy` + `Render.exe` 在隔离 Maya profile 中完成，不驱动前台 Maya 客户端。
 
 ## 文档导航
 
@@ -31,7 +31,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [原生灯光属性 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md)：三个灯光节点的属性名、默认值、枚举与实验配置
 - [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
 - [数据说明 (DATA_zh.md)](DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
-- [P1 标定（中英）](p1-calibration/README_zh.md) / [English](p1-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/p1_dome_calibration.json`、`data/p1_area_modes.json`、`data/p1_geometry.json`
+- [Dome、面光模式与几何标定（中英）](dome-area-calibration/README_zh.md) / [English](dome-area-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
 
 ## 核心结果
 
@@ -41,7 +41,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - **给定 lookDev 场景测试**（`lookDev_v01_1_ARN.mb` 派生副本；灯光贴图断开并设为白色、移除 dome、替换为纯漫反射灰材质、保留原三盏 50×50 cm 面光变换）：Arnold / Redshift 默认 / V-Ray 的全画面平均线性亮度离散度 **0.200%**（5×5 分区最大离散度 **0.432%**）。
 - **灯尺寸行为（0.5×/1×/2× 探针）**：Redshift 默认与 V-Ray `units=0` 行为几乎一致（相对单位尺寸预测：0.5× → `0.259×`，2× → `3.518×`）；Arnold `normalize=True` 与 Redshift `normalize=True` 保持在单位尺寸附近（`1.036×` / `0.880×`，近场几何重分布）。离线模型/CLI 已通过 `--area-cm2` 支持矩形灯面积感知换算；超出已测范围、非矩形形状和极端距离尚未验证。
 - **Redshift 边界**：输出在约 `21.1` 亮度以上会饱和，因此标定点都控制在饱和区以下；Redshift 采用每帧独立 `Render.exe` 进程渲染，避免多帧 OptiX RT reset 导致的灯光状态异常。
-- **P1 后续（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [P1 标定](p1-calibration/README_zh.md)。
+- **Dome、面光模式与几何标定（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [Dome、面光模式与几何标定](dome-area-calibration/README_zh.md)。
 
 ## 快速开始
 
@@ -54,19 +54,21 @@ python -m light_lab constants
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
 python -m light_lab convert --from vray --intensity 30 --to redshift
-python scripts/run_experiment.py --phase calibration --out-dir outputs/calibration_primary --overwrite
+python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
 python scripts/generate_validation_cases.py
-python scripts/run_experiment.py --phase validation --out-dir outputs/validation_primary --overwrite
-python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir outputs/calibration_redshift_normalized --overwrite
-python scripts/run_experiment.py --phase real_size --out-dir outputs/real_size_primary --overwrite
-python scripts/analyze_real_size.py --run-dir outputs/real_size_primary --out-dir data
-python scripts/run_lookdev_test.py --run-dir outputs/lookdev_scene_test_final
-python scripts/build_curated_data.py
+python scripts/run_experiment.py --phase validation --out-dir <validation-run-dir> --overwrite
+python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
+python scripts/run_experiment.py --phase real_size --out-dir <real-size-run-dir> --overwrite
+python scripts/analyze_real_size.py --run-dir <real-size-run-dir> --out-dir data
+python scripts/run_lookdev_test.py --source-scene <path-to-lookdev-scene> --run-dir <lookdev-run-dir>
+python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --validation-run <validation-run-dir> --redshift-normalized-run <redshift-normalized-run-dir> --real-size-run <real-size-run-dir> --lookdev-run <lookdev-run-dir> --out-dir data
 ```
 
 - `unittest` 离线运行，不需要 Maya、渲染器或网络。
 - `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。
-- `scripts/run_experiment.py` 负责构建、渲染并提取真实 Maya 场景；渲染只写入指定 `outputs/` 目录。Redshift 采用每帧独立进程渲染，避免多帧 RT 状态异常。`scripts/run_lookdev_test.py` 在 `outputs/` 下生成给定 lookDev 场景的派生副本；源场景不会被修改。详见 [RENDERING_zh.md](RENDERING_zh.md)。
+尖括号占位符由用户替换为选定的目录/文件路径；所选运行目录由 `.gitignore` 忽略。`run_lookdev_test.py` 需要显式提供 `--source-scene` 与 `--run-dir`，`build_curated_data.py` 的各个运行目录参数必须指向前述命令生成的对应 run 目录。
+
+- `scripts/run_experiment.py` 负责构建、渲染并提取真实 Maya 场景；渲染只写入指定运行目录。Redshift 采用每帧独立进程渲染，避免多帧 RT 状态异常。`scripts/run_lookdev_test.py` 在指定运行目录下生成给定 lookDev 场景的派生副本；源场景不会被修改。详见 [RENDERING_zh.md](RENDERING_zh.md)。
 
 ## 最小目录结构
 
@@ -74,7 +76,6 @@ python scripts/build_curated_data.py
 light_lab/        离线模型/CLI、PFM 统计、拟合、无头 Maya 场景构建、提取、lookDev 场景构建
 scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
 data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 数据、provenance
-docs/             中文研究文档
+docs/            中英文研究文档（含 `dome-area-calibration/` 与 `real-scene-validation/` 双语专题）
 tests/            离线标准库 unittest 套件
-outputs/          生成的渲染/日志/场景/隔离 profile（已忽略）
 ```

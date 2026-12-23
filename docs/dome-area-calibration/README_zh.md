@@ -1,12 +1,12 @@
-# P1 标定：Dome、面光归一化/单位模式与几何适用范围
+# Dome、面光模式与几何标定：归一化、单位模式与几何适用范围
 
-中文 / [English](README.md) · 日期：2026-12-23 · 范围：`light-intensity-lab` 独立实验（Maya 2024，隔离无头 `mayapy` + `Render.exe`），既有面积常数未改动。精炼结果在 [`../../data/p1_dome_calibration.json`](../../data/p1_dome_calibration.json)、[`../../data/p1_area_modes.json`](../../data/p1_area_modes.json) 和 [`../../data/p1_geometry.json`](../../data/p1_geometry.json)。
+中文 / [English](README.md) · 日期：2026-12-23 · 范围：`light-intensity-lab` 独立实验（Maya 2024，隔离无头 `mayapy` + `Render.exe`），既有面积常数未改动。精炼结果在 [`../../data/dome_calibration.json`](../../data/dome_calibration.json)、[`../../data/area_modes.json`](../../data/area_modes.json) 和 [`../../data/area_geometry.json`](../../data/area_geometry.json)。
 
 ## 1. Dome：白色/彩色常量、HDRI、方向
 
 - **资产与口径**：只读使用 `brown_photostudio_07_8k_adj.hdr`（`8192×4096`，3 通道 float HDR，100,876,871 字节，SHA-256 `473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9`）。每个渲染器的 Maya `file` 节点显式设 `colorSpace = "Linear Rec.709 (sRGB)"`，场景工作空间 `ACEScg`，`colorManagementEnabled=true`。HDRI 的 Dome Transform 按实测 `yaw_degrees` 基准对齐到同一世界方向（Arnold `-90°`、Redshift `180°`、V-Ray Spherical `0°`）。全画面 `mean Y` 为原始线性 EXR 的 Rec.709 加权比较代理（非 ACEScg 物理亮度）。
 - **照明场景**：256×256，lab 灰色纯漫反射卡片（反照率 0.5），正交相机，仅直接光（GI 关），无降噪/钳制/色调映射。每渲染器、每模式 4 帧：Arnold/Redshift `intensity {0.5,1,2} × exposure {-1,1}` 组合覆盖 `(1,-1),(1,1),(0.5,0),(2,0)`；V-Ray `intensityMult {0.5,1,2,4}`。Arnold `aiNormalize` 与 Redshift `normalize` 各测 `true/false`；V-Ray 无 normalize 属性。
-- **亮度结果（`data/p1_dome_calibration.json`）**：相对 Arnold `aiNormalize=true` 默认：
+- **亮度结果（`data/dome_calibration.json`）**：相对 Arnold `aiNormalize=true` 默认：
 
 | 渲染器 / 模式 | 白色常量 | 彩色常量 `(0.8,0.35,0.15)` | HDRI | 强度指数（白/彩/HDRI 自由拟合） |
 |---|---:|---:|---:|---:|
@@ -32,8 +32,8 @@
 
 ## 2. Area：新增归一化与 V-Ray 单位模式
 
-- **方法**：lab 1×1 参考场景 256×256（白色面光 + 4×4 灰卡、正交相机、GI 关）标定 `k` 与线性；real_cm 场景 8 个矩形形状（面积 6.25–400 cm²，长宽比 1:1/4:1/1:4，10×10 cm 卡片、灯距约 34.4 cm）验证面积指数与 5×5 cm 交叉误差，基线为既有 `outputs/real_size_primary` 的 Arnold `normalize=true`。
-- **结果（`data/p1_area_modes.json`）**：
+- **方法**：lab 1×1 参考场景 256×256（白色面光 + 4×4 灰卡、正交相机、GI 关）标定 `k` 与线性；real_cm 场景 8 个矩形形状（面积 6.25–400 cm²，长宽比 1:1/4:1/1:4，10×10 cm 卡片、灯距约 34.4 cm）验证面积指数与 5×5 cm 交叉误差，基线为通过 `--real-baseline-run <real-size-run-dir>` 传入的 Arnold `normalize=true` real_size 运行。
+- **结果（`data/area_modes.json`）**：
 
 | 模式 | 实测 `k`（相对 Arnold `normalize=true`） | `p` | lab 自由强度指数 | lab 过原点最大残差 | real_cm 面积斜率 | 5×5 cm 最大误差 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -48,7 +48,7 @@
 ## 3. 面积 / 距离 / 入射角适用范围
 
 - **方法**：合成 40×40 cm 中性灰漫反射卡片（反照率 0.5），正交相机宽 3 cm（cam `(0,0,35)`），GI 关，256×256；参考条件 2×2 cm 灯、距离 8 cm、入射角 0°，用各自标定模型调节原生参数使 `S_ref=48`。距离轴 `4/8/16 cm`、面积轴 side `1/4 cm`（area `1/4/16 cm²`）、入射角轴 `0/30/60/75°`（灯位置绕原点按入射角放到距离 8 cm 处，2×2 cm 灯）。每个 mode 8 帧；9 个 mode：Arnold true/false、Redshift default/norm true、V-Ray units 0..4。
-- **结果（`data/p1_geometry.json`）**：
+- **结果（`data/area_geometry.json`）**：
 
 | mode / 轴 | 相对 Arnold 参考点比值 | 相对该比值的条件变化范围（pp） | 绝对响应范围（相对参考条件） |
 |---|---:|---:|---:|
@@ -57,30 +57,35 @@
 | Redshift norm true | +0.0011% | 面积 −0.0012..+0.0037；距离 −0.0087..+0.0028；角度 +0.0020..+0.0124 | 同上 |
 | V-Ray units 0..4 | 参考 `+0.265%..+0.273%`（`units=0` 为 `+0.273%`） | 面积 `−0.075..+0.021`；距离 `−0.202..+0.253`；角度 `units=0` 为 `−1.075..−0.115`；按各自参考点归一化后模式间差 ≤`0.004 pp`（最大 `0.001787 pp`） | `0.825–1.056 / 0.272–3.062 / 0.275–0.881` |
 
-  V-Ray 相对 Arnold 的未归一化偏差（`units=0..4`，由 `data/p1_geometry_measurements.csv` 重算）：参考 0° 为 `+0.265%..+0.273%`（文中 `+0.273%` 为 `units=0` 示例），75° 为 `−0.812%..−0.803%`（`−0.803%` 为 `units=0` 示例）；`units=0` 的具体比值还包括 30° `+0.157%`、60° `−0.298%`、距离 4 cm `+0.526%`、16 cm `+0.071%`、面积 side 1 cm `+0.294%`、4 cm `+0.198%`。`units=0..4` 五种模式在同一条件下的原始比值极差最大 `0.008901 pp`（75°）；各模式先除以自身参考点后，归一化响应差最大 `0.001787 pp`（文中 `≤0.004 pp` 指此口径）。入射角是唯一变号轴，量级最大约 1.07 pp；距离和面积残差在 ±0.25 pp 内。Arnold 归一化/未归一化两 profile 的相对几何响应几乎完全一致（`factor=4,p=1` 关系），Redshift 归一化/默认两模式也一致，支持双 profile 的等价性。归一化族的绝对响应仍随灯尺寸/距离/角度明显变化（近场几何重分布），因此模型只应作为跨渲染器单位标定，不应用作绝对像素等价预测，也不添加固定倍率补偿 GI/遮挡差异。
+  V-Ray 相对 Arnold 的未归一化偏差（`units=0..4`，由 `data/area_geometry_measurements.csv` 重算）：参考 0° 为 `+0.265%..+0.273%`（文中 `+0.273%` 为 `units=0` 示例），75° 为 `−0.812%..−0.803%`（`−0.803%` 为 `units=0` 示例）；`units=0` 的具体比值还包括 30° `+0.157%`、60° `−0.298%`、距离 4 cm `+0.526%`、16 cm `+0.071%`、面积 side 1 cm `+0.294%`、4 cm `+0.198%`。`units=0..4` 五种模式在同一条件下的原始比值极差最大 `0.008901 pp`（75°）；各模式先除以自身参考点后，归一化响应差最大 `0.001787 pp`（文中 `≤0.004 pp` 指此口径）。入射角是唯一变号轴，量级最大约 1.07 pp；距离和面积残差在 ±0.25 pp 内。Arnold 归一化/未归一化两 profile 的相对几何响应几乎完全一致（`factor=4,p=1` 关系），Redshift 归一化/默认两模式也一致，支持双 profile 的等价性。归一化族的绝对响应仍随灯尺寸/距离/角度明显变化（近场几何重分布），因此模型只应作为跨渲染器单位标定，不应用作绝对像素等价预测，也不添加固定倍率补偿 GI/遮挡差异。
 
 ## 4. 复现与原始证据
 
-本机一次性 profile 均位于 `outputs/`（不提交）。命令中以 `<path-to-hdr>` 传入只读 HDRI 路径，不在仓库脚本中硬编码本机路径。
+一次性 profile 与原始运行目录由用户选择并通过 CLI 占位符传入（由 `.gitignore` 忽略，不提交）。命令中以 `<path-to-hdr>` 传入只读 HDRI 路径；尖括号 token 均为需替换的占位符，不在仓库脚本或精炼数据中硬编码本机路径。
 
 ```powershell
 python scripts/generate_dome_cases.py
-python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_illumination_256 --width 256 --height 256 --overwrite
-python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_orientation_256 --width 256 --height 256 --overwrite
-python scripts/analyze_dome_calibration.py --illumination-run outputs/p1_dome_illumination_256 --orientation-run outputs/p1_dome_orientation_256 --out-dir data
-python scripts/generate_p1_area_cases.py
-# 逐 mode 用 run_experiment.py --phase custom 运行 *_lab.json（lab）与 *_real.json（real_cm），
-# Arnold 加 --arnold-normalize false，V-Ray 加 --vray-units <1..4>
-python scripts/analyze_p1_area_modes.py
-python scripts/generate_p1_geometry_cases.py
-# 各 geometry_<mode>.json 用 run_experiment.py --phase custom --scene-profile geometry 运行
-python scripts/analyze_p1_geometry.py
+python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir <dome-illumination-run-dir> --width 256 --height 256 --overwrite
+python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir <dome-orientation-run-dir> --width 256 --height 256 --overwrite
+# 曝光探针根目录必须包含 run_shader_em1/、run_shader_e1/、run_texture_em1/、run_texture_e1/
+python scripts/analyze_dome_calibration.py --illumination-run <dome-illumination-run-dir> --orientation-run <dome-orientation-run-dir> --redshift-exposure-probe <redshift-exposure-probe-root> --out-dir data
+python scripts/generate_area_mode_cases.py --out-dir <area-mode-case-dir>
+# 用 run_experiment.py --phase custom 运行 <area-mode-case-dir> 下各 *_lab.json（lab）与 *_real.json（real_cm）；
+# 输出子目录必须为 <area-modes-run-root>/<mode>_lab 与 <area-modes-run-root>/<mode>_real，
+# <mode> 取 arnold_unnorm、vray_u1、vray_u2、vray_u3、vray_u4；Arnold 加 --arnold-normalize false，
+# V-Ray 加 --vray-units <1..4>；--real-baseline-run 指向 real_size phase 生成的运行目录
+python scripts/analyze_area_modes.py --run-root <area-modes-run-root> --real-baseline-run <real-size-run-dir> --out-dir data
+python scripts/generate_area_geometry_cases.py --out-dir <area-geometry-case-dir>
+# 用 run_experiment.py --phase custom --scene-profile geometry 运行各 geometry_<mode>.json；
+# 输出子目录必须为 <area-geometry-run-root>/geometry_<mode>（9 个 mode 键）
+python scripts/analyze_area_geometry.py --run-root <area-geometry-run-root> --out-dir data
 ```
 
-- Dome 原始 run：`outputs/p1_dome_illumination_256/`（EXR/PFM、隔离 profile、build_report、render_manifest、logs）、`outputs/p1_dome_orientation_256/`、静态曝光探针 `outputs/p1_dome_probe_rs/`。
-- 面光原始 run：`outputs/p1_area_modes/{arnold_unnorm,vray_u1..u4}_{lab,real}/`（每目录含 `json/measurements_raw.json`、EXR/PFM、build_report、manifest、logs）；基线沿用 `outputs/real_size_primary/`。
-- 几何原始 run：`outputs/p1_geometry/geometry_<mode>/`（9 个 mode × 8 帧，256×256）。
-- 精炼数据：`data/p1_dome_calibration.json`、`data/p1_dome_measurements.csv`、`data/p1_area_modes.json`、`data/p1_area_modes_real_size.csv`、`data/p1_geometry.json`、`data/p1_geometry_measurements.csv`、`data/dome_illumination_cases.json`、`data/dome_orientation_cases.json`。原始输出不含于仓库，重跑时按上述命令生成。
+- Dome 原始 run：`<dome-illumination-run-dir>/`（EXR/PFM、隔离 profile、build_report、render_manifest、logs）、`<dome-orientation-run-dir>/`、静态曝光探针 `<redshift-exposure-probe-root>/`（包含 `run_shader_em1/`、`run_shader_e1/`、`run_texture_em1/`、`run_texture_e1/`）。
+- 面光原始 run：`<area-modes-run-root>/{arnold_unnorm,vray_u1..u4}_{lab,real}/`（每目录含 `json/measurements_raw.json`、EXR/PFM、build_report、manifest、logs）；基线 real_size 运行目录 `<real-size-run-dir>/`。
+- 几何原始 run：`<area-geometry-run-root>/geometry_<mode>/`（9 个 mode × 8 帧，256×256）。
+- 精炼数据：`data/dome_calibration.json`、`data/dome_measurements.csv`、`data/area_modes.json`、`data/area_modes_real_size.csv`、`data/area_geometry.json`、`data/area_geometry_measurements.csv`、`data/dome_illumination_cases.json`、`data/dome_orientation_cases.json`。原始输出不含于仓库，重跑时按上述命令生成。
+- **schema v2 与溯源解耦**：三份精炼 JSON 从 v1（`maya_light_lab_dome_calibration_v1`、`maya_light_lab_area_modes_v1`、`maya_light_lab_area_geometry_v1`）升级为 `maya_light_lab_dome_calibration_v2`、`maya_light_lab_area_modes_v2`、`maya_light_lab_area_geometry_v2`。v1 的 `run_dir_rel` / `baseline_run_dir_rel` 已移除，替换为与输入目录路径无关的稳定实验语义 ID：`illumination.run_id = dome_illumination`、`orientation.run_id = dome_orientation`、`dome_exposure_probe_<shader|texture>_<neg1|pos1>`、`area_modes_<mode>_lab`、`area_modes_<mode>_real_size`、`real_size_arnold_normalize_true`（`baseline_run_id`）与 `area_geometry_<mode>`。这是对 v1 读取方的破坏性字段变更，应改读 `run_id` / `baseline_run_id`。原始运行目录仅通过分析脚本 CLI 参数传入，不写入精炼数据；`exr_relpath` 仍相对各自 run 目录，`exr_sha256`、HDR 资产 SHA-256 等真实指纹保持不变以保留可追溯性。字段说明见 [DATA_zh.md](../DATA_zh.md)。
 
 ## 5. 限制
 

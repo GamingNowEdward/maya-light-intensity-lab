@@ -7,13 +7,13 @@ Everything runs without a foreground Maya client:
   3. light_lab.extract                  (oiiotool EXR->PFM + patch statistics)
 
 Example (from the repository root):
-  python scripts/run_experiment.py --phase calibration --out-dir outputs/calibration_primary --overwrite
-  python scripts/run_experiment.py --phase validation  --out-dir outputs/validation_primary  --overwrite
+  python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
+  python scripts/run_experiment.py --phase validation  --out-dir <validation-run-dir>  --overwrite
 
 Redshift defaults to its fresh-node setting normalize=False and is rendered
 one frame per Render.exe process. The secondary normalized-Redshift calibration:
   python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift \
-      --redshift-normalize true --out-dir outputs/calibration_redshift_normalized --overwrite
+      --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
 """
 
 from __future__ import annotations

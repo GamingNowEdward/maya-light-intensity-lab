@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Real-scene validation in a derived copy of the supplied lookDev ARN scene.
 
-For each renderer a derived scene is built under outputs/lookdev_scene_test:
+For each renderer a derived scene is built in the directory passed to --run-dir:
 light color textures are disconnected (white lights), the dome is removed,
 mesh materials are replaced by a neutral pure diffuse gray, and the three
 original 50x50 cm area lights keep their transforms. Arnold uses the source
