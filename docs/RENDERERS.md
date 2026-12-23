@@ -1,0 +1,175 @@
+# Renderer configuration and extension guide
+
+[中文](RENDERERS_zh.md)
+
+This repository resolves renderer-specific knowledge from configuration and keeps measured calibration data separate from those descriptions. The core modules no longer branch on renderer names when they build experiments, scenes, render plans, basic analysis or area intensity conversions.
+
+## 1. Architecture
+
+Three concepts are kept separate:
+
+| Concept | Where it lives | Examples |
+|---|---|---|
+| Renderer | `config/renderers.json` + `config/renderers/<id>.json` | `arnold`, `redshift`, `vray`, or a new renderer |
+| Light kind | `lights` in a renderer config | `area`, `dome` (a renderer may support only one) |
+| Operating mode | `modes` in a renderer config | normalization on/off, unit modes, legacy conversion variants |
+
+Responsibility split:
+
+- [`config/renderers.json`](../config/renderers.json) indexes renderer configs, declares conversion tokens, shared scene profiles, Area real-size shapes and shared Dome experiment materials/orientation values.
+- `config/renderers/<id>.json` describes node types, attributes, plugin/render dispatch flags, intensity models, Area behavior, experiment grids, renderer settings and capabilities.
+- [`light_lab/registry.py`](../light_lab/registry.py) is the single read-only query layer. It validates configs, resolves tokens/modes, answers capability and calibrated-status queries, computes effective intensity semantics and loads measured calibration data.
+- `light_lab/adapters/<id>.py` isolates the small set of renderer-specific Maya operations behind a five-function interface.
+- `data/` remains the only home for measured constants. `data/mapping.json` is the historical measured schema; new renderers can use a separate calibration data file referenced by config.
+
+Set `LIGHT_LAB_RENDERERS_CONFIG` to an alternative manifest path (or a directory containing `renderers.json`) to load an out-of-tree configuration tree or a test fixture.
+
+## 2. Configuration reference
+
+### 2.1 Manifest (`config/renderers.json`)
+
+Required schema: `maya_light_lab_renderers_v1`.
+
+- `renderers`: ordered `{renderer_id: relative_config_path}`. The order is preserved by `registry.renderer_ids()` and legacy case generation.
+- `tokens`: ordered `{token: {"renderer": id, "mode": mode}}`. Existing tokens are preserved: `arnold`, `redshift`, `vray`, `redshift_normalized`. A token is only registered here when its mode has a calibration data source and conversion capability.
+- `scene_profiles`: geometry parameters shared by synthetic scenes (`receiver_size`, `camera_position`, `orthographic_width`, `light_position`, clip planes).
+- `area_experiment.real_size_shapes`: shared label/width/height shape list for real-size Area experiments.
+- `dome_experiment`: shared `default_hdr_color_space`, material/color list, orientation yaws and orientation-camera settings.
+
+### 2.2 Renderer config (`config/renderers/<id>.json`)
+
+Required schema: `maya_light_lab_renderer_v1`.
+
+| Field | Meaning |
+|---|---|
+| `id`, `display_name` | Renderer identity and display label |
+| `adapter` | Dotted Python module implementing the adapter interface |
+| `plugin.name` | Maya plugin name used when loading the renderer |
+| `plugin.render_command` | Token passed to `Render.exe -r` (defaults to renderer id) |
+| `plugin.render_one_frame_per_process` | Render one frame per process (used for Redshift) |
+| `capabilities` | Lists per capability: `lights`, `experiment`, `analysis`, `conversion` |
+| `default_mode` | Mode used when none is selected explicitly |
+| `modes.<name>` | `options`, `area_behavior` (`type`: `normalized`/`scaled`/`unknown`, `area_power`: `0`/`1`/`null`), `capabilities` (`experiment`, `conversion`) and optional `calibration_key` |
+| `lights.<kind>` | `node_type`, `creation` (`shading_node` or `transform_node`), naming fields, `attributes`, `intensity_model`, `configure` static/option/required attribute descriptions, readback lists; Dome also has `yaw_baseline_degrees`, color channels and orientation readback attrs |
+| `receiver_material` | Material node type, creation style, required/optional parameters (`"albedo"` placeholder) and output attribute |
+| `renderer_settings` | Experiment renderer options node/settings (consumed by the adapter) |
+| `build_cli` | Optional mapping from canonical options to legacy build CLI flags (`arg -> type`) |
+| `experiment.area` / `experiment.dome` | Per-renderer experiment grids, probe points, ID patterns, real-size inputs, normalize modes and orientation patterns |
+| `calibration` | Data source description: `format` (`mapping_v2` or `scales_v1`) and `file` path relative to the project/config root |
+
+The intensity model describes both the native effective formula and Maya attribute names:
+
+```json
+{
+  "intensity_model": {
+    "type": "intensity_exposure",
+    "intensity_attr": "gainAttr",
+    "exposure_attr": "expAttr",
+    "exposure_base": 2.0,
+    "supports_split": true
+  }
+}
+```
+
+`type` is `intensity_exposure` or `intensity_only`. `exposure_ignored_when` can describe contextual exceptions (used by Redshift Dome HDRI Shader mode). Area modes declare whether brightness scales with light area through `area_behavior`; measured scale factors never live in this file.
+
+### 2.3 Measured calibration data
+
+Historical renders keep using [`data/mapping.json`](../data/mapping.json) through format `mapping_v2` with compatibility keys such as `redshift_default`, `vray_default`, `redshift_normalize_true`, `arnold_normalized`. Nothing in `data/mapping.json` was rewritten.
+
+A new renderer can add measured data without code changes:
+
+```json
+{
+  "schema": "maya_light_lab_calibration_scales_v1",
+  "scales": {
+    "default": {"arnold_per_effective": 2.5}
+  }
+}
+```
+
+Reference it from the renderer config as `"calibration": {"format": "scales_v1", "file": "data/calibration_<id>.json"}` and set `calibration_key` on the convertible mode. The Area power comes from the mode's `area_behavior`; the factor comes from this data file.
+
+### 2.4 Uncalibrated renderers
+
+A renderer can be used for experiments as soon as its config and adapter load, even when its calibration file is absent or its mode has `capabilities.conversion: false`:
+
+- case generation, scene building, render dispatch and basic analysis use the configured mode/intensity model;
+- `light_lab.model` area conversion checks `capabilities.conversion`, the mode's conversion capability, configured calibration source and data availability; if any is missing it raises `ValueError` with a "not calibrated for conversion" reason instead of guessing constants.
+
+### 2.5 One light kind only
+
+A renderer may define only `lights.area` or only `lights.dome`, listing that kind in `capabilities.lights`. `registry.supports_light()` drives builders and generators: queries or functions for the missing kind fail clearly, while default case generation selects only renderers that support the requested kind.
+
+## 3. Adapter interface
+
+Each adapter module provides five callables:
+
+```python
+def create_light(cmds, renderer_cfg, kind): ...
+def configure_light(cmds, renderer_cfg, kind, transform, shape,
+                    options=None, color=None): ...
+def create_receiver_material(cmds, renderer_cfg, receiver,
+                             albedo=0.5, name="receiver_mat"): ...
+def wire_dome_hdri(cmds, renderer_cfg, transform, shape,
+                   hdr_path, color_space, options=None): ...
+def configure_renderer(cmds, renderer_cfg, width, height, frame_count): ...
+```
+
+The built-in adapters [`light_lab/adapters/arnold.py`](../light_lab/adapters/arnold.py), [`redshift.py`](../light_lab/adapters/redshift.py) and [`vray.py`](../light_lab/adapters/vray.py) are thin: most node creation, attribute assignment, material creation and attribute readback are handled by shared configuration-driven helpers in [`light_lab/maya_util.py`](../light_lab/maya_util.py). True special Maya operations (renderer option node creation, HDRI wiring, rare attribute quirks) stay in the adapters.
+
+## 4. Registry query API
+
+Common queries from `light_lab.registry`:
+
+```python
+registry.renderer_ids()                 # registered renderers (optionally kind="area")
+registry.token_names()                  # conversion tokens (legacy names preserved)
+registry.resolve_token("redshift_normalized")
+registry.supports_light("vray", "area")
+registry.supports("vray", "conversion", "area")
+registry.mode_config("vray", "units_2")
+registry.area_behavior("redshift", "default")
+registry.intensity_model("arnold", "dome")
+registry.light_config("redshift", "dome")
+registry.capabilities("vray")
+registry.adapter("vray")
+registry.plugin("vray")["name"]
+registry.render_command("vray")
+registry.render_one_frame_per_process("redshift")
+registry.effective_intensity("redshift", 1.0, 1.0, kind="area")
+registry.calibration_status("redshift")
+registry.is_calibrated("new_renderer")
+```
+
+`python -m light_lab renderers [--json]` prints a summary of the active configuration. Existing CLI commands remain unchanged: `convert`, `constants`, `effective`.
+
+## 5. Generic pipeline
+
+- **Case generation**: [`light_lab/experiments.py`](../light_lab/experiments.py) exposes `area_pilot_cases`, `area_calibration_cases`, `area_real_size_cases`, `dome_illumination_cases` and `dome_orientation_cases`. `light_lab.cases` keeps the legacy phase names (`pilot`, `calibration`, `real_size`, fixed `validation_cases.json`) and delegates generic Area cases to config data. `scripts/generate_dome_cases.py` is config-driven and accepts an optional `--renderers` subset.
+- **Scene building**: [`maya_build.py`](../light_lab/maya_build.py) and [`dome_build.py`](../light_lab/dome_build.py) read renderer id, node/attribute names, intensity model, scene profiles and mode options through the registry, then call the loaded adapter. No builder code needs editing for a new renderer.
+- **Render dispatch**: [`light_lab/dispatch.py`](../light_lab/dispatch.py) builds scene build commands and render plans from registry/plugin flags (`render_command`, `render_one_frame_per_process`); `scripts/run_experiment.py` and `scripts/run_dome_experiment.py` use it. Their default `--renderers` selects renderers with the corresponding experiment capability (Area or Dome); explicitly listed renderers without that capability are rejected before touching the run directory or overwrite marker.
+- **Extraction and basic analysis**: [`extract.py`](../light_lab/extract.py) and [`analysis.py`](../light_lab/analysis.py) derive native effective intensity and two-parameter behavior from the configured intensity model; `fit_through_origin`, `fit_free_law` and `calibration_report` work for registered renderers.
+- **Area intensity conversion**: [`light_lab/model.py`](../light_lab/model.py) resolves tokens through the registry, validates split support/`area_behavior` and reads factors from calibration data. Existing legacy mapping-v2 behavior and precision are preserved, including `redshift_normalized`, `load_mapping`, `convert`, `split_effective`, `params_for_arnold_equivalent` and `--area-cm2`.
+
+## 6. Adding a renderer
+
+1. Add `config/renderers/<id>.json` (and an entry in `config/renderers.json`).
+2. Create `light_lab/adapters/<id>.py` with the five functions above (reuse `light_lab.maya_util` where possible).
+3. Declare the supported light kind(s), modes and `area_behavior`; add only the modes you really support.
+4. For experiments, fill `experiment.area` and/or `experiment.dome` grids/patterns and shared manifest sections if needed. No measured constants here.
+5. Register a conversion token only if the mode has conversion capability and measured calibration data; otherwise leave it experiment-only or report `calibration_status` as uncalibrated until data exists.
+6. Verify offline:
+   - `python -m unittest tests.test_renderer_registry` exercises a temporary virtual renderer (area-only and dome-only) through registry, case generation, scene-builder helpers, render plans, analysis and conversion, including the uncalibrated refusal and adding a `scales_v1` data file.
+   - `python -m light_lab renderers` shows the new renderer/modes.
+   - `python -m unittest discover -s tests` runs all compatibility regressions.
+
+For a real render, build cases with the generic experiment helpers or `--phase custom --cases-json`, then use the existing headless workflow in [RENDERING.md](RENDERING.md). Specialized lookDev/geometry/dome analysis scripts continue to model the three original renderers and their historical data formats; generic extension does not require changing them.
+
+## 7. Compatibility and remaining boundaries
+
+- `data/mapping.json`, `data/native_defaults.json`, validation/measurement files and all historical result data are unchanged.
+- Legacy tokens, CLI arguments, module constants (`RENDERERS`, `RENDERER_TOKENS`, `TWO_PARAM_TOKENS`, `MAPPING_PATH`, `SPLIT_MODES`) and legacy function signatures remain available.
+- `build_cli` keeps existing build flags (`--arnold-normalize`, `--redshift-normalize`, `--redshift-units`, `--vray-units`) for the original renderers; a new renderer uses its default mode options unless it configures legacy flag mappings.
+- The derived lookDev builder and specialized analysis scripts (`lookdev_build.py`, `build_curated_data.py`, `analyze_real_size.py`, `analyze_area_*.py`, `analyze_dome_calibration.py`, `run_lookdev_test.py`) retain their original three-renderer research-specific branches and output schemas. This is intentional for historical research reproducibility, not part of the generic extension path.
+- The mapping-v2 compatibility keys are confined to calibration extraction; new renderers should use `scales_v1` data files. No external converter runtime dependency is introduced.

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import math
 
+from . import registry
+
 
 def mean(values):
     values = list(values)
@@ -86,14 +88,23 @@ def ols(rows, target):
 
 
 def is_two_param(renderer):
-    return renderer in ("arnold", "redshift")
+    reg = registry.get_registry()
+    try:
+        if renderer in reg.token_names():
+            renderer_id, mode = reg.resolve_token(renderer)
+        else:
+            renderer_id, mode = renderer, reg.default_mode(renderer)
+        return reg.intensity_model(renderer_id, "area", mode=mode)["type"] == "intensity_exposure"
+    except ValueError:
+        return False
 
 
 def native_effective(case):
-    intensity = float(case["intensity"])
-    if case["renderer"] in ("arnold", "redshift"):
-        return intensity * (2.0 ** float(case.get("exposure", 0.0)))
-    return intensity
+    context = {key: case[key] for key in ("material", "map_source", "exposure_applies")
+               if key in case}
+    return registry.effective_intensity(
+        case["renderer"], float(case["intensity"]), case.get("exposure", 0.0),
+        kind=case.get("light_kind", "area"), mode=case.get("mode"), context=context)
 
 
 def fit_through_origin(records):
@@ -149,7 +160,7 @@ def fit_free_law(records):
         out["exposure_coefficient"] = beta[2]
         out["exposure_coefficient_stderr"] = result["stderr"][2]
         out["implied_exposure_base"] = math.exp(beta[2])
-        out["expected_exposure_coefficient_ln2"] = math.log(2.0)
+        out["expected_exposure_coefficient_ln2"] = math.log(registry.exposure_base(renderer))
     return out
 
 
@@ -164,13 +175,25 @@ def group_by_renderer(records):
     return groups
 
 
-def calibration_report(records):
+def calibration_report(records, renderers=None):
     """Fit per-renderer law + cross constants from calibration records."""
     cal = [r for r in records if r.get("role") == "calibration" and float(r.get("light_scale", 1.0)) == 1.0]
     groups = group_by_renderer(cal)
+    if renderers is None:
+        registered = registry.renderer_ids("area")
+        selected = [renderer for renderer in registered if renderer in groups]
+        for renderer in groups:
+            if renderer not in selected and renderer not in registered:
+                selected.append(renderer)
+        if not selected:
+            selected = list(groups.keys())
+    else:
+        if isinstance(renderers, str):
+            renderers = [item.strip() for item in renderers.split(",") if item.strip()]
+        selected = list(renderers)
     out = {"per_renderer": {}, "constants": {}}
     g = {}
-    for renderer in ("arnold", "redshift", "vray"):
+    for renderer in selected:
         recs = groups.get(renderer, [])
         if len(recs) < 3:
             raise ValueError("not enough calibration records for %s" % renderer)
@@ -178,14 +201,10 @@ def calibration_report(records):
         origin = fit_through_origin(recs)
         out["per_renderer"][renderer] = {"free_law": free, "through_origin": origin}
         g[renderer] = origin["g"]
-    g_a, g_r, g_v = g["arnold"], g["redshift"], g["vray"]
-    out["constants"] = {
-        "g_arnold": g_a, "g_redshift": g_r, "g_vray": g_v,
-        "arnold_per_redshift": g_r / g_a,
-        "arnold_per_vray": g_v / g_a,
-        "redshift_per_vray": g_v / g_r,
-        "redshift_per_arnold": g_a / g_r,
-        "vray_per_arnold": g_a / g_v,
-        "vray_per_redshift": g_r / g_v,
-    }
+    constants = {"g_%s" % renderer: g[renderer] for renderer in selected}
+    for source in selected:
+        for target in selected:
+            if source != target:
+                constants["%s_per_%s" % (source, target)] = g[target] / g[source]
+    out["constants"] = constants
     return out

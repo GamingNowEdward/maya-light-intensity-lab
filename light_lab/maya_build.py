@@ -9,6 +9,10 @@ The scene contains one 1x1 rectangular area light (white), one 4x4 pure
 diffuse receiver plane (albedo 0.5), and one orthographic camera looking at
 the receiver center. Frame 1..N correspond to the cases in --cases; only the
 light intensity/exposure (and optional light_scale for size probes) changes.
+
+Renderer selection, node/attribute names, intensity models and experiment
+criteria come from ``config/renderers.json`` and per-renderer configs.
+Renderer-specific Maya operations are isolated in ``light_lab.adapters``.
 """
 
 from __future__ import annotations
@@ -20,10 +24,37 @@ import os
 import sys
 import traceback
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-def parse_args():
+from light_lab import maya_util as mu  # noqa: E402
+from light_lab import registry  # noqa: E402
+
+# Compatibility re-exports for existing callers (lookdev_build, dome_build, ...).
+get_attr = mu.get_attr
+readback = mu.readback
+set_optional = mu.set_optional
+set_required = mu.set_required
+connect_material = mu.connect_material
+aim_transform = mu.aim_transform
+collect_environment = mu.collect_environment
+configure_color_management = mu.configure_color_management
+configure_resolution = mu.configure_resolution
+configure_common_globals = mu.configure_common_globals
+
+
+def _area_renderer_ids():
+    reg = registry.get_registry()
+    return tuple(
+        renderer for renderer in reg.renderer_ids()
+        if reg.supports(renderer, "experiment", "area")
+    )
+
+
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--renderer", required=True, choices=("arnold", "redshift", "vray"))
+    parser.add_argument("--renderer", required=True, choices=_area_renderer_ids())
     parser.add_argument("--cases", required=True)
     parser.add_argument("--scene-out", required=True)
     parser.add_argument("--report-out", required=True)
@@ -40,7 +71,7 @@ def parse_args():
     parser.add_argument("--scene-profile", choices=("lab", "real_cm", "geometry"), default="lab",
                         help="lab: 1x1 reference light at 5.3 units; real_cm: 10x10 cm card, light at ~34 cm; "
                              "geometry: 40x40 cm card, narrow ortho view, case-driven light position/size")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def load_cases(path, renderer):
@@ -75,115 +106,10 @@ def load_cases(path, renderer):
     return selected
 
 
-# ----------------------------- small Maya helpers -----------------------------
-
-def get_attr(cmds, plug):
-    try:
-        return cmds.getAttr(plug)
-    except Exception as exc:
-        return {"read_error": repr(exc)}
-
-
-def readback(cmds, node, attrs):
-    out = {}
-    for attr in attrs:
-        if cmds.objExists("%s.%s" % (node, attr)):
-            out[attr] = get_attr(cmds, "%s.%s" % (node, attr))
-        else:
-            out[attr] = {"missing": True}
-    return out
-
-
-def set_optional(cmds, node, attr, value):
-    plug = "%s.%s" % (node, attr)
-    if not cmds.objExists(plug):
-        return False
-    try:
-        if isinstance(value, (tuple, list)):
-            cmds.setAttr(plug, *value)
-        elif isinstance(value, str):
-            cmds.setAttr(plug, value, type="string")
-        else:
-            cmds.setAttr(plug, value)
-        return True
-    except Exception:
-        return False
-
-
-def set_required(cmds, node, attr, value):
-    plug = "%s.%s" % (node, attr)
-    if not cmds.objExists(plug):
-        raise RuntimeError("required attribute missing: %s" % plug)
-    if isinstance(value, (tuple, list)):
-        cmds.setAttr(plug, *value)
-    elif isinstance(value, str):
-        cmds.setAttr(plug, value, type="string")
-    else:
-        cmds.setAttr(plug, value)
-
-
-def connect_material(cmds, mesh_transform, material, out_attr="outColor"):
-    shape = (cmds.listRelatives(mesh_transform, shapes=True, fullPath=True) or [None])[0]
-    if not shape:
-        raise RuntimeError("receiver mesh has no shape: %s" % mesh_transform)
-    sg = cmds.sets(renderable=True, noSurfaceShader=True, empty=True, name="receiver_sg")
-    if not cmds.objExists("%s.surfaceShader" % sg):
-        raise RuntimeError("shading group has no surfaceShader")
-    cmds.connectAttr("%s.%s" % (material, out_attr), "%s.surfaceShader" % sg, force=True)
-    cmds.sets(mesh_transform, edit=True, forceElement=sg)
-    return sg, shape
-
-
-def aim_transform(cmds, transform, position, target=(0.0, 0.0, 0.0)):
-    cmds.xform(transform, worldSpace=True, translation=position)
-    loc = cmds.spaceLocator()[0]
-    cmds.xform(loc, worldSpace=True, translation=target)
-    constraint = cmds.aimConstraint(
-        loc, transform, aimVector=(0.0, 0.0, -1.0), upVector=(0.0, 1.0, 0.0),
-        worldUpType="scene")[0]
-    rotation = cmds.getAttr(transform + ".rotate")[0]
-    cmds.delete(constraint)
-    cmds.delete(loc)
-    cmds.xform(transform, worldSpace=True, rotation=rotation)
-    return rotation
-
-
-def collect_environment(cmds, sys_module, renderer, plugin_name):
-    info = {
-        "maya_version": cmds.about(version=True),
-        "maya_api_version": cmds.about(apiVersion=True),
-        "maya_batch": cmds.about(batch=True),
-        "python_version": sys_module.version,
-        "python_executable": sys_module.executable,
-        "maya_app_dir": os.environ.get("MAYA_APP_DIR"),
-        "ocio_env": os.environ.get("OCIO"),
-        "ocio_config": cmds.colorManagementPrefs(query=True, configFilePath=True),
-        "color_management": {
-            "cmEnabled": cmds.colorManagementPrefs(query=True, cmEnabled=True),
-            "renderingSpaceName": cmds.colorManagementPrefs(query=True, renderingSpaceName=True),
-            "displayName": cmds.colorManagementPrefs(query=True, displayName=True),
-            "viewTransformName": cmds.colorManagementPrefs(query=True, viewTransformName=True),
-            "inputSpaceNames_has_ACEScg": "ACEScg" in list(
-                cmds.colorManagementPrefs(query=True, inputSpaceNames=True) or []),
-        },
-        "plugin": {},
-    }
-    try:
-        info["plugin"] = {
-            "name": plugin_name,
-            "loaded": bool(cmds.pluginInfo(plugin_name, query=True, loaded=True)),
-            "version": cmds.pluginInfo(plugin_name, query=True, version=True),
-            "file": cmds.pluginInfo(plugin_name, query=True, path=True),
-        }
-    except Exception as exc:
-        info["plugin"] = {"name": plugin_name, "error": repr(exc)}
-    return info
-
-
 # ----------------------------- scene components -----------------------------
 
 def load_renderer_plugin(cmds, renderer):
-    plugin_name = {"arnold": "mtoa", "redshift": "redshift4maya", "vray": "vrayformaya"}[renderer]
+    plugin_name = registry.plugin_name(renderer)
     loaded = bool(cmds.pluginInfo(plugin_name, query=True, loaded=True))
     if not loaded:
         cmds.loadPlugin(plugin_name, quiet=True)
@@ -193,7 +119,8 @@ def load_renderer_plugin(cmds, renderer):
 
 
 def create_receiver(cmds, renderer, profile="lab"):
-    plane_size = {"lab": 4.0, "real_cm": 10.0, "geometry": 40.0}[profile]
+    profile_cfg = registry.scene_profile(profile)
+    plane_size = float(profile_cfg["receiver_size"])
     receiver = cmds.polyPlane(
         name="receiver", width=plane_size, height=plane_size, axis=(0.0, 0.0, 1.0),
         sx=1, sy=1, ch=False)[0]
@@ -201,81 +128,28 @@ def create_receiver(cmds, renderer, profile="lab"):
     albedo = 0.5
     report = {"albedo": albedo, "mesh": receiver, "materials": {},
               "plane_size_cm": plane_size}
-    if renderer == "arnold":
-        mat = cmds.shadingNode("aiStandardSurface", asShader=True, name="receiver_mat")
-        params = {
-            "base": 1.0,
-            "baseColor": (albedo, albedo, albedo),
-            "specular": 0.0,
-            "transmission": 0.0,
-            "subsurface": 0.0,
-            "sheen": 0.0,
-            "coat": 0.0,
-            "emission": 0.0,
-        }
-        for attr, value in params.items():
-            set_required(cmds, mat, attr, value)
-        out_attr = "outColor"
-    elif renderer == "redshift":
-        mat = cmds.shadingNode("RedshiftMaterial", asShader=True, name="receiver_mat")
-        params = {
-            "diffuse_weight": 1.0,
-            "diffuse_color": (albedo, albedo, albedo),
-            "diffuse_roughness": 0.0,
-            "diffuse_direct": 1.0,
-            "diffuse_indirect": 0.0,
-            "refl_weight": 0.0,
-            "refr_weight": 0.0,
-            "transl_weight": 0.0,
-            "sheen_weight": 0.0,
-            "coat_weight": 0.0,
-            "emission_weight": 0.0,
-        }
-        for attr, value in params.items():
-            set_required(cmds, mat, attr, value)
-        out_attr = "outColor"
-    else:
-        mat = cmds.createNode("VRayMtl", name="receiver_mat")
-        params = {
-            "color": (albedo, albedo, albedo),
-            "diffuseColorAmount": 1.0,
-            "reflectionColor": (0.0, 0.0, 0.0),
-            "refractionColor": (0.0, 0.0, 0.0),
-            "opacityMap": (1.0, 1.0, 1.0),
-        }
-        for attr, value in params.items():
-            set_required(cmds, mat, attr, value)
-        set_optional(cmds, mat, "illumColor", (0.0, 0.0, 0.0))
-        set_optional(cmds, mat, "traceReflections", False)
-        set_optional(cmds, mat, "traceRefractions", False)
-        out_attr = "outColor"
-    sg, shape = connect_material(cmds, receiver, mat, out_attr=out_attr)
-    report.update({
-        "material_node": mat, "material_type": cmds.nodeType(mat),
-        "material_out": out_attr, "shading_group": sg, "shape": shape,
-        "material_readback": readback(cmds, mat, sorted(params)),
-    })
+    renderer_cfg = registry.renderer_config(renderer)
+    adapter = registry.adapter(renderer)
+    material_report = adapter.create_receiver_material(
+        cmds, renderer_cfg, receiver, albedo=albedo, name="receiver_mat")
+    report.update(material_report)
     return report
 
 
 def create_camera(cmds, width, height, profile="lab"):
+    profile_cfg = registry.scene_profile(profile)
+    cam_pos = tuple(float(v) for v in profile_cfg["camera_position"])
+    ortho_width = float(profile_cfg["orthographic_width"])
+    near_clip = float(profile_cfg.get("near_clip", 0.1))
+    far_clip = float(profile_cfg.get("far_clip", 100.0))
     cam_transform, cam_shape = cmds.camera(name="lab_ortho")
-    if profile == "lab":
-        cam_pos = (0.0, 0.0, 6.0)
-        ortho_width = 1.6
-    elif profile == "real_cm":
-        cam_pos = (0.0, 0.0, 35.0)
-        ortho_width = 10.0
-    else:
-        cam_pos = (0.0, 0.0, 35.0)
-        ortho_width = 3.0
     cmds.xform(cam_transform, worldSpace=True, translation=cam_pos,
                rotation=(0.0, 0.0, 0.0))
     cmds.setAttr(cam_shape + ".orthographic", True)
     cmds.setAttr(cam_shape + ".orthographicWidth", ortho_width)
     cmds.setAttr(cam_shape + ".filmFit", 0)
-    cmds.setAttr(cam_shape + ".nearClipPlane", 0.1)
-    cmds.setAttr(cam_shape + ".farClipPlane", 100.0)
+    cmds.setAttr(cam_shape + ".nearClipPlane", near_clip)
+    cmds.setAttr(cam_shape + ".farClipPlane", far_clip)
     for shape in (cmds.ls(type="camera") or []):
         cmds.setAttr(shape + ".renderable", shape == cam_shape)
     half = ortho_width / 2.0
@@ -289,51 +163,17 @@ def create_camera(cmds, width, height, profile="lab"):
 
 def create_light(cmds, renderer, profile="lab"):
     """Create the area light and return (transform, shape, fresh native info)."""
-    if profile == "lab":
-        position = (-2.8, 2.8, 3.5)  # well outside the ortho camera frustum
-    elif profile == "real_cm":
-        # Realistic cm setup: 10x10 cm card, light ~34.4 cm away at (-16,12,28).
-        position = (-16.0, 12.0, 28.0)
-    else:
-        # Geometry profile: 40x40 cm card, 3 cm ortho view, case-driven light.
-        position = (0.0, 0.0, 8.0)
-    if renderer == "arnold":
-        result = cmds.shadingNode("aiAreaLight", asLight=True, name="areaLightShape")
-        shapes = cmds.listRelatives(result, shapes=True, fullPath=True) or [result]
-        shape = shapes[0]
-        transform = cmds.listRelatives(shape, parent=True, fullPath=True)
-        transform = transform[0] if transform else result
-    elif renderer == "redshift":
-        result = cmds.shadingNode("RedshiftPhysicalLight", asLight=True, name="areaLightShape")
-        shapes = cmds.listRelatives(result, shapes=True, fullPath=True) or [result]
-        shape = shapes[0]
-        transform = cmds.listRelatives(shape, parent=True, fullPath=True)
-        transform = transform[0] if transform else result
-    else:
-        transform = cmds.createNode("transform", name="areaLight")
-        shape = cmds.createNode("VRayLightRectShape", parent=transform, name="areaLightShape")
-    try:
-        transform = cmds.rename(transform, "areaLight")
-    except Exception:
-        pass
-    shapes = cmds.listRelatives(transform, shapes=True, fullPath=True) or [shape]
-    shape = shapes[0]
+    profile_cfg = registry.scene_profile(profile)
+    position = tuple(float(v) for v in profile_cfg["light_position"])
+    renderer_cfg = registry.renderer_config(renderer)
+    light_cfg = renderer_cfg["lights"]["area"]
+    adapter = registry.adapter(renderer)
+    transform, shape = adapter.create_light(cmds, renderer_cfg, "area")
     fresh = {"node_type": cmds.nodeType(shape), "shape": shape, "transform": transform}
-    if renderer == "arnold":
-        key_attrs = ["intensity", "exposure", "aiExposure", "normalize", "aiNormalize",
-                     "aiSamples", "color", "aiSpread", "decayRate", "aiDiffuse", "aiSpecular"]
-    elif renderer == "redshift":
-        key_attrs = ["intensity", "exposure", "normalize", "unitsType", "areaShape",
-                     "areaSamples", "areaSpread", "areaVisibleInRender", "legacyNonAreaLightIntensity",
-                     "enableLegacyNonAreaLightIntensity", "colorMode", "temperature", "decayType",
-                     "shadingSamples", "maxShadingSamples"]
-    else:
-        key_attrs = ["intensityMult", "uSize", "vSize", "units", "shapeType", "colorMode",
-                     "color", "invisible", "decayRate", "noDecay", "useRectTex", "subdivs"]
-    fresh["attributes"] = readback(cmds, shape, key_attrs)
+    fresh["attributes"] = readback(cmds, shape, light_cfg.get("fresh_readback_attrs", []))
     fresh["all_attr_names_sample"] = sorted((cmds.listAttr(shape) or []))[:200]
     enums = {}
-    for attr in ("units", "unitsType", "areaShape", "shapeType", "colorMode", "decayType", "samplerType"):
+    for attr in light_cfg.get("enum_attrs", []):
         if cmds.objExists("%s.%s" % (shape, attr)):
             try:
                 enum = cmds.attributeQuery(attr, node=shape, listEnum=True)
@@ -343,8 +183,7 @@ def create_light(cmds, renderer, profile="lab"):
                 pass
     fresh["enums"] = enums
     aliases = {}
-    for attr in ("exposure", "aiExposure", "normalize", "aiNormalize", "intensity",
-                 "intensityMult", "uSize", "vSize", "units", "lightIntensity"):
+    for attr in light_cfg.get("alias_attrs", []):
         plug = "%s.%s" % (shape, attr)
         if cmds.objExists(plug):
             try:
@@ -364,317 +203,72 @@ def create_light(cmds, renderer, profile="lab"):
     return transform, shape, fresh
 
 
+def _parse_cli_option(value, kind):
+    if value is None:
+        return None
+    if kind == "bool":
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.strip().lower() == "true"
+        return bool(value)
+    if kind == "int":
+        return int(value)
+    if kind == "float":
+        return float(value)
+    return str(value)
+
+
+def resolve_build_options(renderer, args):
+    """Resolve default-mode options overridden by legacy build CLI flags."""
+    renderer_cfg = registry.renderer_config(renderer)
+    options = registry.mode_options(renderer, registry.default_mode(renderer))
+    build_cli = renderer_cfg.get("build_cli", {}).get("options", {})
+    for option_key, spec in build_cli.items():
+        flag = spec["flag"]
+        if hasattr(args, flag):
+            parsed = _parse_cli_option(getattr(args, flag), spec.get("type", "string"))
+            if parsed is not None:
+                options[option_key] = parsed
+    return options
+
+
 def configure_light(cmds, renderer, transform, shape, redshift_normalize=True,
                     arnold_normalize=True, redshift_units=0, vray_units=0):
     """Static (non-animated) light setup. Returns readback of configured values."""
-    if renderer == "arnold":
-        normalize_value = bool(arnold_normalize)
-        settings = {
-            "color": (1.0, 1.0, 1.0),
-            "normalize": normalize_value,
-            "aiNormalize": normalize_value,
-            "aiSamples": 4,
-            "aiSpread": 1.0,
-            "decayRate": 2.0,
-            "aiDiffuse": 1.0,
-            "aiSpecular": 1.0,
-            "aiUseColorTemperature": False,
-            "aiColorTemperature": 6500.0,
-        }
-        for attr, value in settings.items():
-            set_optional(cmds, shape, attr, value)
-        required = {"normalize": normalize_value, "color": (1.0, 1.0, 1.0)}
-        for attr, expected in required.items():
-            set_required(cmds, shape, attr, expected)
-        key_attrs = ["color", "normalize", "aiNormalize", "aiSamples", "aiSpread", "decayRate", "aiDiffuse", "aiSpecular"]
-    elif renderer == "redshift":
-        normalize_value = bool(redshift_normalize)
-        units_value = int(redshift_units)
-        settings = {
-            "normalize": normalize_value,
-            "unitsType": units_value,
-            "areaShape": 0,
-            "areaSamples": 16,
-            "areaSpread": 1.0,
-            "areaVisibleInRender": False,
-            "colorMode": 0,
-            "temperature": 6500.0,
-            "decayType": 0,
-            "on": True,
-            "visibleInReflections": False,
-            "visibleInRefractions": False,
-            "areaBidirectional": False,
-            "enableLegacyNonAreaLightIntensity": False,
-        }
-        for attr, value in settings.items():
-            set_optional(cmds, shape, attr, value)
-        set_required(cmds, shape, "normalize", normalize_value)
-        set_required(cmds, shape, "unitsType", units_value)
-        set_required(cmds, shape, "areaShape", 0)
-        set_required(cmds, shape, "intensity", 100.0)
-        set_required(cmds, shape, "exposure", 0.0)
-        key_attrs = ["intensity", "exposure", "normalize", "unitsType", "areaShape",
-                     "areaSamples", "areaSpread", "areaVisibleInRender", "colorMode",
-                     "temperature", "decayType", "on"]
-    else:
-        units_value = int(vray_units)
-        settings = {
-            "units": units_value,
-            "shapeType": 0,
-            "colorMode": 0,
-            "uSize": 1.0,
-            "vSize": 1.0,
-            "invisible": True,
-            "decayRate": 2.0,
-            "noDecay": False,
-            "useRectTex": False,
-            "enabled": True,
-            "shadows": True,
-            "affectDiffuse": True,
-            "color": (1.0, 1.0, 1.0),
-            "lightColor": (1.0, 1.0, 1.0),
-            "temperature": 6500.0,
-            "intensityMult": 30.0,
-        }
-        for attr, value in settings.items():
-            set_optional(cmds, shape, attr, value)
-        set_required(cmds, shape, "units", units_value)
-        set_required(cmds, shape, "uSize", 1.0)
-        set_required(cmds, shape, "vSize", 1.0)
-        set_required(cmds, shape, "intensityMult", 30.0)
-        key_attrs = ["intensityMult", "uSize", "vSize", "units", "shapeType", "colorMode",
-                     "color", "invisible", "decayRate", "noDecay", "useRectTex", "enabled", "shadows"]
-    return {"configured": settings, "readback": readback(cmds, shape, key_attrs)}
+    renderer_cfg = registry.renderer_config(renderer)
+    adapter = registry.adapter(renderer)
+    legacy_values = {
+        "arnold_normalize": "true" if arnold_normalize else "false",
+        "redshift_normalize": "true" if redshift_normalize else "false",
+        "redshift_units": redshift_units,
+        "vray_units": vray_units,
+    }
+    options = registry.mode_options(renderer, registry.default_mode(renderer))
+    for option_key, spec in renderer_cfg.get("build_cli", {}).get("options", {}).items():
+        flag = spec["flag"]
+        if flag in legacy_values:
+            parsed = _parse_cli_option(legacy_values[flag], spec.get("type", "string"))
+            if parsed is not None:
+                options[option_key] = parsed
+    return adapter.configure_light(cmds, renderer_cfg, "area", transform, shape, options=options)
 
 
-def configure_color_management(cmds):
-    available = list(cmds.colorManagementPrefs(query=True, inputSpaceNames=True) or [])
-    if "ACEScg" not in available:
-        raise RuntimeError("ACEScg not available in OCIO config")
-    if not cmds.colorManagementPrefs(query=True, cmEnabled=True):
-        cmds.colorManagementPrefs(edit=True, cmEnabled=True)
-    if cmds.colorManagementPrefs(query=True, renderingSpaceName=True) != "ACEScg":
-        cmds.colorManagementPrefs(edit=True, renderingSpaceName="ACEScg")
-    if not cmds.colorManagementPrefs(query=True, cmEnabled=True) or \
-            cmds.colorManagementPrefs(query=True, renderingSpaceName=True) != "ACEScg":
-        raise RuntimeError("color management configuration failed")
-
-
-def configure_resolution(cmds, width, height):
-    if not cmds.objExists("defaultResolution"):
-        cmds.createNode("resolution", name="defaultResolution", shared=True)
-    cmds.setAttr("defaultResolution.width", width)
-    cmds.setAttr("defaultResolution.height", height)
-    cmds.setAttr("defaultResolution.pixelAspect", 1.0)
-    cmds.setAttr("defaultResolution.deviceAspectRatio", float(width) / float(height))
-    return readback(cmds, "defaultResolution", ["width", "height", "pixelAspect", "deviceAspectRatio"])
-
-
-def configure_common_globals(cmds, renderer, frame_count):
-    info = {}
-    cmds.setAttr("defaultRenderGlobals.currentRenderer", renderer, type="string")
-    cmds.setAttr("defaultRenderGlobals.startFrame", 1)
-    cmds.setAttr("defaultRenderGlobals.endFrame", frame_count)
-    cmds.setAttr("defaultRenderGlobals.animation", 1)
-    set_optional(cmds, "defaultRenderGlobals", "putFrameBeforeExt", True)
-    set_optional(cmds, "defaultRenderGlobals", "useFrameExt", True)
-    set_optional(cmds, "defaultRenderGlobals", "outFormatControl", 0)
-    set_optional(cmds, "defaultRenderGlobals", "imageFilePrefix", "lightlab")
-    info["globals"] = readback(cmds, "defaultRenderGlobals", [
-        "currentRenderer", "startFrame", "endFrame", "animation", "putFrameBeforeExt",
-        "outFormatControl", "imageFilePrefix", "imageFormat", "imfPluginKey", "imfkey",
-        "colorProfileEnabled"])
-    return info
-
+# ---------------- renderer settings (compatibility wrappers) -----------------
 
 def configure_arnold(cmds, width, height, frame_count):
-    import mtoa.core
-    mtoa.core.createOptions()
-    opts = "defaultArnoldRenderOptions"
-    driver = "defaultArnoldDriver"
-    opts_settings = {
-        "AASamples": 5,
-        "enableAdaptiveSampling": False,
-        "lightSamples": 4,
-        "GIDiffuseDepth": 0,
-        "GIDiffuseSamples": 0,
-        "GISpecularDepth": 0,
-        "GISpecularSamples": 0,
-        "GITransmissionDepth": 0,
-        "GITransmissionSamples": 0,
-        "GIVolumeDepth": 0,
-        "GIVolumeSamples": 0,
-        "GITotalDepth": 0,
-        "ignoreImagers": True,
-        "abortOnLicenseFail": True,
-        "denoiseBeauty": False,
-        "use_sample_clamp": False,
-        "AA_seed": 0.0,
-    }
-    driver_settings = {
-        "aiTranslator": "exr",
-        "halfPrecision": False,
-        "colorManagement": 0,
-        "exrTiled": False,
-        "exrCompression": 3,
-    }
-    written, missing = {}, []
-    for attr, value in opts_settings.items():
-        if set_optional(cmds, opts, attr, value):
-            written["%s.%s" % (opts, attr)] = value
-        else:
-            missing.append("%s.%s" % (opts, attr))
-    for attr, value in driver_settings.items():
-        if set_optional(cmds, driver, attr, value):
-            written["%s.%s" % (driver, attr)] = value
-        else:
-            missing.append("%s.%s" % (driver, attr))
-    # Disconnect imagers; keep/hide any imager switches off; never enable license skips.
-    imager_connections_before = []
-    if cmds.objExists(opts + ".imagers"):
-        imager_connections_before = cmds.listConnections(
-            opts + ".imagers", source=True, destination=True, plugs=True, connections=True) or []
-        pairs = list(zip(imager_connections_before[0::2], imager_connections_before[1::2]))
-        for left, right in pairs:
-            try:
-                if left.startswith(opts + ".imagers"):
-                    cmds.disconnectAttr(right, left)
-                elif right.startswith(opts + ".imagers"):
-                    cmds.disconnectAttr(left, right)
-            except Exception:
-                pass
-    for name in sorted({a.split("[")[0] for a in (cmds.listAttr(opts) or [])
-                        if "imager" in a.split("[")[0].lower()}):
-        if name.lower() in ("enableimagers", "useimagers", "enableimager"):
-            set_optional(cmds, opts, name, False)
-    license_guard = {}
-    for attr in ("skipLicenseCheck", "skip_license_check"):
-        if cmds.objExists("%s.%s" % (opts, attr)):
-            license_guard[attr] = get_attr(cmds, "%s.%s" % (opts, attr))
-            if license_guard[attr]:
-                raise RuntimeError("refusing to run with %s enabled" % attr)
-    cmds.setAttr("defaultRenderGlobals.imageFormat", 40)
-    cmds.setAttr("defaultRenderGlobals.imfPluginKey", "exr", type="string")
-    set_optional(cmds, "defaultRenderGlobals", "imfkey", "exr")
-    readback_attrs = [k.split(".")[1] for k in written]
-    return {
-        "written": written, "missing_optional": missing,
-        "readback_opts": readback(cmds, opts, sorted({a.split(".")[1] for a in written if a.startswith(opts)})),
-        "readback_driver": readback(cmds, driver, sorted({a.split(".")[1] for a in written if a.startswith(driver)})),
-        "imager_connections_before": imager_connections_before,
-        "imager_connections_after": (cmds.listConnections(opts + ".imagers", source=True, destination=True, plugs=True) or []) if cmds.objExists(opts + ".imagers") else [],
-        "license_guard": license_guard,
-    }
+    return registry.adapter("arnold").configure_renderer(
+        cmds, registry.renderer_config("arnold"), width, height, frame_count)
 
 
 def configure_redshift(cmds, width, height, frame_count):
-    if not cmds.objExists("redshiftOptions"):
-        try:
-            mel_ok = False
-            import maya.mel as mel
-            mel.eval('createNode -shared -n "redshiftOptions" RedshiftOptions')
-            mel_ok = True
-        except Exception:
-            pass
-        if not cmds.objExists("redshiftOptions"):
-            cmds.createNode("RedshiftOptions", name="redshiftOptions", shared=True)
-    opts = "redshiftOptions"
-    settings = {
-        "imageFormat": 1,
-        "exrBits": 32,
-        "exrCompression": 4,
-        "exrIsTiled": 0,
-        "exrForceMultilayer": False,
-        "exrMultipart": False,
-        "autocrop": False,
-        "noSaveImage": False,
-        "denoisingEnabled": False,
-        "denoisingEnabledLive": False,
-        "progressiveRenderingEnabled": False,
-        "applyColorManagementToHdrFiles": False,
-        "applyColorManagementToLdrFiles": False,
-        "applyColorManagementToMaya": False,
-        "applyPostEffectsToHdrFiles": False,
-        "applyPostEffectsToLdrFiles": False,
-        "applyPostEffectsToMaya": False,
-        "applyTonemappingToHdrFiles": False,
-        "applyTonemappingToLdrFiles": False,
-        "applyTonemappingToMaya": False,
-        "gammaCorrectColorInputs": False,
-        "gammaCorrectColorAttributes": 0,
-        "quantizeTo8BitAndDither": False,
-        "fileGammaMode": 0,
-        "fileGammaValue": 1.0,
-        "useOcioFileRules": False,
-        "abortOnLicenseFail": True,
-        "logLevel": 2,
-        "GIEnabled": False,
-        "unifiedMinSamples": 16,
-        "unifiedMaxSamples": 16,
-    }
-    written, missing = {}, []
-    for attr, value in settings.items():
-        if set_optional(cmds, opts, attr, value):
-            written[attr] = value
-        else:
-            missing.append(attr)
-    set_optional(cmds, "defaultRenderGlobals", "colorProfileEnabled", False)
-    set_optional(cmds, "defaultRenderGlobals", "imfkey", "exr")
-    cmds.setAttr("defaultRenderGlobals.imageFormat", 51)
-    cmds.setAttr("defaultRenderGlobals.imfPluginKey", "exr", type="string")
-    return {
-        "written": written, "missing_optional": missing,
-        "readback": readback(cmds, opts, sorted(written)),
-    }
+    return registry.adapter("redshift").configure_renderer(
+        cmds, registry.renderer_config("redshift"), width, height, frame_count)
 
 
 def configure_vray(cmds, width, height, frame_count):
-    import maya.mel as mel
-    if not cmds.objExists("vraySettings"):
-        mel.eval("vrayCreateVRaySettingsNode()")
-    vs = "vraySettings"
-    settings = {
-        "imageFormatStr": "exr",
-        "imgOpt_exr_bitsPerChannel": 32,
-        "width": width,
-        "height": height,
-        "cmap_type": 0,
-        "cmap_darkMult": 1.0,
-        "cmap_brightMult": 1.0,
-        "cmap_gamma": 1.0,
-        "cmap_adaptationOnly": 0,
-        "cmap_subpixelMapping": False,
-        "cmap_clampOutput": False,
-        "cmap_affectBackground": False,
-        "cam_autoExposure": False,
-        "cam_dofOn": False,
-        "cam_mbOn": False,
-        "giOn": False,
-        "globopt_ray_maxIntens_on": False,
-        "globopt_light_doDefaultLights": False,
-        "useFixedSampler": True,
-        "fixedSubdivs": 4,
-        "samplerType": 4,
-        "adaptiveSampling": False,
-        "rtv_denoise": False,
-        "sRGBOn": False,
-        "imgOpt_exr_compression": 3,
-        "imgOpt_exr_autoDataWindow": 0,
-        "imgOpt_exr_multiPart": False,
-    }
-    written, missing = {}, []
-    for attr, value in settings.items():
-        if set_optional(cmds, vs, attr, value):
-            written[attr] = value
-        else:
-            missing.append(attr)
-    cmds.setAttr("defaultRenderGlobals.imageFormat", 40)
-    cmds.setAttr("defaultRenderGlobals.imfPluginKey", "exr", type="string")
-    set_optional(cmds, "defaultRenderGlobals", "imfkey", "exr")
-    return {
-        "written": written, "missing_optional": missing,
-        "readback": readback(cmds, vs, sorted(written)),
-    }
+    return registry.adapter("vray").configure_renderer(
+        cmds, registry.renderer_config("vray"), width, height, frame_count)
 
 
 # ----------------------------- keyframes and main -----------------------------
@@ -695,6 +289,14 @@ def case_scales(case):
 
 
 def animate_cases(cmds, renderer, cases, transform, shape):
+    renderer_cfg = registry.renderer_config(renderer)
+    light_cfg = renderer_cfg["lights"]["area"]
+    model = light_cfg["intensity_model"]
+    intensity_attr = model["intensity_attr"]
+    exposure_attr = model.get("exposure_attr") if model["type"] == "intensity_exposure" else None
+    exposure_alias = light_cfg.get("attributes", {}).get("exposure_alias") if exposure_attr else None
+    readback_scale = bool(light_cfg.get(
+        "keyframe_readback_scale", model["type"] == "intensity_exposure"))
     keyframe_records = []
     for frame, case in enumerate(cases, start=1):
         sx, sy, sz = case_scales(case)
@@ -711,19 +313,13 @@ def animate_cases(cmds, renderer, cases, transform, shape):
             for attr, value in zip(("rotateX", "rotateY", "rotateZ"), rotation):
                 cmds.setAttr("%s.%s" % (transform, attr), float(value))
                 cmds.setKeyframe(transform, attribute=attr, time=frame, value=float(value))
-        if renderer == "arnold":
-            cmds.setAttr(shape + ".intensity", float(case["intensity"]))
-            cmds.setKeyframe(shape, attribute="intensity", time=frame, value=float(case["intensity"]))
-            cmds.setAttr(shape + ".exposure", float(case.get("exposure", 0.0)))
-            cmds.setKeyframe(shape, attribute="exposure", time=frame, value=float(case.get("exposure", 0.0)))
-        elif renderer == "redshift":
-            cmds.setAttr(shape + ".intensity", float(case["intensity"]))
-            cmds.setKeyframe(shape, attribute="intensity", time=frame, value=float(case["intensity"]))
-            cmds.setAttr(shape + ".exposure", float(case.get("exposure", 0.0)))
-            cmds.setKeyframe(shape, attribute="exposure", time=frame, value=float(case.get("exposure", 0.0)))
-        else:
-            cmds.setAttr(shape + ".intensityMult", float(case["intensity"]))
-            cmds.setKeyframe(shape, attribute="intensityMult", time=frame, value=float(case["intensity"]))
+        intensity_value = float(case["intensity"])
+        cmds.setAttr("%s.%s" % (shape, intensity_attr), intensity_value)
+        cmds.setKeyframe(shape, attribute=intensity_attr, time=frame, value=intensity_value)
+        if exposure_attr:
+            exposure_value = float(case.get("exposure", 0.0))
+            cmds.setAttr("%s.%s" % (shape, exposure_attr), exposure_value)
+            cmds.setKeyframe(shape, attribute=exposure_attr, time=frame, value=exposure_value)
     # Read back every frame after all keys exist.
     for frame, case in enumerate(cases, start=1):
         cmds.currentTime(frame, edit=True)
@@ -733,41 +329,38 @@ def animate_cases(cmds, renderer, cases, transform, shape):
             "light_scale": case.get("light_scale", expected_scales[0]),
             "scale": list(expected_scales)}}
         expected = float(case["intensity"])
-        if renderer == "vray":
-            rec["readback"] = {"intensityMult": get_attr(cmds, shape + ".intensityMult")}
-            actual = rec["readback"]["intensityMult"]
-        elif renderer == "arnold":
-            rec["readback"] = {
-                "intensity": get_attr(cmds, shape + ".intensity"),
-                "exposure": get_attr(cmds, shape + ".exposure"),
-                "aiExposure": get_attr(cmds, shape + ".aiExposure"),
-                "scale": [get_attr(cmds, transform + "." + a) for a in ("scaleX", "scaleY", "scaleZ")],
-            }
-            actual = rec["readback"]["intensity"]
-            if abs(float(rec["readback"]["exposure"]) - float(case.get("exposure", 0.0))) > 1e-6:
-                raise RuntimeError("Arnold exposure keyframe readback mismatch at frame %d" % frame)
-            if abs(float(rec["readback"]["aiExposure"]) - float(case.get("exposure", 0.0))) > 1e-6:
-                raise RuntimeError("Arnold aiExposure keyframe readback mismatch at frame %d" % frame)
-        else:
-            rec["readback"] = {
-                "intensity": get_attr(cmds, shape + ".intensity"),
-                "exposure": get_attr(cmds, shape + ".exposure"),
-                "scale": [get_attr(cmds, transform + "." + a) for a in ("scaleX", "scaleY", "scaleZ")],
-            }
-            actual = rec["readback"]["intensity"]
-            if abs(float(rec["readback"]["exposure"]) - float(case.get("exposure", 0.0))) > 1e-6:
-                raise RuntimeError("Redshift exposure keyframe readback mismatch at frame %d" % frame)
+        rec["readback"] = {}
+        rec["readback"][intensity_attr] = get_attr(cmds, "%s.%s" % (shape, intensity_attr))
+        actual = rec["readback"][intensity_attr]
+        if exposure_attr:
+            rec["readback"][exposure_attr] = get_attr(cmds, "%s.%s" % (shape, exposure_attr))
+            expected_exposure = float(case.get("exposure", 0.0))
+            if abs(float(rec["readback"][exposure_attr]) - expected_exposure) > 1e-6:
+                raise RuntimeError("%s exposure keyframe readback mismatch at frame %d" % (
+                    renderer, frame))
+            if exposure_alias:
+                rec["readback"][exposure_alias] = get_attr(
+                    cmds, "%s.%s" % (shape, exposure_alias))
+                if abs(float(rec["readback"][exposure_alias]) - expected_exposure) > 1e-6:
+                    raise RuntimeError("%s exposure keyframe readback mismatch at frame %d" % (
+                        renderer, frame))
+        if readback_scale:
+            rec["readback"]["scale"] = [
+                get_attr(cmds, transform + "." + a) for a in ("scaleX", "scaleY", "scaleZ")]
         if "light_position" in case:
-            rec["readback"]["translation"] = [get_attr(cmds, transform + "." + a) for a in ("translateX", "translateY", "translateZ")]
-            rec["readback"]["rotation"] = [get_attr(cmds, transform + "." + a) for a in ("rotateX", "rotateY", "rotateZ")]
+            rec["readback"]["translation"] = [
+                get_attr(cmds, transform + "." + a) for a in ("translateX", "translateY", "translateZ")]
+            rec["readback"]["rotation"] = [
+                get_attr(cmds, transform + "." + a) for a in ("rotateX", "rotateY", "rotateZ")]
             want = [float(v) for v in case["light_position"]]
             got = rec["readback"]["translation"]
             if any(abs(float(g) - w) > 1e-5 * max(1.0, abs(w)) for g, w in zip(got, want)):
                 raise RuntimeError("light position readback mismatch at frame %d: got=%r want=%r" % (
                     frame, got, want))
         if abs(float(actual) - expected) > 1e-6 * max(1.0, abs(expected)):
-            raise RuntimeError("intensity keyframe readback mismatch at frame %d: %r" % (frame, rec["readback"]))
-        if renderer in ("arnold", "redshift"):
+            raise RuntimeError("intensity keyframe readback mismatch at frame %d: %r" % (
+                frame, rec["readback"]))
+        if readback_scale:
             sc = rec["readback"]["scale"]
             if any(abs(float(got) - float(want)) > 1e-6 * max(1.0, abs(want))
                    for got, want in zip(sc, expected_scales)):
@@ -778,8 +371,8 @@ def animate_cases(cmds, renderer, cases, transform, shape):
     return keyframe_records
 
 
-def main():
-    args = parse_args()
+def main(argv=None):
+    args = parse_args(argv)
     renderer = args.renderer
     scene_out = os.path.abspath(args.scene_out)
     report_out = os.path.abspath(args.report_out)
@@ -821,18 +414,13 @@ def main():
                              "redshift_units": args.redshift_units,
                              "vray_units": args.vray_units,
                              "scene_profile": args.scene_profile}
-        report["light"]["configured"] = configure_light(
-            cmds, renderer, transform, shape,
-            redshift_normalize=(args.redshift_normalize == "true"),
-            arnold_normalize=(args.arnold_normalize == "true"),
-            redshift_units=args.redshift_units,
-            vray_units=args.vray_units)
-        if renderer == "arnold":
-            report["renderer_settings"] = configure_arnold(cmds, args.width, args.height, len(cases))
-        elif renderer == "redshift":
-            report["renderer_settings"] = configure_redshift(cmds, args.width, args.height, len(cases))
-        else:
-            report["renderer_settings"] = configure_vray(cmds, args.width, args.height, len(cases))
+        renderer_cfg = registry.renderer_config(renderer)
+        adapter = registry.adapter(renderer)
+        mode_options = resolve_build_options(renderer, args)
+        report["light"]["configured"] = adapter.configure_light(
+            cmds, renderer_cfg, "area", transform, shape, options=mode_options)
+        report["renderer_settings"] = adapter.configure_renderer(
+            cmds, renderer_cfg, args.width, args.height, len(cases))
         configure_common_globals(cmds, renderer, len(cases))
         report["keyframes"] = animate_cases(cmds, renderer, cases, transform, shape)
         report["globals_after"] = readback(cmds, "defaultRenderGlobals", [

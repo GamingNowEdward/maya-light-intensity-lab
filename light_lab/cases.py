@@ -3,12 +3,19 @@
 Every case is one rendered frame of a per-renderer scene.  The scene geometry,
 camera and receiver stay fixed; only the light's intensity/exposure and (for
 the size check) the light's uniform scale change between frames.
+
+Generic Area cases come from ``light_lab.experiments`` using renderer configs.
+Historical validation cases stay a fixed checked-in JSON file; the Redshift
+fresh-default diagnostic remains a specialized legacy phase.
 """
 
 from __future__ import annotations
 
 import json
 import os
+
+from . import experiments
+from . import registry
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VALIDATION_CASES_PATH = os.path.join(ROOT, "data", "validation_cases.json")
@@ -23,71 +30,30 @@ VALIDATION_LEVELS = {
 }
 
 
-def pilot_cases():
+def _legacy_real_size_shapes():
+    shapes = registry.area_experiment_config().get("real_size_shapes", [])
+    return tuple((item["label"], item["width_cm"], item["height_cm"]) for item in shapes)
+
+
+REAL_SIZE_SHAPES = _legacy_real_size_shapes()
+REAL_SIZE_PARAMS = {}
+for _renderer in registry.renderer_ids("area"):
+    _real = (registry.experiment_config(_renderer, "area") or {}).get("real_size") or {}
+    if "params" in _real:
+        REAL_SIZE_PARAMS[_renderer] = (
+            float(_real["params"]["intensity"]),
+            float(_real["params"].get("exposure", 0.0)),
+        )
+
+
+def pilot_cases(renderers=None):
     """Small three-level brightness check used to choose the full sweep range."""
-    cases = []
-    for ev in (6.0, 8.0, 10.0):
-        cases.append({
-            "id": "pilot_arnold_e%02d" % int(ev),
-            "renderer": "arnold", "role": "pilot",
-            "intensity": 1.0, "exposure": float(ev), "light_scale": 1.0,
-        })
-    for ev in (0.0, 2.0, 4.0):
-        cases.append({
-            "id": "pilot_redshift_e%02d" % int(ev),
-            "renderer": "redshift", "role": "pilot",
-            "intensity": 100.0, "exposure": float(ev), "light_scale": 1.0,
-        })
-    for intensity in (10.0, 30.0, 100.0):
-        cases.append({
-            "id": "pilot_vray_i%03d" % int(intensity),
-            "renderer": "vray", "role": "pilot",
-            "intensity": float(intensity), "exposure": 0.0, "light_scale": 1.0,
-        })
-    return cases
+    return experiments.area_pilot_cases(renderers)
 
 
-def calibration_cases():
+def calibration_cases(renderers=None):
     """Factorial law check + cross-renderer calibration + light-size probes."""
-    cases = []
-    # Arnold: intensity {32, 128, 512} x exposure {-2, 0, 2} -> J 8 .. 2048.
-    for intensity in (32.0, 128.0, 512.0):
-        for ev in (-2.0, 0.0, 2.0):
-            cases.append({
-                "id": "cal_arnold_i%03d_e%+03d" % (int(intensity), int(ev)),
-                "renderer": "arnold", "role": "calibration",
-                "intensity": intensity, "exposure": ev, "light_scale": 1.0,
-            })
-    # Redshift (normalize=False, primary): intensity {10, 40, 160} x exposure
-    # {-2, 0, 2} -> J 2.5 .. 640. Kept below Redshift's measured output cap
-    # (~21.1 luma / fp16 range); J=1600 would saturate and is excluded.
-    for intensity in (10.0, 40.0, 160.0):
-        for ev in (-2.0, 0.0, 2.0):
-            cases.append({
-                "id": "cal_redshift_i%03d_e%+03d" % (int(intensity), int(ev)),
-                "renderer": "redshift", "role": "calibration",
-                "intensity": intensity, "exposure": ev, "light_scale": 1.0,
-            })
-    # V-Ray: 8 log2-spaced intensityMult levels 2.5 .. 320.
-    for intensity in (2.5, 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0):
-        cases.append({
-            "id": "cal_vray_i%05.2f" % intensity,
-            "renderer": "vray", "role": "calibration",
-            "intensity": intensity, "exposure": 0.0, "light_scale": 1.0,
-        })
-    # Light-size probes at a mid brightness level (light_scale multiplies x,y,z).
-    # Redshift probes stay below its output cap at both 0.5x and 2x scale.
-    size_probes = [
-        ("arnold", 128.0, 0.0), ("redshift", 100.0, 0.0), ("vray", 30.0, 0.0),
-    ]
-    for renderer, intensity, ev in size_probes:
-        for scale in (0.5, 2.0):
-            cases.append({
-                "id": "size_%s_s%.2f" % (renderer, scale),
-                "renderer": renderer, "role": "size_probe",
-                "intensity": intensity, "exposure": ev, "light_scale": scale,
-            })
-    return cases
+    return experiments.area_calibration_cases(renderers)
 
 
 def validation_cases():
@@ -104,49 +70,8 @@ def calibration_redshift_normalized_cases():
     return [case for case in calibration_cases() if case["renderer"] == "redshift"]
 
 
-# Real-size cm scene (10x10 cm card, light ~34.4 cm away). Fixed native
-# parameters chosen so that at 5x5 cm (area 25 cm2) all three renderers should
-# have equal brightness under the area-aware model:
-#   Arnold   I=1, E=log2(4.0003743165*25*2) = 7.6439911896
-#   Redshift I=1, E=1  (J_R=2)
-#   V-Ray    I=1.9967379377 (J_R = 1.0016336958 * I_V)
-REAL_SIZE_SHAPES = (
-    ("sq2p5", 2.5, 2.5),
-    ("sq5", 5.0, 5.0),
-    ("sq10", 10.0, 10.0),
-    ("sq20", 20.0, 20.0),
-    ("rect10x2p5", 10.0, 2.5),
-    ("rect2p5x10", 2.5, 10.0),
-    ("rect20x5", 20.0, 5.0),
-    ("rect5x20", 5.0, 20.0),
-)
-REAL_SIZE_PARAMS = {
-    "arnold": (1.0, 7.643991189605316),
-    "redshift": (1.0, 1.0),
-    "vray": (1.9967379376575718, 0.0),
-}
-
-
-def real_size_cases():
-    cases = []
-    for label, width_cm, height_cm in REAL_SIZE_SHAPES:
-        for renderer in ("arnold", "redshift", "vray"):
-            intensity, exposure = REAL_SIZE_PARAMS[renderer]
-            cases.append({
-                "id": "real_%s_%s" % (renderer, label),
-                "renderer": renderer,
-                "role": "real_size",
-                "shape_label": label,
-                "intensity": intensity,
-                "exposure": exposure,
-                "scale_x": width_cm,
-                "scale_y": height_cm,
-                "scale_z": 1.0,
-                "light_width_cm": width_cm,
-                "light_height_cm": height_cm,
-                "light_area_cm2": width_cm * height_cm,
-            })
-    return cases
+def real_size_cases(renderers=None):
+    return experiments.area_real_size_cases(renderers)
 
 
 def probe_redshift_default_cases():

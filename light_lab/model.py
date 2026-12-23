@@ -21,6 +21,11 @@ area_cm2 is the rectangular light's emitting area in Maya cm^2 relative to
 the 1x1 cm reference light (default 1.0); it scales the two area-sensitive
 (radiance-family) tokens `redshift` (normalize=False) and `vray` (units=0),
 while `arnold` and `redshift_normalized` are area-normalized.
+
+Tokens, intensity models, area behavior and calibration references are read
+from ``config/renderers.json`` / renderer configs via ``light_lab.registry``.
+Measured factors continue to live in ``data/mapping.json`` (or a renderer's
+configured calibration data file); configuration never embeds measured values.
 """
 
 from __future__ import annotations
@@ -29,9 +34,16 @@ import json
 import math
 import os
 
-RENDERERS = ("arnold", "redshift", "vray")
-RENDERER_TOKENS = ("arnold", "redshift", "vray", "redshift_normalized")
-TWO_PARAM_TOKENS = ("arnold", "redshift", "redshift_normalized")
+from . import registry as _registry
+
+RENDERERS = _registry.renderer_ids()
+RENDERER_TOKENS = _registry.token_names()
+TWO_PARAM_TOKENS = tuple(
+    token for token in RENDERER_TOKENS
+    if _registry.intensity_model(
+        _registry.resolve_token(token)[0], "area",
+        mode=_registry.resolve_token(token)[1])["type"] == "intensity_exposure"
+)
 MAPPING_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "mapping.json")
 _CACHE = {}
@@ -73,8 +85,9 @@ def load_mapping(path=None):
 
 
 def _check_renderer(renderer):
-    if renderer not in RENDERER_TOKENS:
-        raise ValueError("unknown renderer %r (expected one of %s)" % (renderer, ", ".join(RENDERER_TOKENS)))
+    tokens = _registry.token_names()
+    if renderer not in tokens:
+        raise ValueError("unknown renderer %r (expected one of %s)" % (renderer, ", ".join(tokens)))
     return renderer
 
 
@@ -96,13 +109,42 @@ def _finite(value, name):
     return value
 
 
+def _is_legacy_mapping_token(renderer):
+    if renderer in ("arnold", "redshift", "vray"):
+        return True
+    spec = _registry.token_spec(renderer)
+    renderer_id, mode = spec["renderer"], spec["mode"]
+    mode_cfg = _registry.mode_config(renderer_id, mode)
+    return mode_cfg.get("calibration_key") == "redshift_normalize_true"
+
+
+def _legacy_scale_with_mapping(renderer, mapping, area_cm2):
+    constants = mapping["constants"]
+    if renderer == "arnold":
+        return 1.0
+    if renderer == "redshift":
+        return constants["arnold_per_redshift"] * area_cm2
+    if renderer == "vray":
+        return constants["arnold_per_vray"] * area_cm2
+    variant_section = (mapping.get("variants") or {}).get("redshift_normalize_true")
+    if not variant_section:
+        raise ValueError("mapping document has no redshift normalize=True variant constants")
+    variant = variant_section.get("constants", variant_section)
+    if "arnold_per_redshift_normalized" not in variant:
+        raise ValueError("mapping document has no redshift normalize=True variant constants")
+    return variant["arnold_per_redshift_normalized"]
+
+
 def native_effective(renderer, intensity, exposure=0.0):
     """Native effective intensity J_r in the token's own parameter units."""
     _check_renderer(renderer)
     intensity = _positive(intensity, "intensity")
-    if renderer in TWO_PARAM_TOKENS:
+    renderer_id, mode = _registry.resolve_token(renderer)
+    model = _registry.intensity_model(renderer_id, "area", mode=mode)
+    if model["type"] == "intensity_exposure":
         exposure = _finite(exposure, "exposure")
-        return intensity * (2.0 ** exposure)
+        base = float(model.get("exposure_base", 2.0))
+        return intensity * (base ** exposure)
     return intensity
 
 
@@ -116,21 +158,13 @@ def arnold_scale_for(renderer, mapping=None, area_cm2=1.0):
     """
     _check_renderer(renderer)
     area_cm2 = _positive(area_cm2, "area_cm2")
-    doc = mapping or load_mapping()
-    constants = doc["constants"]
-    if renderer == "arnold":
-        return 1.0
-    if renderer == "redshift":
-        return constants["arnold_per_redshift"] * area_cm2
-    if renderer == "vray":
-        return constants["arnold_per_vray"] * area_cm2
-    variant_section = (doc.get("variants") or {}).get("redshift_normalize_true")
-    if not variant_section:
-        raise ValueError("mapping document has no redshift normalize=True variant constants")
-    variant = variant_section.get("constants", variant_section)
-    if "arnold_per_redshift_normalized" not in variant:
-        raise ValueError("mapping document has no redshift normalize=True variant constants")
-    return variant["arnold_per_redshift_normalized"]
+    if mapping is not None and _is_legacy_mapping_token(renderer):
+        return _legacy_scale_with_mapping(renderer, mapping, area_cm2)
+    status = _registry.calibration_factor(renderer)
+    factor = status["factor"]
+    if status["area_power"] == 1:
+        return factor * area_cm2
+    return factor
 
 
 def to_arnold_equivalent(renderer, intensity, exposure=0.0, mapping=None, area_cm2=1.0):
@@ -154,7 +188,9 @@ def split_effective(renderer, j_native, mode="exposure", fixed=None):
     j_native = _positive(j_native, "effective intensity")
     if mode not in SPLIT_MODES:
         raise ValueError("unknown split mode %r" % (mode,))
-    if renderer == "vray":
+    renderer_id, token_mode = _registry.resolve_token(renderer)
+    model = _registry.intensity_model(renderer_id, "area", mode=token_mode)
+    if not model.get("supports_split", model["type"] == "intensity_exposure"):
         return {"intensity": j_native, "exposure": 0.0}
     if mode == "exposure":
         return {"intensity": 1.0, "exposure": math.log2(j_native)}

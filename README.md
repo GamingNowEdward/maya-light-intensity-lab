@@ -1,5 +1,7 @@
 # Maya Light Intensity Lab
 
+[中文](README_zh.md)
+
 Independent measurement repository for the **brightness relationship between Maya area lights across Arnold, Redshift and V-Ray**:
 
 - Arnold `aiAreaLight`: `intensity` × `2^exposure` (`normalize=True` default)
@@ -25,14 +27,15 @@ This is a standalone research repository. It does not modify the supplied lookDe
 
 ## Documentation
 
-- [中文入口 (docs/README_zh.md)](docs/README_zh.md)
-- [主要发现 (docs/FINDINGS_zh.md)](docs/FINDINGS_zh.md): conclusions, six-direction formulas, area-aware validation, split rules, limits
-- [实验方法 (docs/METHOD_zh.md)](docs/METHOD_zh.md): hypotheses, fitting, error definition, size probes, real-size/lookDev tests, calibration/validation split
-- [原生灯光属性 (docs/NATIVE_ATTRIBUTES_zh.md)](docs/NATIVE_ATTRIBUTES_zh.md): native light attribute names, defaults, enums, experiment configuration
-- [渲染与复现 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow, scene settings, QC gates, reproduction commands
-- [数据说明 (docs/DATA_zh.md)](docs/DATA_zh.md): `data/` files and fields, raw vs curated data, regeneration
+- [Documentation index — English (docs/README.md)](docs/README.md) / [中文文档索引 (docs/README_zh.md)](docs/README_zh.md)
+- [Key findings — English (docs/FINDINGS.md)](docs/FINDINGS.md) / [中文 (docs/FINDINGS_zh.md)](docs/FINDINGS_zh.md): conclusions, six-direction formulas, area-aware validation, split rules, limits
+- [Methods — English (docs/METHOD.md)](docs/METHOD.md) / [中文 (docs/METHOD_zh.md)](docs/METHOD_zh.md): hypotheses, fitting, error definition, size probes, real-size/lookDev tests, calibration/validation split
+- [Native light attributes — English (docs/NATIVE_ATTRIBUTES.md)](docs/NATIVE_ATTRIBUTES.md) / [中文 (docs/NATIVE_ATTRIBUTES_zh.md)](docs/NATIVE_ATTRIBUTES_zh.md): native light attribute names, defaults, enums, experiment configuration
+- [Rendering and reproduction — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow, scene settings, QC gates, reproduction commands
+- [Data reference — English (docs/DATA.md)](docs/DATA.md) / [中文 (docs/DATA_zh.md)](docs/DATA_zh.md): `data/` files and fields, raw vs curated data, regeneration
 - [Real-scene validation — English (docs/real-scene-validation/README.md)](docs/real-scene-validation/README.md) / [中文 (docs/real-scene-validation/README_zh.md)](docs/real-scene-validation/README_zh.md): follow-up validation in read-only copies of `light_conversion_reference.ma` (three lights, Lambert/PBR, GI 0/1/4 bounces, V-Ray occlusion, regional/pixel metrics, geometry controls); distilled data in [data/real_scene_validation.json](data/real_scene_validation.json)
 - [Dome, area-mode and geometry calibration — English (docs/dome-area-calibration/README.md)](docs/dome-area-calibration/README.md) / [中文 (docs/dome-area-calibration/README_zh.md)](docs/dome-area-calibration/README_zh.md): 2026-12-23 dome constants/HDRI/orientation, Arnold `normalize=false`, V-Ray `units=1..4`, and area/distance/incidence applicability; curated data in `data/dome_calibration.json`, `data/area_modes.json`, `data/area_geometry.json`
+- [Renderer configuration and extension guide — English (docs/RENDERERS.md)](docs/RENDERERS.md) / [中文 (docs/RENDERERS_zh.md)](docs/RENDERERS_zh.md): `config/renderers.json` + per-renderer configs, `light_lab/registry.py` queries, lightweight Maya adapters, generic Area/Dome experiment generation/build/dispatch/analysis/area conversion, uncalibrated experiment-only renderers and the virtual-renderer extension path
 
 ## Key results
 
@@ -61,6 +64,7 @@ Run from the repository root (Windows PowerShell or POSIX shell):
 ```powershell
 python -m unittest discover -s tests
 python -m light_lab --help
+python -m light_lab renderers --json
 python -m light_lab constants
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
@@ -76,17 +80,18 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ```
 
 - `unittest` runs offline without Maya, renderers or network.
-- `python -m light_lab convert` is an offline reference calculator using the measured constants in `data/mapping.json`; renderer token `redshift` means fresh default `normalize=False`, `redshift_normalized` means explicit `normalize=True`; `--area-cm2` defaults to `1.0` (the 1×1 cm reference) and should be set to the actual rectangular light area (`width_cm × height_cm`) for real lights.
+- `python -m light_lab convert` is an offline reference calculator using the measured constants in `data/mapping.json`; renderer token `redshift` means fresh default `normalize=False`, `redshift_normalized` means explicit `normalize=True`; `--area-cm2` defaults to `1.0` (the 1×1 cm reference) and should be set to the actual rectangular light area (`width_cm × height_cm`) for real lights. Renderer/mode/attribute/plugin knowledge is resolved from `config/renderers.json` and renderer configs via `light_lab/registry.py`; measured constants stay in `data/`.
 Replace angle-bracket placeholders with user-chosen directories/files; the selected run directories are ignored by git. `run_lookdev_test.py` requires both `--source-scene` and `--run-dir`, and the `build_curated_data.py` arguments must point to the matching run directories produced above.
 
-- `scripts/run_experiment.py` builds, renders and extracts the real Maya scenes; renders are written only under the selected run directory. Redshift is rendered one frame per process to avoid multi-frame RT state glitches. `scripts/run_lookdev_test.py` builds derived copies of the supplied lookDev scene in the selected run directory; the source scene is never modified. See [docs/RENDERING_zh.md](docs/RENDERING_zh.md).
+- `scripts/run_experiment.py` builds, renders and extracts the real Maya scenes; renders are written only under the selected run directory. Redshift is rendered one frame per process to avoid multi-frame RT state glitches. `scripts/run_lookdev_test.py` builds derived copies of the supplied lookDev scene in the selected run directory; the source scene is never modified. See [docs/RENDERING.md](docs/RENDERING.md) / [中文](docs/RENDERING_zh.md).
 
 ## Minimal tree
 
 ```text
-light_lab/        offline model/CLI, PFM stats, fitting, headless Maya scene builder, extractor, lookDev-scene builder
+light_lab/        offline model/CLI, registry, experiments, dispatch, PFM stats, fitting, headless builders/extractor, Maya adapters
+config/           renderer manifest and per-renderer configuration (nodes, attributes, plugins, models, modes, experiments, capabilities)
 scripts/          run_experiment.py, run_lookdev_test.py, analyze_real_size.py, data builders
 data/             curated mapping constants/variants, native defaults, cases, measurements, validation, real-size/lookDev and real-scene validation data, provenance
 docs/             English and Chinese research documentation; docs/dome-area-calibration/ and docs/real-scene-validation/ hold bilingual follow-up docs
-tests/            offline stdlib unittest suite
+tests/            offline stdlib unittest suite (including virtual-renderer registry/extension tests)
 ```

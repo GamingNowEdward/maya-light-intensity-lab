@@ -1,0 +1,229 @@
+{
+  "schema": "maya_light_lab_renderer_v1",
+  "id": "arnold",
+  "display_name": "Arnold",
+  "adapter": "light_lab.adapters.arnold",
+  "plugin": {
+    "name": "mtoa",
+    "render_command": "arnold",
+    "render_one_frame_per_process": false
+  },
+  "capabilities": {
+    "lights": ["area", "dome"],
+    "experiment": ["area", "dome"],
+    "analysis": ["area", "dome"],
+    "conversion": ["area"]
+  },
+  "build_cli": {
+    "options": {
+      "normalize": {"flag": "arnold_normalize", "type": "bool"}
+    }
+  },
+  "calibration": {
+    "format": "mapping_v2",
+    "file": "data/mapping.json"
+  },
+  "default_mode": "normalized",
+  "modes": {
+    "normalized": {
+      "label": "normalize=True",
+      "options": {"normalize": true},
+      "area_behavior": {"type": "normalized", "area_power": 0, "area_sensitive": false},
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "arnold_normalized"
+    },
+    "unnormalized": {
+      "label": "normalize=False",
+      "options": {"normalize": false},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "capabilities": {"experiment": true, "conversion": false}
+    }
+  },
+  "lights": {
+    "area": {
+      "node_type": "aiAreaLight",
+      "creation": "shading_node",
+      "shading_node_name": "areaLightShape",
+      "transform_name": "areaLight",
+      "attributes": {
+        "intensity": "intensity",
+        "exposure": "exposure",
+        "exposure_alias": "aiExposure",
+        "normalize": "normalize",
+        "normalize_alias": "aiNormalize",
+        "color": "color"
+      },
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "intensity",
+        "exposure_attr": "exposure",
+        "exposure_base": 2.0,
+        "supports_split": true
+      },
+      "configure": {
+        "static": {
+          "color": [1.0, 1.0, 1.0],
+          "aiSamples": 4,
+          "aiSpread": 1.0,
+          "decayRate": 2.0,
+          "aiDiffuse": 1.0,
+          "aiSpecular": 1.0,
+          "aiUseColorTemperature": false,
+          "aiColorTemperature": 6500.0
+        },
+        "option_attrs": {
+          "normalize": ["normalize", "aiNormalize"]
+        },
+        "required_static": {
+          "color": [1.0, 1.0, 1.0]
+        },
+        "required_option_attrs": ["normalize"],
+        "readback_attrs": ["color", "normalize", "aiNormalize", "aiSamples", "aiSpread", "decayRate", "aiDiffuse", "aiSpecular"]
+      },
+      "fresh_readback_attrs": ["intensity", "exposure", "aiExposure", "normalize", "aiNormalize", "aiSamples", "color", "aiSpread", "decayRate", "aiDiffuse", "aiSpecular"],
+      "enum_attrs": ["units", "unitsType", "areaShape", "shapeType", "colorMode", "decayType", "samplerType"],
+      "alias_attrs": ["exposure", "aiExposure", "normalize", "aiNormalize", "intensity", "intensityMult", "uSize", "vSize", "units", "lightIntensity"],
+      "keyframe_readback_scale": true
+    },
+    "dome": {
+      "node_type": "aiSkyDomeLight",
+      "creation": "shading_node",
+      "shading_node_name": "domeLight",
+      "transform_name": "domeLight",
+      "attributes": {
+        "color": "color",
+        "intensity": "intensity",
+        "exposure": "aiExposure",
+        "normalize": "aiNormalize"
+      },
+      "color_channels": ["colorR", "colorG", "colorB"],
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "intensity",
+        "exposure_attr": "aiExposure",
+        "exposure_base": 2.0,
+        "supports_split": false
+      },
+      "configure": {
+        "static": {
+          "aiNormalize": true,
+          "aiSamples": 4,
+          "format": 2,
+          "aiUseColorTemperature": false,
+          "camera": 1.0,
+          "aiDiffuse": 1.0,
+          "aiSpecular": 1.0
+        },
+        "required_static": {
+          "aiCastShadows": true
+        },
+        "readback_attrs": []
+      },
+      "yaw_baseline_degrees": -90.0,
+      "readback_attrs": ["intensity", "aiExposure", "aiNormalize", "color", "format"],
+      "orientation_readback_attrs": ["intensity", "aiExposure"],
+      "connection_attrs": ["color"]
+    }
+  },
+  "receiver_material": {
+    "creation": "shading_node",
+    "node_type": "aiStandardSurface",
+    "out_attr": "outColor",
+    "params": {
+      "base": 1.0,
+      "baseColor": ["albedo", "albedo", "albedo"],
+      "specular": 0.0,
+      "transmission": 0.0,
+      "subsurface": 0.0,
+      "sheen": 0.0,
+      "coat": 0.0,
+      "emission": 0.0
+    },
+    "optional_params": {}
+  },
+  "renderer_settings": {
+    "kind": "arnold",
+    "options_node": "defaultArnoldRenderOptions",
+    "driver_node": "defaultArnoldDriver",
+    "options_settings": {
+      "AASamples": 5,
+      "enableAdaptiveSampling": false,
+      "lightSamples": 4,
+      "GIDiffuseDepth": 0,
+      "GIDiffuseSamples": 0,
+      "GISpecularDepth": 0,
+      "GISpecularSamples": 0,
+      "GITransmissionDepth": 0,
+      "GITransmissionSamples": 0,
+      "GIVolumeDepth": 0,
+      "GIVolumeSamples": 0,
+      "GITotalDepth": 0,
+      "ignoreImagers": true,
+      "abortOnLicenseFail": true,
+      "denoiseBeauty": false,
+      "use_sample_clamp": false,
+      "AA_seed": 0.0
+    },
+    "driver_settings": {
+      "aiTranslator": "exr",
+      "halfPrecision": false,
+      "colorManagement": 0,
+      "exrTiled": false,
+      "exrCompression": 3
+    },
+    "license_guard_attrs": ["skipLicenseCheck", "skip_license_check"],
+    "image_format": 40,
+    "imf_plugin_key": "exr",
+    "imfkey": "exr"
+  },
+  "experiment": {
+    "area": {
+      "pilot": {
+        "id_pattern": "pilot_arnold_e{exposure:02.0f}",
+        "points": [
+          {"intensity": 1.0, "exposure": 6.0},
+          {"intensity": 1.0, "exposure": 8.0},
+          {"intensity": 1.0, "exposure": 10.0}
+        ]
+      },
+      "calibration": {
+        "id_pattern": "cal_{renderer}_i{intensity:03.0f}_e{exposure:+03.0f}",
+        "points": [
+          {"intensity": 32.0, "exposure": -2.0},
+          {"intensity": 32.0, "exposure": 0.0},
+          {"intensity": 32.0, "exposure": 2.0},
+          {"intensity": 128.0, "exposure": -2.0},
+          {"intensity": 128.0, "exposure": 0.0},
+          {"intensity": 128.0, "exposure": 2.0},
+          {"intensity": 512.0, "exposure": -2.0},
+          {"intensity": 512.0, "exposure": 0.0},
+          {"intensity": 512.0, "exposure": 2.0}
+        ]
+      },
+      "size_probes": {
+        "id_pattern": "size_{renderer}_s{light_scale:.2f}",
+        "points": [
+          {"intensity": 128.0, "exposure": 0.0, "light_scale": 0.5},
+          {"intensity": 128.0, "exposure": 0.0, "light_scale": 2.0}
+        ]
+      },
+      "real_size": {
+        "params": {"intensity": 1.0, "exposure": 7.643991189605316}
+      }
+    },
+    "dome": {
+      "id_pattern": "ill_{material}_{renderer}_{label}_i{intensity:g}_e{exposure:g}",
+      "orientation_id_pattern": "ori_{renderer}_yaw{yaw:g}",
+      "modes": [
+        {"normalize": true, "label": "normT"},
+        {"normalize": false, "label": "normF"}
+      ],
+      "points": [
+        {"intensity": 1.0, "exposure": -1.0},
+        {"intensity": 1.0, "exposure": 1.0},
+        {"intensity": 0.5, "exposure": 0.0},
+        {"intensity": 2.0, "exposure": 0.0}
+      ]
+    }
+  }
+}

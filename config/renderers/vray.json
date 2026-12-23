@@ -1,0 +1,251 @@
+{
+  "schema": "maya_light_lab_renderer_v1",
+  "id": "vray",
+  "display_name": "V-Ray",
+  "adapter": "light_lab.adapters.vray",
+  "plugin": {
+    "name": "vrayformaya",
+    "render_command": "vray",
+    "render_one_frame_per_process": false
+  },
+  "capabilities": {
+    "lights": ["area", "dome"],
+    "experiment": ["area", "dome"],
+    "analysis": ["area", "dome"],
+    "conversion": ["area"]
+  },
+  "build_cli": {
+    "options": {
+      "units": {"flag": "vray_units", "type": "int"}
+    }
+  },
+  "calibration": {
+    "format": "mapping_v2",
+    "file": "data/mapping.json"
+  },
+  "default_mode": "default",
+  "modes": {
+    "default": {
+      "label": "units=0",
+      "options": {"units": 0},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "vray_default"
+    },
+    "units_1": {
+      "label": "units=1",
+      "options": {"units": 1},
+      "area_behavior": {"type": "normalized", "area_power": 0, "area_sensitive": false},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_2": {
+      "label": "units=2",
+      "options": {"units": 2},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_3": {
+      "label": "units=3",
+      "options": {"units": 3},
+      "area_behavior": {"type": "normalized", "area_power": 0, "area_sensitive": false},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_4": {
+      "label": "units=4",
+      "options": {"units": 4},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "capabilities": {"experiment": true, "conversion": false}
+    }
+  },
+  "lights": {
+    "area": {
+      "node_type": "VRayLightRectShape",
+      "creation": "transform_node",
+      "shape_name": "areaLightShape",
+      "transform_name": "areaLight",
+      "attributes": {
+        "intensity": "intensityMult",
+        "units": "units",
+        "color": "color"
+      },
+      "intensity_model": {
+        "type": "intensity_only",
+        "intensity_attr": "intensityMult",
+        "supports_split": false
+      },
+      "configure": {
+        "static": {
+          "shapeType": 0,
+          "colorMode": 0,
+          "uSize": 1.0,
+          "vSize": 1.0,
+          "invisible": true,
+          "decayRate": 2.0,
+          "noDecay": false,
+          "useRectTex": false,
+          "enabled": true,
+          "shadows": true,
+          "affectDiffuse": true,
+          "color": [1.0, 1.0, 1.0],
+          "lightColor": [1.0, 1.0, 1.0],
+          "temperature": 6500.0,
+          "intensityMult": 30.0
+        },
+        "option_attrs": {
+          "units": ["units"]
+        },
+        "required_static": {
+          "uSize": 1.0,
+          "vSize": 1.0,
+          "intensityMult": 30.0
+        },
+        "required_option_attrs": ["units"],
+        "readback_attrs": ["intensityMult", "uSize", "vSize", "units", "shapeType", "colorMode", "color", "invisible", "decayRate", "noDecay", "useRectTex", "enabled", "shadows"]
+      },
+      "fresh_readback_attrs": ["intensityMult", "uSize", "vSize", "units", "shapeType", "colorMode", "color", "invisible", "decayRate", "noDecay", "useRectTex", "subdivs"],
+      "enum_attrs": ["units", "unitsType", "areaShape", "shapeType", "colorMode", "decayType", "samplerType"],
+      "alias_attrs": ["exposure", "aiExposure", "normalize", "aiNormalize", "intensity", "intensityMult", "uSize", "vSize", "units", "lightIntensity"],
+      "keyframe_readback_scale": false
+    },
+    "dome": {
+      "node_type": "VRayLightDomeShape",
+      "creation": "shading_node",
+      "shading_node_name": "domeLight",
+      "transform_name": "domeLight",
+      "attributes": {
+        "color": "color",
+        "intensity": "intensityMult",
+        "dome_texture": "domeTex",
+        "use_dome_texture": "useDomeTex",
+        "multiply_by_color": "multiplyByTheLightColor",
+        "dome_spherical": "domeSpherical"
+      },
+      "color_channels": ["colorR", "colorG", "colorB"],
+      "intensity_model": {
+        "type": "intensity_only",
+        "intensity_attr": "intensityMult",
+        "supports_split": false
+      },
+      "configure": {
+        "static": {
+          "colorMode": 0,
+          "domeSpherical": true,
+          "useDomeTex": false,
+          "multiplyByTheLightColor": false,
+          "shadows": true,
+          "affectDiffuse": true,
+          "affectSpecular": true,
+          "subdivs": 8,
+          "enabled": true
+        },
+        "required_static": {},
+        "readback_attrs": []
+      },
+      "yaw_baseline_degrees": 0.0,
+      "readback_attrs": ["intensityMult"],
+      "orientation_readback_attrs": ["intensityMult"],
+      "connection_attrs": ["color", "domeTex", "useDomeTex"]
+    }
+  },
+  "receiver_material": {
+    "creation": "create_node",
+    "node_type": "VRayMtl",
+    "out_attr": "outColor",
+    "params": {
+      "color": ["albedo", "albedo", "albedo"],
+      "diffuseColorAmount": 1.0,
+      "reflectionColor": [0.0, 0.0, 0.0],
+      "refractionColor": [0.0, 0.0, 0.0],
+      "opacityMap": [1.0, 1.0, 1.0]
+    },
+    "optional_params": {
+      "illumColor": [0.0, 0.0, 0.0],
+      "traceReflections": false,
+      "traceRefractions": false
+    }
+  },
+  "renderer_settings": {
+    "kind": "vray",
+    "settings_node": "vraySettings",
+    "settings": {
+      "imageFormatStr": "exr",
+      "imgOpt_exr_bitsPerChannel": 32,
+      "width": "{width}",
+      "height": "{height}",
+      "cmap_type": 0,
+      "cmap_darkMult": 1.0,
+      "cmap_brightMult": 1.0,
+      "cmap_gamma": 1.0,
+      "cmap_adaptationOnly": 0,
+      "cmap_subpixelMapping": false,
+      "cmap_clampOutput": false,
+      "cmap_affectBackground": false,
+      "cam_autoExposure": false,
+      "cam_dofOn": false,
+      "cam_mbOn": false,
+      "giOn": false,
+      "globopt_ray_maxIntens_on": false,
+      "globopt_light_doDefaultLights": false,
+      "useFixedSampler": true,
+      "fixedSubdivs": 4,
+      "samplerType": 4,
+      "adaptiveSampling": false,
+      "rtv_denoise": false,
+      "sRGBOn": false,
+      "imgOpt_exr_compression": 3,
+      "imgOpt_exr_autoDataWindow": 0,
+      "imgOpt_exr_multiPart": false
+    },
+    "image_format": 40,
+    "imf_plugin_key": "exr",
+    "imfkey": "exr"
+  },
+  "experiment": {
+    "area": {
+      "pilot": {
+        "id_pattern": "pilot_vray_i{intensity:03.0f}",
+        "points": [
+          {"intensity": 10.0, "exposure": 0.0},
+          {"intensity": 30.0, "exposure": 0.0},
+          {"intensity": 100.0, "exposure": 0.0}
+        ]
+      },
+      "calibration": {
+        "id_pattern": "cal_vray_i{intensity:05.2f}",
+        "points": [
+          {"intensity": 2.5, "exposure": 0.0},
+          {"intensity": 5.0, "exposure": 0.0},
+          {"intensity": 10.0, "exposure": 0.0},
+          {"intensity": 20.0, "exposure": 0.0},
+          {"intensity": 40.0, "exposure": 0.0},
+          {"intensity": 80.0, "exposure": 0.0},
+          {"intensity": 160.0, "exposure": 0.0},
+          {"intensity": 320.0, "exposure": 0.0}
+        ]
+      },
+      "size_probes": {
+        "id_pattern": "size_{renderer}_s{light_scale:.2f}",
+        "points": [
+          {"intensity": 30.0, "exposure": 0.0, "light_scale": 0.5},
+          {"intensity": 30.0, "exposure": 0.0, "light_scale": 2.0}
+        ]
+      },
+      "real_size": {
+        "params": {"intensity": 1.9967379376575718, "exposure": 0.0}
+      }
+    },
+    "dome": {
+      "id_pattern": "ill_{material}_{renderer}_{label}_i{intensity:g}_e{exposure:g}",
+      "orientation_id_pattern": "ori_{renderer}_yaw{yaw:g}",
+      "modes": [
+        {"normalize": null, "label": "default"}
+      ],
+      "points": [
+        {"intensity": 0.5, "exposure": 0.0},
+        {"intensity": 1.0, "exposure": 0.0},
+        {"intensity": 2.0, "exposure": 0.0},
+        {"intensity": 4.0, "exposure": 0.0}
+      ]
+    }
+  }
+}

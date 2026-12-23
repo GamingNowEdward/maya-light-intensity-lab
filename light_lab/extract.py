@@ -15,6 +15,7 @@ import subprocess
 import sys
 import traceback
 
+from . import registry
 from .pfm import PfmError, image_stats, read_pfm
 
 DEFAULT_OIIOTOOL = r"C:\Program Files\Autodesk\Arnold\maya2024\bin\oiiotool.exe"
@@ -43,11 +44,10 @@ def write_json(path, payload):
 
 
 def native_effective(case):
-    """Native effective intensity scale for the case's renderer."""
-    intensity = float(case["intensity"])
-    if case["renderer"] == "vray":
-        return intensity
-    return intensity * (2.0 ** float(case.get("exposure", 0.0)))
+    """Native effective intensity scale for the case's renderer/mode."""
+    return registry.effective_intensity(
+        case["renderer"], float(case["intensity"]), case.get("exposure", 0.0),
+        kind=case.get("light_kind", "area"), mode=case.get("mode"), context=case)
 
 
 def oiiotool_convert(oiiotool, exr_path, pfm_path, timeout=120):

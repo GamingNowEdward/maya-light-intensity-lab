@@ -1,10 +1,12 @@
 # 渲染实验与复现（无头 Maya 2024）
 
+[English](RENDERING.md)
+
 本实验全程使用 **无头 `mayapy` + 无头批处理 `Render.exe`** 运行，不启动、不读取、不操作用户正在使用的 Maya 前台客户端，也不修改用户已有场景、用户偏好或任何产品仓库。所有中间产物只写入用户指定的实验运行目录。
 
 ## 1. 执行流程
 
-`python scripts/run_experiment.py --phase <pilot|calibration|validation> --out-dir <run-dir>` 依次执行：
+`python scripts/run_experiment.py --phase <pilot|calibration|validation> --out-dir <run-dir>` 依次执行（渲染器校验、场景节点/属性/强度模型和每帧/批渲染策略由 `config/renderers.json`、各渲染器配置及 `light_lab/registry.py` 决定，实际 Maya 操作在 `light_lab/adapters/`；接入新渲染器见 [渲染器配置与接入说明](RENDERERS_zh.md)）：
 
 1. **准备隔离 profile**：在本次 run 目录下建立 `app_build/2024/Maya.env`、`app_render/2024/Maya.env`，复制本机 `~/Documents/maya/2024/Maya.env`（用于提供 Redshift 插件路径等环境变量）；把 `MAYA_APP_DIR`、`TEMP`、`TMP`、`TMPDIR` 指向本次 run 的隔离目录。
 2. **构建场景**：对每个渲染器调用
@@ -34,7 +36,7 @@
 | 面光 | 1×1 单位矩形面光（参考尺寸），纯白 `(1,1,1)`，位置 `(-2.8, 2.8, 3.5)`，本地 `-Z` 轴对准原点；灯体在正交相机画面之外 |
 | 环境 | 无天空穹顶、无其它灯光、无纹理、无贴图、无运动模糊、无景深 |
 | 分辨率 | `256×256`，像素宽高比 1 |
-| 工作色彩空间 | OCIO `ACEScg`（`cmEnabled=True, renderingSpaceName=ACEScg`），OCIO 配置 `Z:/ocio/cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio` |
+| 工作色彩空间 | OCIO `ACEScg`（`cmEnabled=True, renderingSpaceName=ACEScg`），OCIO 配置文件名 `cg-config-v2.1.0_aces-v1.3_ocio-v2.2.ocio` |
 | 输出 | 32-bit float 线性 EXR，不做色调映射/色彩管理转换/自动曝光/输出钳制 |
 
 ### 每个渲染器的关键设置

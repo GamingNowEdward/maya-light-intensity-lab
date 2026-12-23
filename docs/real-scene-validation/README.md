@@ -161,7 +161,7 @@ The theoretical additivity formula is `D = A + B + C`; in these tests it holds o
 
 ![V-Ray geometry response across distance, size and incidence angle](images/vray_geometry_response.png)
 
-*Figure 6. V-Ray minus Arnold relative response across the distance, light-size and incidence-angle sweeps. Visual only; CSR/JSON tables are authoritative.*
+*Figure 6. V-Ray minus Arnold relative response across the distance, light-size and incidence-angle sweeps. Visual only; CSV/JSON tables are authoritative.*
 
 ## 7. Applicability boundaries and causal caution
 

@@ -6,9 +6,10 @@ import argparse
 import json
 import sys
 
+from . import registry
 from .model import (
-    RENDERER_TOKENS, SPLIT_MODES, convert, load_mapping, native_effective,
-    params_for_arnold_equivalent, to_arnold_equivalent,
+    SPLIT_MODES, convert, load_mapping, native_effective,
+    to_arnold_equivalent,
 )
 
 
@@ -19,13 +20,51 @@ def _print_params(params):
     return ", ".join(parts)
 
 
+def _renderers_payload():
+    reg = registry.get_registry()
+    payload = {"renderers": {}, "tokens": {}}
+    for renderer in reg.renderer_ids():
+        cfg = reg.renderer_config(renderer)
+        modes = {}
+        for mode in reg.mode_names(renderer):
+            mode_cfg = reg.mode_config(renderer, mode)
+            status = reg.calibration_status(renderer, mode)
+            modes[mode] = {
+                "label": mode_cfg.get("label"),
+                "options": mode_cfg.get("options", {}),
+                "area_behavior": mode_cfg.get("area_behavior", {}),
+                "capabilities": mode_cfg.get("capabilities", {}),
+                "calibrated": status["calibrated"],
+                "calibration_reason": status["reason"],
+            }
+        payload["renderers"][renderer] = {
+            "display_name": cfg.get("display_name", renderer),
+            "plugin": reg.plugin(renderer),
+            "capabilities": reg.capabilities(renderer),
+            "default_mode": reg.default_mode(renderer),
+            "lights": list(cfg.get("lights", {}).keys()),
+            "adapter": cfg.get("adapter"),
+            "modes": modes,
+        }
+    for token in reg.token_names():
+        spec = reg.token_spec(token)
+        status = reg.calibration_status(token)
+        payload["tokens"][token] = {
+            **spec,
+            "calibrated": status["calibrated"],
+            "calibration_reason": status["reason"],
+        }
+    return payload
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m light_lab", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    tokens = registry.token_names()
 
     p_convert = sub.add_parser("convert", help="convert light parameters between renderers")
-    p_convert.add_argument("--from", dest="src", required=True, choices=RENDERER_TOKENS)
-    p_convert.add_argument("--to", dest="dst", required=True, choices=RENDERER_TOKENS)
+    p_convert.add_argument("--from", dest="src", required=True, choices=tokens)
+    p_convert.add_argument("--to", dest="dst", required=True, choices=tokens)
     p_convert.add_argument("--intensity", type=float, required=True)
     p_convert.add_argument("--exposure", type=float, default=0.0)
     p_convert.add_argument("--mode", default="exposure", choices=SPLIT_MODES,
@@ -40,12 +79,15 @@ def main(argv=None):
     p_show.add_argument("--json", action="store_true")
 
     p_eff = sub.add_parser("effective", help="show Arnold-equivalent brightness of native params")
-    p_eff.add_argument("--renderer", required=True, choices=RENDERER_TOKENS)
+    p_eff.add_argument("--renderer", required=True, choices=tokens)
     p_eff.add_argument("--intensity", type=float, required=True)
     p_eff.add_argument("--exposure", type=float, default=0.0)
     p_eff.add_argument("--area-cm2", type=float, default=1.0,
                        help="rectangular light emitting area in cm^2 relative to the 1x1 cm reference (default 1.0)")
     p_eff.add_argument("--json", action="store_true")
+
+    p_renderers = sub.add_parser("renderers", help="show registered renderers, lights, modes and capabilities")
+    p_renderers.add_argument("--json", action="store_true")
 
     args = parser.parse_args(argv)
     if args.command == "convert":
@@ -85,6 +127,19 @@ def main(argv=None):
         else:
             print("native_effective=%r arnold_equivalent=%r" % (
                 native_effective(args.renderer, args.intensity, args.exposure), s))
+        return 0
+    if args.command == "renderers":
+        payload = _renderers_payload()
+        if args.json:
+            print(json.dumps(payload, indent=2))
+        else:
+            for renderer, info in payload["renderers"].items():
+                print("%s (%s): lights=%s default_mode=%s modes=%s" % (
+                    renderer, info["display_name"], ",".join(info["lights"]),
+                    info["default_mode"], ",".join(info["modes"].keys())))
+            for token, info in payload["tokens"].items():
+                print("token %s -> %s/%s calibrated=%s" % (
+                    token, info["renderer"], info["mode"], info["calibrated"]))
         return 0
     return 2
 

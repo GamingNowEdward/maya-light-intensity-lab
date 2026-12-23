@@ -34,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from light_lab import dispatch, registry  # noqa: E402
 from light_lab.cases import cases_for_phase, cases_for_renderer  # noqa: E402
 from light_lab.extract import DEFAULT_OIIOTOOL, extract_run  # noqa: E402
 
@@ -41,7 +42,21 @@ MAYAPY = r"C:\Program Files\Autodesk\Maya2024\bin\mayapy.exe"
 RENDER_EXE = r"C:\Program Files\Autodesk\Maya2024\bin\Render.exe"
 LOCAL_MAYA_ENV = os.path.join(os.path.expanduser("~"), "Documents", "maya", "2024", "Maya.env")
 BUILD_SCRIPT = os.path.join(ROOT, "light_lab", "maya_build.py")
-RENDERERS = ("arnold", "redshift", "vray")
+
+
+def _area_experiment_renderers(config=None):
+    reg = registry.get_registry(config)
+    return tuple(
+        renderer for renderer in reg.renderer_ids()
+        if reg.supports(renderer, "experiment", "area")
+    )
+
+
+def default_area_renderers():
+    return _area_experiment_renderers()
+
+
+RENDERERS = default_area_renderers()
 WATERMARK_RE = re.compile(
     r"(watermark|failed authorization|could not checkout a license|aborting render|"
     r"license checkout failed|not licensed)", re.I)
@@ -177,7 +192,7 @@ def map_render_files(files, frame_count):
         len(files), frame_count, [os.path.basename(p) for p in files]))
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", default="pilot",
                         choices=("pilot", "calibration", "validation", "probe_redshift_default",
@@ -195,20 +210,35 @@ def main(argv=None):
     parser.add_argument("--scene-profile", choices=("auto", "lab", "real_cm", "geometry"), default="auto",
                         help="auto: real_cm for phase real_size, lab otherwise")
     parser.add_argument("--out-dir", default=None)
-    parser.add_argument("--renderers", default=",".join(RENDERERS),
-                        help="comma separated subset of arnold,redshift,vray")
+    parser.add_argument("--renderers", default=",".join(default_area_renderers()),
+                        help="comma separated registered Area experiment renderer subset (default: %(default)s)")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=256)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--extract-only", action="store_true")
     parser.add_argument("--build-timeout", type=float, default=600.0)
     parser.add_argument("--render-timeout", type=float, default=2400.0)
-    args = parser.parse_args(argv)
+    return parser
 
-    renderers = [r.strip().lower() for r in args.renderers.split(",") if r.strip()]
+
+def resolve_area_renderers(parser, raw_renderers):
+    renderers = [r.strip().lower() for r in raw_renderers.split(",") if r.strip()]
+    if not renderers:
+        parser.error("--renderers must select at least one Area-capable renderer")
+    reg = registry.get_registry()
+    registered = reg.renderer_ids()
     for renderer in renderers:
-        if renderer not in RENDERERS:
+        if renderer not in registered:
             parser.error("unknown renderer: %s" % renderer)
+        if not reg.supports(renderer, "experiment", "area"):
+            parser.error("renderer does not support Area experiments: %s" % renderer)
+    return renderers
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    renderers = resolve_area_renderers(parser, args.renderers)
     run_dir = os.path.abspath(args.out_dir or os.path.join(ROOT, "outputs", args.phase))
     if args.extract_only:
         if not os.path.isdir(run_dir):
@@ -288,17 +318,17 @@ def main(argv=None):
             scene_profile = args.scene_profile
             if scene_profile == "auto":
                 scene_profile = "real_cm" if args.phase == "real_size" else "lab"
-            build_cmd = [
-                MAYAPY, "-B", BUILD_SCRIPT,
-                "--renderer", renderer, "--cases", cases_path,
-                "--scene-out", scene_path, "--report-out", build_report_path,
-                "--width", str(args.width), "--height", str(args.height),
-                "--redshift-normalize", args.redshift_normalize,
-                "--arnold-normalize", args.arnold_normalize,
-                "--redshift-units", str(args.redshift_units),
-                "--vray-units", str(args.vray_units),
-                "--scene-profile", scene_profile,
-            ]
+            build_cmd = dispatch.build_scene_command(
+                MAYAPY, BUILD_SCRIPT, renderer, cases_path, scene_path,
+                build_report_path, args.width, args.height,
+                extra_args=[
+                    "--redshift-normalize", args.redshift_normalize,
+                    "--arnold-normalize", args.arnold_normalize,
+                    "--redshift-units", str(args.redshift_units),
+                    "--vray-units", str(args.vray_units),
+                    "--scene-profile", scene_profile,
+                ],
+            )
             log("build %s" % renderer)
             build_res = run_process(build_cmd, run_dir, build_env,
                                     os.path.join(run_dir, "logs", "build_%s.log" % renderer),
@@ -320,28 +350,27 @@ def main(argv=None):
             frames_dir = os.path.join(run_dir, "renders", renderer)
             os.makedirs(frames_dir, exist_ok=True)
             wait_renderer_idle()
-            if renderer == "redshift":
-                # Redshift 2027.1.0 can glitch in long multi-frame batches on this
-                # machine (OptiX RT reset mid-sequence leaves stale light state).
-                # Render one frame per Render.exe process for independent frames.
+            plan = dispatch.plan_render(
+                RENDER_EXE, renderer, scene_path, cam_shape, frames_dir,
+                frame_count, os.path.join(run_dir, "logs"), log_tag=renderer)
+            log_path = plan["summary_log"]
+            if plan["mode"] == "per_frame":
+                display_name = registry.renderer_config(renderer).get("display_name", renderer)
                 log("render %s (%d frames, one process per frame)" % (renderer, frame_count))
-                log_path = os.path.join(run_dir, "logs", "render_%s.log" % renderer)
                 with open(log_path, "w", encoding="utf-8") as summary_handle:
                     summary_handle.write(
-                        "Redshift: one Render.exe process per frame (--s k --e k) to avoid "
-                        "multi-frame RT/sequence state glitches.\n")
+                        "%s: one Render.exe process per frame (--s k --e k) for independent frames.\n"
+                        % display_name)
                 started_render = time.perf_counter()
                 frame_results = []
                 all_hits = []
-                for frame_index in range(1, frame_count + 1):
-                    frame_prefix = os.path.join(frames_dir, "raw_f%04d" % frame_index).replace("\\", "/")
-                    frame_cmd = [
-                        RENDER_EXE, "-r", renderer, "-cam", cam_shape,
-                        "-s", str(frame_index), "-e", str(frame_index), "-im", frame_prefix,
-                        scene_path.replace("\\", "/"),
-                    ]
-                    frame_log = os.path.join(run_dir, "logs", "render_%s_f%04d.log" % (renderer, frame_index))
-                    frame_res = run_process(frame_cmd, run_dir, render_env, frame_log, args.render_timeout)
+                for frame_rec in plan["frames"]:
+                    frame_index = frame_rec["frame"]
+                    frame_prefix = frame_rec["output_prefix"]
+                    frame_log = frame_rec["log_path"]
+                    frame_res = run_process(
+                        frame_rec["command"], run_dir, render_env, frame_log,
+                        args.render_timeout)
                     frame_res["frame"] = frame_index
                     frame_text = tail_file(frame_log, 4_000_000)
                     frame_hits = sorted(set(m.group(0) for m in WATERMARK_RE.finditer(frame_text)))
@@ -375,7 +404,7 @@ def main(argv=None):
                     if len(produced) != 1:
                         raise RuntimeError("expected one EXR for %s frame %d, got %r" % (
                             renderer, frame_index, produced))
-                    target = os.path.join(frames_dir, "raw.%04d.exr" % frame_index)
+                    target = frame_rec["target"]
                     if os.path.exists(target):
                         os.remove(target)
                     os.replace(produced[0], target)
@@ -391,18 +420,10 @@ def main(argv=None):
                 manifest["processes"]["render_%s" % renderer] = render_res
                 log("rendered %s: %d frames" % (renderer, frame_count))
             else:
-                prefix = os.path.join(frames_dir, "raw").replace("\\", "/")
-                render_cmd = [
-                    RENDER_EXE, "-r", renderer, "-cam", cam_shape,
-                    "-s", "1", "-e", str(frame_count), "-im", prefix,
-                    scene_path.replace("\\", "/"),
-                ]
                 log("render %s (%d frames)" % (renderer, frame_count))
-                render_res = run_process(render_cmd, run_dir, render_env,
-                                         os.path.join(run_dir, "logs", "render_%s.log" % renderer),
-                                         args.render_timeout)
+                render_res = run_process(plan["batch"], run_dir, render_env,
+                                         log_path, args.render_timeout)
                 manifest["processes"]["render_%s" % renderer] = render_res
-                log_path = render_res["log_path"]
                 log_text = ""
                 if os.path.isfile(log_path):
                     with open(log_path, "r", encoding="utf-8", errors="replace") as handle:

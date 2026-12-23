@@ -1,5 +1,7 @@
 # 主要发现：Arnold / Redshift / V-Ray 面光强度映射
 
+[English](FINDINGS.md)
+
 本文汇总独立实验仓库的核心结论。主体实测来自自建的合成单面光场景与无头 Maya 2024 渲染；§9 补充后续在只读 `light_conversion_reference.ma` 副本上的实景多灯验证（同步自外部 `lightConvert` 项目的渲染验证研究），标定常数与代码未改变。产品仓库与用户给定 lookDev 场景均未修改。方法细节见 [METHOD_zh.md](METHOD_zh.md)，原生属性见 [NATIVE_ATTRIBUTES_zh.md](NATIVE_ATTRIBUTES_zh.md)，渲染流程见 [RENDERING_zh.md](RENDERING_zh.md)，数据字段见 [DATA_zh.md](DATA_zh.md)；实景验证专题（[中文](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)）与精炼数据 [`../data/real_scene_validation.json`](../data/real_scene_validation.json) 收录完整表格、对照与原始记录索引。
 
 ## 1. 结论速览
@@ -312,7 +314,7 @@ GI 关下全图 `mean Y`（A/B/C 为单灯，D 为三灯）：
 - **实测量程（主）**：Arnold `J_A ∈ [8, 2048]`、Redshift 默认 `J_R ∈ [2.5, 640]`、V-Ray `J_V ∈ [2.5, 320]`；验证 `S ∈ {12, 48, 192, 768}`；真实尺寸 8 形状面积 `6.25–400 cm²`（长宽比 1:1/4:1/1:4）；lookDev 派生场景 3 盏 `50×50 cm`（`2500 cm²`）灯、曝光降 2 档后 `14.0/15.5/19.0`。Redshift 输出在约 `21.1` 以上会截断/饱和（fp16/内部上限；单帧探针：`normalize=False, I=400, E=2, J=1600` 预测平均亮度 23.12，实测 20.17、最大像素 21.11），因此未把线性拟合/验证放入饱和区。该范围外的极端曝光/极高 HDR 未验证。
 - **材质与光照**：只测试纯漫反射中性灰（反照率 0.5）、仅直接光、无 GI/反射/折射/高光。实测常数包含纯漫反射 BRDF 与各渲染器实现间的微小差异（`k_AV` 比 4 高约 0.17%，`k_AR` 比 4 高约 0.009%，`k_AR_norm` 比 1 高约 0.009%）；换用其它材质/间接光时亮度关系可能略有差异。
 - **灯光类型/形状**：测试了无纹理白色矩形面光：`real_size` 覆盖 6.25–400 cm²、长宽比 1:1/4:1/1:4（单灯、10×10 cm 卡片场景），lookDev 派生测试覆盖三盏 50×50 cm（2500 cm²）灯叠加；面积公式对矩形灯有效。未测 Disc、Sphere、Cylinder、Mesh 等非矩形形状、IES/点光/聚光、灯色/色温、发光纹理；>400 cm² 的受控单灯尺寸矩阵与不同距离/视角的系统扫描未做，不能把面积规律未经检验地外推到任意形状/极端几何。矩形面积由 transform `scaleX×scaleY` 改变，V-Ray 的 `uSize/vSize != 1` 与 transform 缩放组合未单独验证（建议插件统一按世界发光面积 `width_cm×height_cm` 计算并做回归）。
-- **归一化与单位模式**：主结论覆盖 Arnold `normalize=True`（默认）、Redshift `normalize=False, unitsType=0`（默认）、V-Ray `units=0`（默认）；变体覆盖 Redshift `normalize=True, unitsType=0`。未测 Arnold `normalize=False`、Redshift `unitsType=1..4`、V-Ray `units=1..4`、`shapeType=1`（Disc）、`subdivs`/采样变化。
+- **归一化与单位模式**：主结论覆盖 Arnold `normalize=True`（默认）、Redshift `normalize=False, unitsType=0`（默认）、V-Ray `units=0`（默认）；变体覆盖 Redshift `normalize=True, unitsType=0`。未测 Arnold `normalize=False`、Redshift `unitsType=1..4`、V-Ray `units=1..4`、`shapeType=1`（Disc）、`subdivs`/采样变化。（注：2026-12-23 补充实验已增测 Arnold `normalize=false`、V-Ray `units=1..4` 与 Redshift Dome 曝光行为，见 §11。）
 - **Redshift 渲染稳定性**：本机上 Redshift 连续批渲染 11 帧在第 9 帧出现 OptiX RT reset、随后帧灯光状态异常；已改为 Redshift 每帧单独进程渲染（`raw.0001.exr` … 独立生成），因此结果不依赖多帧批处理状态。该问题是否符合其它版本/机器未知，复现时建议同样逐帧渲染 Redshift。
 - **版本与平台**：仅 Windows 10 + Maya 2024（API 20240200）+ Arnold 7.4.5.2 / MtoA 5.5.6.2 + Redshift 2027.1.0 + V-Ray 7（日志 7.40.02 / core 7.40.01）；不同版本/驱动/CPU-GPU 实现可能改变常数的小数位。未验证 Arnold 水印/许可异常路径（本次日志扫描 `watermark`/`license failure` 均无命中，用户确认环境可正常授权）。
 - **lookDev 派生测试边界**：为进行跨渲染器亮度对比，派生副本将原场景 3 个 mesh 的材质统一替换为纯漫反射灰、移除 dome 与缺失 HDR、断开灯光贴图并统一白色、Arnold 曝光整体降 2 档；因此该测试验证的是灯光几何/面积/多灯位置与换算的一致性，不覆盖原 lookDev 的贴图灯光颜色、dome 补光、复杂 PBR 材质或间接光。
@@ -343,4 +345,4 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 - 离线模型/CLI：`python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold`（1×1 输出 `exposure=3.000135`）；加 `--area-cm2 25` 输出 5×5 cm 灯的 `exposure=7.643991`；`python -m light_lab convert --from vray --intensity 30 --to redshift`（1×1 默认拆分 `exposure=4.909246`）；`python -m light_lab constants` 同时打印主常数与 `normalize=True` 变体常数。
 - 原始证据：各实验运行目录（`<calibration-run-dir>`、`<validation-run-dir>`、`<redshift-normalized-run-dir>`、`<real-size-run-dir>`、`<lookdev-run-dir>`；含 EXR/PFM/场景/日志/build_report/render_manifest，运行目录由 `.gitignore` 忽略）；精炼数据在 `data/`（含 `real_size_validation.json`、`real_size_measurements.csv`、`lookdev_scene_test.json`、`lookdev_scene_measurements.csv`）。§9 实景验证的精炼数据另见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)，完整表格、图表与原始记录索引见 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)。
 - 环境与哈希：`data/provenance.json`（Maya/插件/OCIO 版本、场景 sha256、进程耗时、水印许可命中为空记录、Redshift 逐帧进程记录、real_size 与 lookDev 测试进程记录）。
-- 测试：49 个离线 unittest 全部通过（PFM 统计、拟合与闭合、模型换算与拆分、主/次要常数校验、面积感知换算、真实尺寸数据阈值、由 `measurements.csv` 重算常数与验证阈值、Dome/面积模式/几何精炼数据语义 ID 与输入目录无关性回归）。
+- 测试：59 个离线 unittest 全部通过（PFM 统计、拟合与闭合、模型换算与拆分、主/次要常数校验、面积感知换算、真实尺寸数据阈值、由 `measurements.csv` 重算常数与验证阈值、Dome/面积模式/几何精炼数据语义 ID 与输入目录无关性回归、渲染器 registry 与虚拟渲染器扩展测试）。

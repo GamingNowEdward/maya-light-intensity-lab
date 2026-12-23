@@ -1,5 +1,7 @@
 # 实验方法与拟合口径
 
+[English](METHOD.md)
+
 ## 1. 问题与假设
 
 目标：在 Maya 中让同一盏面光在 V-Ray、Redshift、Arnold 下产生相同的场景线性亮度，求三渲染器灯光强度参数之间的映射。

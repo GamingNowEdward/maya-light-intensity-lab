@@ -1,0 +1,97 @@
+# Maya Light Intensity Lab
+
+[English](README.md)
+
+独立实测研究仓，测量 **Maya 矩形面光在 Arnold、Redshift 与 V-Ray 之间的亮度关系**：
+
+- Arnold `aiAreaLight`：`intensity` × `2^exposure`（默认 `normalize=True`）
+- Redshift `RedshiftPhysicalLight`：`intensity` × `2^exposure`（**新建节点默认 `normalize=False`** 为主基准；显式 `normalize=True` 为单独变体）
+- V-Ray `VRayLightRectShape`：`intensityMult`（界面显示 “Intensity”；没有 exposure；默认 `units=0`）
+
+1×1 参考灯下的主测量映射（`data/mapping.json`）：
+
+```text
+J_A = 4.000374317 × J_R = 4.006909711 × J_V    (Redshift normalize=False, fresh default)
+J_A = 1.000093578 × J_R_norm                    (Redshift normalize=True variant)
+```
+
+对于发光面积为 `area_cm2` 的矩形灯（Maya cm²，`width_cm × height_cm`，相对 1×1 cm 参考灯；默认 `1.0`）：
+
+```text
+S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
+```
+
+`area_cm2` 因子只作用于面积敏感渲染器（`Redshift normalize=False`、`V-Ray units=0`）；Arnold `normalize=True` 与 Redshift `normalize=True` 为面积归一化，不使用该项。V-Ray `intensityMult` 与 Redshift 默认有效强度几乎 1:1（`1.00163`）；Arnold 归一化有效强度在 1×1 cm 下约为它们的 1/4。Redshift `normalize=True` 与 Arnold 约 1:1（`1.00009`）。
+
+本仓库是独立研究仓，不修改给定 lookDev 场景、`light_conversion_reference.ma`、`materialConvert` 或任何其它产品仓库，也不是它们的运行时依赖。主标定/验证与真实尺寸几何均由脚本合成生成（另在用户指定的忽略运行目录下生成给定 lookDev 场景的派生副本）；后续实景验证只操作忽略目录下 `light_conversion_reference.ma` 的副本。历史记录保持不变。每次渲染均使用无头 `mayapy` + `Render.exe` 在隔离 Maya profile 中完成，不驱动前台 Maya 客户端。
+
+## 文档
+
+- [文档索引 — English (docs/README.md)](docs/README.md) / [中文文档索引 (docs/README_zh.md)](docs/README_zh.md)
+- [主要发现 — English (docs/FINDINGS.md)](docs/FINDINGS.md) / [中文 (docs/FINDINGS_zh.md)](docs/FINDINGS_zh.md)：结论、六方向换算公式、面积感知验证、拆分规则、边界
+- [实验方法 — English (docs/METHOD.md)](docs/METHOD.md) / [中文 (docs/METHOD_zh.md)](docs/METHOD_zh.md)：假设、拟合、误差口径、尺寸探针、真实尺寸/lookDev 测试、标定/验证划分
+- [原生灯光属性 — English (docs/NATIVE_ATTRIBUTES.md)](docs/NATIVE_ATTRIBUTES.md) / [中文 (docs/NATIVE_ATTRIBUTES_zh.md)](docs/NATIVE_ATTRIBUTES_zh.md)：原生灯光属性名、默认值、枚举与实验配置
+- [渲染与复现 — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
+- [数据说明 — English (docs/DATA.md)](docs/DATA.md) / [中文 (docs/DATA_zh.md)](docs/DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
+- [实景验证 — English (docs/real-scene-validation/README.md)](docs/real-scene-validation/README.md) / [中文 (docs/real-scene-validation/README_zh.md)](docs/real-scene-validation/README_zh.md)：在 `light_conversion_reference.ma` 只读副本上的后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据见 [data/real_scene_validation.json](data/real_scene_validation.json)
+- [Dome、面光模式与几何标定 — English (docs/dome-area-calibration/README.md)](docs/dome-area-calibration/README.md) / [中文 (docs/dome-area-calibration/README_zh.md)](docs/dome-area-calibration/README_zh.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据见 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
+- [渲染器配置与接入说明 — English (docs/RENDERERS.md)](docs/RENDERERS.md) / [中文 (docs/RENDERERS_zh.md)](docs/RENDERERS_zh.md)：`config/renderers.json` 与各渲染器配置、`light_lab/registry.py` 查询、轻量 Maya 适配器、通用 Area/Dome 实验生成/场景构建/渲染调度/基础分析/面积换算、未校准仅实验渲染器与虚拟渲染器扩展路径
+
+## 核心结果
+
+- **测量范围**：26 帧标定 + 20 帧独立验证。线性规律残差：过原点拟合最大相对残差 ≤ 0.0234%，自由幂律拟合最大相对残差 ≤ 0.011%；验证最大相对误差 **0.01705%**，平均 **0.00358%**。
+- **Redshift 必须区分 `normalize`**：新建默认 `normalize=False` 时 1 个原生单位（1×1 cm 参考灯）对应 `4.000374317` 个 Arnold 单位；显式 `normalize=True` 时对应 `1.000093578`（保存在 `variants.redshift_normalize_true`；CLI token 为 `redshift_normalized`）。
+- **真实尺寸面积验证**：10×10 cm 漫反射卡片场景、灯距约 34.4 cm，8 个矩形形状（2.5×2.5 到 20×20 cm；面积 6.25–400 cm²；长宽比 1:1 / 4:1 / 1:4）。跨渲染器单位有效强度比值与面积感知常数的最大误差：**0.018%**（Redshift/Arnold）、**0.150%**（V-Ray/Arnold）、**0.247%**（Redshift/V-Ray）；对数-对数面积指数 `0.99993` / `1.00009`；5×5 cm 三渲染器匹配亮度离散度 **0.0857%**。
+- **给定 lookDev 场景测试**（`lookDev_v01_1_ARN.mb` 派生副本；灯光贴图断开并设为白色、移除 dome、替换为纯漫反射灰材质、保留原三盏 50×50 cm 面光变换）：Arnold / Redshift 默认 / V-Ray 的全画面平均线性亮度离散度 **0.200%**（5×5 分区最大离散度 **0.432%**）。
+- **灯尺寸行为（0.5×/1×/2× 探针）**：Redshift 默认与 V-Ray `units=0` 行为几乎一致（相对单位尺寸预测：0.5× → `0.259×`，2× → `3.518×`）；Arnold `normalize=True` 与 Redshift `normalize=True` 保持在单位尺寸附近（`1.036×` / `0.880×`，近场几何重分布）。离线模型/CLI 已通过 `--area-cm2` 支持矩形灯面积感知换算；超出已测范围、非矩形形状和极端距离尚未验证。
+- **Redshift 边界**：输出在约 `21.1` 亮度以上会饱和，因此标定点都控制在饱和区以下；Redshift 采用每帧独立 `Render.exe` 进程渲染，避免多帧 OptiX RT reset 导致的灯光状态异常。
+- **Dome、面光模式与几何标定（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [Dome、面光模式与几何标定](docs/dome-area-calibration/README_zh.md)。
+
+## 实景验证（`light_conversion_reference.ma` 副本的后续研究）
+
+后续研究（2026-12-22 记录）在 `light_conversion_reference.ma` 的只读副本中检验换算常数：三盏真实转换的矩形面光（Key/Fill/Rim）、中性 Lambert 材质（`color=0.5`、`diffuse=1.0`）、GI 关/1/4 次反弹及几何对照。历史 QA 数据未改动，标定常数与代码未改动；完整表格、对照、图表与原始记录索引见 [docs/real-scene-validation/README.md](docs/real-scene-validation/README.md) / [README_zh.md](docs/real-scene-validation/README_zh.md)，精炼指标见 [data/real_scene_validation.json](data/real_scene_validation.json)。要点：
+
+- **指标与转换核对。** 副本使用 Arnold `normalize=True`、显式 Redshift `normalize=True` 变体和 V-Ray `units=0`（含面积因子）。`mean Y` 是从原始线性 EXR 像素计算的比较代理 `0.2126 R + 0.7152 G + 0.0722 B`（不是 ACEScg 物理亮度）；全画面、区域掩膜和逐像素残差均明确分母（`vs sum` 与 `vs Arnold D` 不同）。渲染分辨率为 960×540（另有 320×180 初筛）、第 1 帧、原始线性浮点，无降噪或色调映射。真实 `LightConverter` 转换 3/3 通过，无 `WARN`/`ERROR`；标定导致的强度变化约为 −0.0094%（Redshift Exposure −0.000135 EV）和 ≤3×10⁻⁸（V-Ray 回读），远小于渲染差异。
+- **历史 QA 语境与 GI 反弹预算。** 在中性 Lambert 上，原 +3.64% Redshift 与 +3.06% V-Ray 全图差异主要来自 GI 反弹不匹配（Arnold 1 次、Redshift 4 次、V-Ray 默认 Brute Force + Light Cache `dmc_depth=3` 接近 4 次反弹平台）。匹配 GI 后，Redshift 与 Arnold 差在 0.02% 以内（1 次反弹 −0.0126%，4 次反弹 −0.0119%）；V-Ray 原差异主要来自 GI 深度。匹配 4 次 BF/BF 的 V-Ray 在默认灯光可见性下仍观察到 −0.6120% 的全图差（1 次反弹为 −0.7930%）；由于未在无遮挡设置下复测 GI 开条件，不能通过减去 GI 关的 −0.3141% 跨条件拆分原因。默认 V-Ray BF+LC `dmc_depth=3`（相对 GI 关 +26.021%）只近似 4 次 BF/BF（+25.961%；全图 `mean Y` 差 +0.047%），并非等价复现。原 PBR Redshift +6.91% 差异未定位根因，不能外推到 Lambert。
+- **可加性需要匹配遮挡几何；V-Ray `invisible` 有副作用。** GI 关时 Arnold 逐像素精确可加（`D` 对 `A+B+C`），Redshift 相对 Arnold（`D`）为 −0.0177%，而 V-Ray 基线相对 Arnold（`D`）为 −0.3141%、相对单灯之和为 −0.3513%。根因是 `VRayLightRectShape.invisible=False` 默认值：Rim 灯矩形遮挡了部分 Key/Fill 阴影射线。单灯场景隐藏了其它灯矩形，因此 `D−(A+B+C)` 不是同条件可加性测试。仅 `Rim.invisible=True` 或全部灯 `invisible=True` 时，`D=A+B+C` 在 960×540 下恢复到浮点精度（99.998% 像素；8 个轮廓像素残差 ≤0.00701；最暗 20% 最大残差 0），D 相对 Arnold 从 −0.3141% 变为 +0.0373%；关闭全部阴影同样消除 320×180 初筛中的残差。`invisible=True` 还会隐藏相机可见的灯矩形（960×540：3 个像素，最大 5.1×10⁻⁴；320×180：2 个像素），所以只是诊断对照，不是产品修复；`primaryVisibility=False` 不消除遮挡。Cutoff、提高采样、纯漫反射 `VRayMtl`、概率灯光/一致光照元素开关、默认/隐藏灯、GI 插值、`shadowBias` 和输出 clamp 都不改变残差；内部诊断 `VRAY_DIRECT_EVAL_LIGHT_TREE=0`（非 Maya 属性）排除了 V-Ray light tree。
+- **消除遮挡后的残差；距离、面积与入射角。** 消除互遮挡后，最暗 20% 仍相对 Arnold 差 −1.2091%（最暗 10%：−2.0709%），逐像素空间差仍在（平均绝对 0.002347、RMSE 0.004901），因此只修正了全局均值偏差。独立合成平面上，V-Ray−Arnold 残差随距离保持为正（4 cm +0.5811% → 16 cm +0.0645%）且随灯边长保持为正（0.5 cm +0.2952% → 8 cm +0.0465%；面积归一化主体正确，`intensityMult×A` 恒定），入射角是唯一变号轴：0° +0.2871% → 75° −0.8836%，约在 43–45° 过零（跨度约 1.17 pp）。颜色、原生纯漫反射材质对和高采样均不消除残差；简单遮挡球会增加局部残差（+0.015 pp）但不翻转符号。平面上三灯可加到数值精度（Arnold +1.1×10⁻⁹%、V-Ray +2.5×10⁻⁸%），与场景遮挡几何依赖一致。几何趋势是不同单灯符号的候选机制，不是逐灯唯一归因；不声称像素级或 0.1% 级等价（高采样下掠射/近场残差约 0.89%）。
+- **区域/像素指标与边界。** GI 增益（Arnold / Redshift / V-Ray）：`E−D` 为 +21.9% / +21.9% / +21.3%，`F−E` 为 +3.65% / +3.66% / +3.84%，`F−D` 为 +26.3% / +26.3% / +26.0%；Fill 主导区最大（约 +133%），最暗 20% 为 +116%–+123%，Rim 主导区最小（约 +8.7%）。匹配 4 次反弹的 Redshift−Arnold 在直接光亮度五分位为 −0.041%..+0.013%，每个 5×5 网格为 −0.03%..+0.02%；V-Ray 有 21/25 个网格在 ±1.0% 内（最差右下暗部格 −11.35%），Q1 为 −6.98%（D）/ −3.99%（F），Q5 为 +0.27%（D）/ −0.05%（F）。V-Ray 的 D 残差集中在 Key/Fill/背景，Rim 主导区相对 Arnold 为 +0.016%；GI 开且匹配反弹的 V-Ray 结果是默认灯光可见性下的全图观察值，未拆分直接/间接原因。证据仅限 Maya 2024 与所列插件版本、CPU V-Ray、单相机/单帧、静态矩形灯、Lambert 与一种纯漫反射 `VRayMtl`、GI 关遮挡证据，以及合成 40×40 cm 平面（每轴 5–6 个点，不是连续曲线或二维网格）；复杂法线/遮挡、高光/反射/折射/SSS/贴图材质、Dome/非矩形灯、环境、DoF/运动模糊、动画、GPU 及其他设置未测。PBR +6.91% 和剩余暗区单灯差异未完全分解。这些结果限定真实多灯/GI 场景的精度边界，不修改标定常数。
+
+## 快速开始
+
+在仓库根目录执行（Windows PowerShell 或 POSIX shell 均可）：
+
+```powershell
+python -m unittest discover -s tests
+python -m light_lab --help
+python -m light_lab renderers --json
+python -m light_lab constants
+python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold
+python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
+python -m light_lab convert --from vray --intensity 30 --to redshift
+python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
+python scripts/generate_validation_cases.py
+python scripts/run_experiment.py --phase validation --out-dir <validation-run-dir> --overwrite
+python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
+python scripts/run_experiment.py --phase real_size --out-dir <real-size-run-dir> --overwrite
+python scripts/analyze_real_size.py --run-dir <real-size-run-dir> --out-dir data
+python scripts/run_lookdev_test.py --source-scene <path-to-lookdev-scene> --run-dir <lookdev-run-dir>
+python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --validation-run <validation-run-dir> --redshift-normalized-run <redshift-normalized-run-dir> --real-size-run <real-size-run-dir> --lookdev-run <lookdev-run-dir> --out-dir data
+```
+
+- `unittest` 离线运行，不需要 Maya、渲染器或网络。
+- `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。渲染器/模式/属性/插件知识由 `light_lab/registry.py` 从 `config/renderers.json` 与各渲染器配置查询；实测常数仍保存在 `data/`。
+尖括号占位符由用户替换为选定的目录/文件路径；所选运行目录由 `.gitignore` 忽略。`run_lookdev_test.py` 需要显式提供 `--source-scene` 与 `--run-dir`，`build_curated_data.py` 的各个运行目录参数必须指向前述命令生成的对应 run 目录。
+
+- `scripts/run_experiment.py` 负责构建、渲染并提取真实 Maya 场景；渲染只写入指定运行目录。Redshift 采用每帧独立进程渲染，避免多帧 RT 状态异常。`scripts/run_lookdev_test.py` 在指定运行目录下生成给定 lookDev 场景的派生副本；源场景不会被修改。详见 [docs/RENDERING.md](docs/RENDERING.md) / [中文](docs/RENDERING_zh.md)。
+
+## 最小目录结构
+
+```text
+light_lab/        离线模型/CLI、registry、experiments、dispatch、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
+config/           渲染器 manifest 与各渲染器配置（节点、属性、插件、强度模型、模式、实验参数、能力）
+scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
+data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 与实景验证数据、provenance
+docs/            中英文研究文档（含 `dome-area-calibration/` 与 `real-scene-validation/` 双语专题）
+tests/            离线标准库 unittest 套件（含虚拟渲染器 registry/扩展测试）
+```

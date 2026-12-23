@@ -31,14 +31,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from light_lab import extract as ex  # noqa: E402
+from light_lab import dispatch, extract as ex, registry  # noqa: E402
 from light_lab.pfm import image_stats, read_pfm  # noqa: E402
 
 MAYAPY = r"C:\Program Files\Autodesk\Maya2024\bin\mayapy.exe"
 RENDER_EXE = r"C:\Program Files\Autodesk\Maya2024\bin\Render.exe"
 LOCAL_MAYA_ENV = os.path.join(os.path.expanduser("~"), "Documents", "maya", "2024", "Maya.env")
 BUILD_SCRIPT = os.path.join(ROOT, "light_lab", "dome_build.py")
-RENDERERS = ("arnold", "redshift", "vray")
+
+
+def _dome_experiment_renderers(config=None):
+    reg = registry.get_registry(config)
+    return tuple(
+        renderer for renderer in reg.renderer_ids()
+        if reg.supports(renderer, "experiment", "dome")
+    )
+
+
+def default_dome_renderers():
+    return _dome_experiment_renderers()
+
+
+RENDERERS = default_dome_renderers()
 
 
 def now_utc():
@@ -172,10 +186,14 @@ def case_group(case, scene_kind):
     return "hdri" if case.get("material") == "hdri" else "constant"
 
 
-def native_effective(case):
-    if case["renderer"] == "vray":
-        return float(case["intensity"])
-    return float(case["intensity"]) * (2.0 ** float(case.get("exposure", 0.0)))
+def native_effective(case, map_source="shader"):
+    context = {
+        "material": case.get("material"),
+        "map_source": map_source,
+    }
+    return registry.effective_intensity(
+        case["renderer"], float(case["intensity"]), case.get("exposure", 0.0),
+        kind="dome", context=context)
 
 
 def render_group(renderer, group, cases, run_dir, args, build_env, render_env, manifest, manifest_path):
@@ -192,17 +210,15 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
     write_json(cases_path, cases)
     scene_path = os.path.join(scenes_dir, "%s.ma" % tag)
     report_path = os.path.join(json_dir, "build_report_%s.json" % tag)
-    build_cmd = [
-        MAYAPY, "-B", BUILD_SCRIPT,
-        "--renderer", renderer, "--cases", cases_path,
-        "--scene-kind", scene_kind,
-        "--scene-out", scene_path, "--report-out", report_path,
-        "--width", str(args.width), "--height", str(args.height),
-        "--hdr-color-space", args.hdr_color_space,
-        "--redshift-map-source", args.redshift_map_source,
-    ]
-    if args.hdr:
-        build_cmd.extend(["--hdr", args.hdr])
+    build_cmd = dispatch.build_scene_command(
+        MAYAPY, BUILD_SCRIPT, renderer, cases_path, scene_path,
+        report_path, args.width, args.height,
+        extra_args=[
+            "--scene-kind", scene_kind,
+            "--hdr-color-space", args.hdr_color_space,
+            "--redshift-map-source", args.redshift_map_source,
+        ] + (["--hdr", args.hdr] if args.hdr else []),
+    )
     log("build %s (%d frames)" % (tag, len(cases)))
     build_res = run_process(build_cmd, run_dir, build_env,
                             os.path.join(logs_dir, "build_%s.log" % tag), args.build_timeout)
@@ -217,23 +233,24 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
     cam_shape = build_report["camera"]["shape"]
     frame_count = len(cases)
     wait_renderer_idle()
-    if renderer == "redshift":
+    plan = dispatch.plan_render(
+        RENDER_EXE, renderer, scene_path, cam_shape, renders_dir,
+        frame_count, logs_dir, log_tag=tag)
+    summary_log = plan["summary_log"]
+    if plan["mode"] == "per_frame":
         log("render %s (%d frames, one process per frame)" % (tag, frame_count))
-        summary_log = os.path.join(logs_dir, "render_%s.log" % tag)
+        display_name = registry.renderer_config(renderer).get("display_name", renderer)
         with open(summary_log, "w", encoding="utf-8") as handle:
-            handle.write("Redshift: one Render.exe process per frame.\n")
+            handle.write("%s: one Render.exe process per frame.\n" % display_name)
         frame_results = []
         all_hits = []
         started_render = time.perf_counter()
-        for frame_index in range(1, frame_count + 1):
-            frame_prefix = os.path.join(renders_dir, "raw_f%04d" % frame_index).replace("\\", "/")
-            frame_cmd = [
-                RENDER_EXE, "-r", renderer, "-cam", cam_shape,
-                "-s", str(frame_index), "-e", str(frame_index), "-im", frame_prefix,
-                scene_path.replace("\\", "/"),
-            ]
-            frame_log = os.path.join(logs_dir, "render_%s_f%04d.log" % (tag, frame_index))
-            frame_res = run_process(frame_cmd, run_dir, render_env, frame_log, args.render_timeout)
+        for frame_rec in plan["frames"]:
+            frame_index = frame_rec["frame"]
+            frame_prefix = frame_rec["output_prefix"]
+            frame_log = frame_rec["log_path"]
+            frame_res = run_process(
+                frame_rec["command"], run_dir, render_env, frame_log, args.render_timeout)
             frame_text = tail_file(frame_log, 4_000_000)
             frame_hits = sorted(set(m.group(0) for m in re.finditer(
                 r"(watermark|failed authorization|could not checkout a license|"
@@ -250,7 +267,7 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
             if len(produced) != 1:
                 raise RuntimeError("expected one EXR for %s frame %d, got %r" % (
                     tag, frame_index, produced))
-            target = os.path.join(renders_dir, "raw.%04d.exr" % frame_index)
+            target = frame_rec["target"]
             if os.path.exists(target):
                 os.remove(target)
             os.replace(produced[0], target)
@@ -261,18 +278,12 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
             "watermark_license_hits": sorted(set(all_hits)), "frame_processes": frame_results,
         }
     else:
-        prefix = os.path.join(renders_dir, "raw").replace("\\", "/")
-        render_cmd = [
-            RENDER_EXE, "-r", renderer, "-cam", cam_shape,
-            "-s", "1", "-e", str(frame_count), "-im", prefix,
-            scene_path.replace("\\", "/"),
-        ]
         log("render %s (%d frames)" % (tag, frame_count))
-        log_path = os.path.join(logs_dir, "render_%s.log" % tag)
-        render_res = run_process(render_cmd, run_dir, render_env, log_path, args.render_timeout)
+        render_res = run_process(
+            plan["batch"], run_dir, render_env, summary_log, args.render_timeout)
         text = ""
-        if os.path.isfile(log_path):
-            with open(log_path, "r", encoding="utf-8", errors="replace") as handle:
+        if os.path.isfile(summary_log):
+            with open(summary_log, "r", encoding="utf-8", errors="replace") as handle:
                 text = handle.read()
         hits = sorted(set(m.group(0) for m in re.finditer(
             r"(watermark|failed authorization|could not checkout a license|"
@@ -303,14 +314,11 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
             raise RuntimeError("resolution mismatch for %s: expected %dx%d got %dx%d" % (
                 cid, args.width, args.height, w, h))
         stats = image_stats(w, h, rgb, grid=5)
-        exposure_applies = not (
-            renderer == "redshift" and group == "hdri"
-            and args.redshift_map_source == "shader"
-        )
-        if renderer == "vray" or not exposure_applies:
-            effective = float(case["intensity"])
-        else:
-            effective = float(case["intensity"]) * (2.0 ** float(case.get("exposure", 0.0)))
+        context = {"material": case.get("material"), "map_source": args.redshift_map_source}
+        exposure_applies = registry.exposure_applies(renderer, kind="dome", context=context)
+        effective = registry.effective_intensity(
+            renderer, float(case["intensity"]), case.get("exposure", 0.0),
+            kind="dome", context=context)
         rec = {
             "case_id": cid,
             "renderer": renderer,
@@ -356,7 +364,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--renderers", default=",".join(RENDERERS))
+    parser.add_argument("--renderers", default=",".join(default_dome_renderers()),
+                        help="comma separated registered Dome experiment renderer subset (default: %(default)s)")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=256)
     parser.add_argument("--hdr", default=None)
@@ -368,9 +377,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     renderers = [r.strip().lower() for r in args.renderers.split(",") if r.strip()]
+    if not renderers:
+        parser.error("--renderers must select at least one Dome-capable renderer")
+    registered = registry.renderer_ids()
+    dome_experiment_capable = default_dome_renderers()
     for renderer in renderers:
-        if renderer not in RENDERERS:
+        if renderer not in registered:
             parser.error("unknown renderer: %s" % renderer)
+        if renderer not in dome_experiment_capable:
+            parser.error("renderer does not support Dome experiments: %s" % renderer)
     cases = read_json(os.path.abspath(args.cases))
     if not isinstance(cases, list) or not cases:
         parser.error("cases JSON must be a non-empty list")

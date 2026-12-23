@@ -1,5 +1,7 @@
 # Maya Light Intensity Lab 中文入口
 
+[English](README.md)
+
 本仓库是独立的三渲染器 Maya 面光亮度映射实测研究仓，覆盖：
 
 - Arnold `aiAreaLight`：`intensity` × `2^exposure`（默认 `normalize=True`）
@@ -21,17 +23,19 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 
 `area_cm2` 因子只作用于面积敏感渲染器（`Redshift normalize=False`、`V-Ray units=0`）；Arnold `normalize=True` 与 Redshift `normalize=True` 为面积归一化，不使用该项。V-Ray `intensityMult` 与 Redshift 默认有效强度几乎 1:1（`1.00163`）；Arnold 归一化有效强度在 1×1 cm 下约为它们的 1/4。Redshift `normalize=True` 与 Arnold 约 1:1（`1.00009`）。
 
-本仓库是独立研究仓，不修改给定 lookDev 场景、`materialConvert` 或任何其它产品仓库，也不是它们的运行时依赖。全部几何由脚本合成生成（另在用户指定的忽略运行目录下生成给定 lookDev 场景的派生副本）；每次渲染均使用无头 `mayapy` + `Render.exe` 在隔离 Maya profile 中完成，不驱动前台 Maya 客户端。
+本仓库是独立研究仓，不修改给定 lookDev 场景、`light_conversion_reference.ma`、`materialConvert` 或任何其它产品仓库，也不是它们的运行时依赖。主标定/验证与真实尺寸几何由脚本合成生成（另在用户指定的忽略运行目录下生成给定 lookDev 场景的派生副本）；后续实景验证只操作忽略目录下 `light_conversion_reference.ma` 的副本。每次渲染均使用无头 `mayapy` + `Render.exe` 在隔离 Maya profile 中完成，不驱动前台 Maya 客户端。
 
 ## 文档导航
 
-- [英文总览 (README.md)](../README.md)
-- [主要发现 (FINDINGS_zh.md)](FINDINGS_zh.md)：结论、六方向换算公式、面积验证、两参数拆分规则、边界
-- [实验方法 (METHOD_zh.md)](METHOD_zh.md)：假设、拟合、误差口径、尺寸探针、真实尺寸/lookDev 场景测试、标定/验证划分
-- [原生灯光属性 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md)：三个灯光节点的属性名、默认值、枚举与实验配置
-- [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
-- [数据说明 (DATA_zh.md)](DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
+- [项目中文总览 (README_zh.md)](../README_zh.md) / [English overview (README.md)](../README.md)
+- [主要发现 (FINDINGS_zh.md)](FINDINGS_zh.md) / [English](FINDINGS.md)：结论、六方向换算公式、面积验证、两参数拆分规则、边界
+- [实验方法 (METHOD_zh.md)](METHOD_zh.md) / [English](METHOD.md)：假设、拟合、误差口径、尺寸探针、真实尺寸/lookDev 场景测试、标定/验证划分
+- [原生灯光属性 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md) / [English](NATIVE_ATTRIBUTES.md)：三个灯光节点的属性名、默认值、枚举与实验配置
+- [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md) / [English](RENDERING.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
+- [数据说明 (DATA_zh.md)](DATA_zh.md) / [English](DATA.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
+- [实景验证（中英）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)：`light_conversion_reference.ma` 只读副本后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据 `data/real_scene_validation.json`
 - [Dome、面光模式与几何标定（中英）](dome-area-calibration/README_zh.md) / [English](dome-area-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
+- [渲染器配置与接入说明（中英）](RENDERERS_zh.md) / [English](RENDERERS.md)：`config/renderers.json` 与各渲染器配置、`light_lab/registry.py` 统一查询、轻量 Maya 适配器、通用 Area/Dome 实验生成/场景构建/渲染调度/基础分析/面积换算、未校准仅实验规则与虚拟渲染器扩展路径
 
 ## 核心结果
 
@@ -50,6 +54,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 ```powershell
 python -m unittest discover -s tests
 python -m light_lab --help
+python -m light_lab renderers --json
 python -m light_lab constants
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
@@ -65,7 +70,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ```
 
 - `unittest` 离线运行，不需要 Maya、渲染器或网络。
-- `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。
+- `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。渲染器/模式/属性/插件知识由 `light_lab/registry.py` 从 `config/renderers.json` 与各渲染器配置查询；实测常数仍保存在 `data/`。
 尖括号占位符由用户替换为选定的目录/文件路径；所选运行目录由 `.gitignore` 忽略。`run_lookdev_test.py` 需要显式提供 `--source-scene` 与 `--run-dir`，`build_curated_data.py` 的各个运行目录参数必须指向前述命令生成的对应 run 目录。
 
 - `scripts/run_experiment.py` 负责构建、渲染并提取真实 Maya 场景；渲染只写入指定运行目录。Redshift 采用每帧独立进程渲染，避免多帧 RT 状态异常。`scripts/run_lookdev_test.py` 在指定运行目录下生成给定 lookDev 场景的派生副本；源场景不会被修改。详见 [RENDERING_zh.md](RENDERING_zh.md)。
@@ -73,9 +78,10 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ## 最小目录结构
 
 ```text
-light_lab/        离线模型/CLI、PFM 统计、拟合、无头 Maya 场景构建、提取、lookDev 场景构建
+light_lab/        离线模型/CLI、registry、experiments、dispatch、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
+config/           渲染器 manifest 与各渲染器配置（节点、属性、插件、强度模型、模式、实验参数、能力）
 scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
 data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 数据、provenance
 docs/            中英文研究文档（含 `dome-area-calibration/` 与 `real-scene-validation/` 双语专题）
-tests/            离线标准库 unittest 套件
+tests/            离线标准库 unittest 套件（含虚拟渲染器 registry/扩展测试）
 ```

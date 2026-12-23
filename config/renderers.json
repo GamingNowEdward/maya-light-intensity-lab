@@ -1,0 +1,80 @@
+{
+  "schema": "maya_light_lab_renderers_v1",
+  "renderers": {
+    "arnold": "renderers/arnold.json",
+    "redshift": "renderers/redshift.json",
+    "vray": "renderers/vray.json"
+  },
+  "tokens": {
+    "arnold": {
+      "renderer": "arnold",
+      "mode": "normalized"
+    },
+    "redshift": {
+      "renderer": "redshift",
+      "mode": "default"
+    },
+    "vray": {
+      "renderer": "vray",
+      "mode": "default"
+    },
+    "redshift_normalized": {
+      "renderer": "redshift",
+      "mode": "normalized"
+    }
+  },
+  "scene_profiles": {
+    "lab": {
+      "receiver_size": 4.0,
+      "camera_position": [0.0, 0.0, 6.0],
+      "orthographic_width": 1.6,
+      "light_position": [-2.8, 2.8, 3.5],
+      "near_clip": 0.1,
+      "far_clip": 100.0
+    },
+    "real_cm": {
+      "receiver_size": 10.0,
+      "camera_position": [0.0, 0.0, 35.0],
+      "orthographic_width": 10.0,
+      "light_position": [-16.0, 12.0, 28.0],
+      "near_clip": 0.1,
+      "far_clip": 100.0
+    },
+    "geometry": {
+      "receiver_size": 40.0,
+      "camera_position": [0.0, 0.0, 35.0],
+      "orthographic_width": 3.0,
+      "light_position": [0.0, 0.0, 8.0],
+      "near_clip": 0.1,
+      "far_clip": 100.0
+    }
+  },
+  "area_experiment": {
+    "real_size_shapes": [
+      {"label": "sq2p5", "width_cm": 2.5, "height_cm": 2.5},
+      {"label": "sq5", "width_cm": 5.0, "height_cm": 5.0},
+      {"label": "sq10", "width_cm": 10.0, "height_cm": 10.0},
+      {"label": "sq20", "width_cm": 20.0, "height_cm": 20.0},
+      {"label": "rect10x2p5", "width_cm": 10.0, "height_cm": 2.5},
+      {"label": "rect2p5x10", "width_cm": 2.5, "height_cm": 10.0},
+      {"label": "rect20x5", "width_cm": 20.0, "height_cm": 5.0},
+      {"label": "rect5x20", "width_cm": 5.0, "height_cm": 20.0}
+    ]
+  },
+  "dome_experiment": {
+    "default_hdr_color_space": "Linear Rec.709 (sRGB)",
+    "materials": [
+      {"name": "white", "color": [1.0, 1.0, 1.0]},
+      {"name": "color", "color": [0.8, 0.35, 0.15]},
+      {"name": "hdri", "color": [1.0, 1.0, 1.0]}
+    ],
+    "orientation_yaws": [0.0, 30.0],
+    "orientation_camera": {
+      "focal_length": 8.0,
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "near_clip": 0.1,
+      "far_clip": 100000.0
+    }
+  }
+}

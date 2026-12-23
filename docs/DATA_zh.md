@@ -1,6 +1,8 @@
 # 数据说明
 
-`data/` 是精炼、可分享的结果数据（纯 JSON/CSV，无渲染图或大文件）。原始 EXR、PFM、日志、隔离 Maya profile、场景 `.ma` 保存在用户指定的实验运行目录下（运行目录由 `.gitignore` 忽略，不提交）；`data/` 由 `scripts/build_curated_data.py` 从显式传入的运行目录生成：
+[English](DATA.md)
+
+`data/` 是精炼、可分享的实测结果数据（纯 JSON/CSV，无渲染图或大文件）。原始 EXR、PFM、日志、隔离 Maya profile、场景 `.ma` 保存在用户指定的实验运行目录下（运行目录由 `.gitignore` 忽略，不提交）；渲染器节点/属性/插件/强度模型/工作模式/实验参数与能力描述位于 `config/`（见 [渲染器配置与接入说明](RENDERERS_zh.md)），实测常数只放在 `data/`。`data/` 由 `scripts/build_curated_data.py` 从显式传入的运行目录生成：
 
 - 主标定（`--calibration-run <calibration-run-dir>`）：Arnold、Redshift 新建默认 `normalize=False`、V-Ray
 - 主验证（`--validation-run <validation-run-dir>`）：同上

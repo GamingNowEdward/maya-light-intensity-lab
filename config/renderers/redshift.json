@@ -1,0 +1,279 @@
+{
+  "schema": "maya_light_lab_renderer_v1",
+  "id": "redshift",
+  "display_name": "Redshift",
+  "adapter": "light_lab.adapters.redshift",
+  "plugin": {
+    "name": "redshift4maya",
+    "render_command": "redshift",
+    "render_one_frame_per_process": true
+  },
+  "capabilities": {
+    "lights": ["area", "dome"],
+    "experiment": ["area", "dome"],
+    "analysis": ["area", "dome"],
+    "conversion": ["area"]
+  },
+  "build_cli": {
+    "options": {
+      "normalize": {"flag": "redshift_normalize", "type": "bool"},
+      "units_type": {"flag": "redshift_units", "type": "int"}
+    }
+  },
+  "calibration": {
+    "format": "mapping_v2",
+    "file": "data/mapping.json"
+  },
+  "default_mode": "default",
+  "modes": {
+    "default": {
+      "label": "normalize=False",
+      "options": {"normalize": false, "units_type": 0},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "redshift_default"
+    },
+    "normalized": {
+      "label": "normalize=True",
+      "options": {"normalize": true, "units_type": 0},
+      "area_behavior": {"type": "normalized", "area_power": 0, "area_sensitive": false},
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "redshift_normalize_true"
+    },
+    "units_type_1": {
+      "label": "unitsType=1",
+      "options": {"normalize": false, "units_type": 1},
+      "area_behavior": {"type": "unknown", "area_power": null, "area_sensitive": null},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_type_2": {
+      "label": "unitsType=2",
+      "options": {"normalize": false, "units_type": 2},
+      "area_behavior": {"type": "unknown", "area_power": null, "area_sensitive": null},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_type_3": {
+      "label": "unitsType=3",
+      "options": {"normalize": false, "units_type": 3},
+      "area_behavior": {"type": "unknown", "area_power": null, "area_sensitive": null},
+      "capabilities": {"experiment": true, "conversion": false}
+    },
+    "units_type_4": {
+      "label": "unitsType=4",
+      "options": {"normalize": false, "units_type": 4},
+      "area_behavior": {"type": "unknown", "area_power": null, "area_sensitive": null},
+      "capabilities": {"experiment": true, "conversion": false}
+    }
+  },
+  "lights": {
+    "area": {
+      "node_type": "RedshiftPhysicalLight",
+      "creation": "shading_node",
+      "shading_node_name": "areaLightShape",
+      "transform_name": "areaLight",
+      "attributes": {
+        "intensity": "intensity",
+        "exposure": "exposure",
+        "normalize": "normalize",
+        "units_type": "unitsType",
+        "color": "color"
+      },
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "intensity",
+        "exposure_attr": "exposure",
+        "exposure_base": 2.0,
+        "supports_split": true
+      },
+      "configure": {
+        "static": {
+          "areaShape": 0,
+          "areaSamples": 16,
+          "areaSpread": 1.0,
+          "areaVisibleInRender": false,
+          "colorMode": 0,
+          "temperature": 6500.0,
+          "decayType": 0,
+          "on": true,
+          "visibleInReflections": false,
+          "visibleInRefractions": false,
+          "areaBidirectional": false,
+          "enableLegacyNonAreaLightIntensity": false
+        },
+        "option_attrs": {
+          "normalize": ["normalize"],
+          "units_type": ["unitsType"]
+        },
+        "required_static": {
+          "areaShape": 0,
+          "intensity": 100.0,
+          "exposure": 0.0
+        },
+        "required_option_attrs": ["normalize", "unitsType"],
+        "readback_attrs": ["intensity", "exposure", "normalize", "unitsType", "areaShape", "areaSamples", "areaSpread", "areaVisibleInRender", "colorMode", "temperature", "decayType", "on"]
+      },
+      "fresh_readback_attrs": ["intensity", "exposure", "normalize", "unitsType", "areaShape", "areaSamples", "areaSpread", "areaVisibleInRender", "legacyNonAreaLightIntensity", "enableLegacyNonAreaLightIntensity", "colorMode", "temperature", "decayType", "shadingSamples", "maxShadingSamples"],
+      "enum_attrs": ["units", "unitsType", "areaShape", "shapeType", "colorMode", "decayType", "samplerType"],
+      "alias_attrs": ["exposure", "aiExposure", "normalize", "aiNormalize", "intensity", "intensityMult", "uSize", "vSize", "units", "lightIntensity"],
+      "keyframe_readback_scale": true
+    },
+    "dome": {
+      "node_type": "RedshiftDomeLight",
+      "creation": "shading_node",
+      "shading_node_name": "domeLight",
+      "transform_name": "domeLight",
+      "attributes": {
+        "color": "color",
+        "intensity": "multiplier",
+        "exposure": "exposure0",
+        "normalize": "normalize",
+        "map_source": "mapSource",
+        "map_shader": "mapShader",
+        "texture": "tex0",
+        "texture_color_space": "tex0_colorSpace"
+      },
+      "color_channels": ["colorR", "colorG", "colorB"],
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "multiplier",
+        "exposure_attr": "exposure0",
+        "exposure_base": 2.0,
+        "supports_split": false,
+        "exposure_ignored_when": {"material": "hdri", "map_source": "shader"}
+      },
+      "configure": {
+        "static": {
+          "normalize": false,
+          "envType": 0,
+          "flipHorizontal": false,
+          "mapSource": 0,
+          "on": true,
+          "affectsDiffuse": true,
+          "affectsSpecular": true,
+          "background_enable": true,
+          "samples": 16,
+          "shadow": true
+        },
+        "required_static": {},
+        "readback_attrs": []
+      },
+      "yaw_baseline_degrees": 180.0,
+      "readback_attrs": ["multiplier", "exposure0", "normalize", "color"],
+      "orientation_readback_attrs": ["multiplier", "exposure0"],
+      "connection_attrs": ["color", "mapShader", "tex0"]
+    }
+  },
+  "receiver_material": {
+    "creation": "shading_node",
+    "node_type": "RedshiftMaterial",
+    "out_attr": "outColor",
+    "params": {
+      "diffuse_weight": 1.0,
+      "diffuse_color": ["albedo", "albedo", "albedo"],
+      "diffuse_roughness": 0.0,
+      "diffuse_direct": 1.0,
+      "diffuse_indirect": 0.0,
+      "refl_weight": 0.0,
+      "refr_weight": 0.0,
+      "transl_weight": 0.0,
+      "sheen_weight": 0.0,
+      "coat_weight": 0.0,
+      "emission_weight": 0.0
+    },
+    "optional_params": {}
+  },
+  "renderer_settings": {
+    "kind": "redshift",
+    "options_node": "redshiftOptions",
+    "options_settings": {
+      "imageFormat": 1,
+      "exrBits": 32,
+      "exrCompression": 4,
+      "exrIsTiled": 0,
+      "exrForceMultilayer": false,
+      "exrMultipart": false,
+      "autocrop": false,
+      "noSaveImage": false,
+      "denoisingEnabled": false,
+      "denoisingEnabledLive": false,
+      "progressiveRenderingEnabled": false,
+      "applyColorManagementToHdrFiles": false,
+      "applyColorManagementToLdrFiles": false,
+      "applyColorManagementToMaya": false,
+      "applyPostEffectsToHdrFiles": false,
+      "applyPostEffectsToLdrFiles": false,
+      "applyPostEffectsToMaya": false,
+      "applyTonemappingToHdrFiles": false,
+      "applyTonemappingToLdrFiles": false,
+      "applyTonemappingToMaya": false,
+      "gammaCorrectColorInputs": false,
+      "gammaCorrectColorAttributes": 0,
+      "quantizeTo8BitAndDither": false,
+      "fileGammaMode": 0,
+      "fileGammaValue": 1.0,
+      "useOcioFileRules": false,
+      "abortOnLicenseFail": true,
+      "logLevel": 2,
+      "GIEnabled": false,
+      "unifiedMinSamples": 16,
+      "unifiedMaxSamples": 16
+    },
+    "default_globals": {
+      "colorProfileEnabled": false,
+      "imfkey": "exr"
+    },
+    "image_format": 51,
+    "imf_plugin_key": "exr",
+    "imfkey": "exr"
+  },
+  "experiment": {
+    "area": {
+      "pilot": {
+        "id_pattern": "pilot_redshift_e{exposure:02.0f}",
+        "points": [
+          {"intensity": 100.0, "exposure": 0.0},
+          {"intensity": 100.0, "exposure": 2.0},
+          {"intensity": 100.0, "exposure": 4.0}
+        ]
+      },
+      "calibration": {
+        "id_pattern": "cal_{renderer}_i{intensity:03.0f}_e{exposure:+03.0f}",
+        "points": [
+          {"intensity": 10.0, "exposure": -2.0},
+          {"intensity": 10.0, "exposure": 0.0},
+          {"intensity": 10.0, "exposure": 2.0},
+          {"intensity": 40.0, "exposure": -2.0},
+          {"intensity": 40.0, "exposure": 0.0},
+          {"intensity": 40.0, "exposure": 2.0},
+          {"intensity": 160.0, "exposure": -2.0},
+          {"intensity": 160.0, "exposure": 0.0},
+          {"intensity": 160.0, "exposure": 2.0}
+        ]
+      },
+      "size_probes": {
+        "id_pattern": "size_{renderer}_s{light_scale:.2f}",
+        "points": [
+          {"intensity": 100.0, "exposure": 0.0, "light_scale": 0.5},
+          {"intensity": 100.0, "exposure": 0.0, "light_scale": 2.0}
+        ]
+      },
+      "real_size": {
+        "params": {"intensity": 1.0, "exposure": 1.0}
+      }
+    },
+    "dome": {
+      "id_pattern": "ill_{material}_{renderer}_{label}_i{intensity:g}_e{exposure:g}",
+      "orientation_id_pattern": "ori_{renderer}_yaw{yaw:g}",
+      "modes": [
+        {"normalize": true, "label": "normT"},
+        {"normalize": false, "label": "normF"}
+      ],
+      "points": [
+        {"intensity": 1.0, "exposure": -1.0},
+        {"intensity": 1.0, "exposure": 1.0},
+        {"intensity": 0.5, "exposure": 0.0},
+        {"intensity": 2.0, "exposure": 0.0}
+      ]
+    }
+  }
+}

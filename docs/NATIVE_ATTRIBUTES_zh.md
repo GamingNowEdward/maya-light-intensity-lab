@@ -1,5 +1,7 @@
 # 三渲染器面光原生属性（Maya 2024 实测）
 
+[English](NATIVE_ATTRIBUTES.md)
+
 本文记录新建灯光节点时的属性名、别名、默认值、枚举和本次实验写入的配置。数据来自验证 run 目录（`--validation-run`）的 `json/build_report_*.json`（汇总于 `data/native_defaults.json`）及保存后的 `.ma` 场景中的 `attributeAlias` 记录。
 
 ## 1. 总览
