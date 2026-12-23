@@ -1,0 +1,1941 @@
+{
+  "schema": "maya_light_lab_p1_geometry_v1",
+  "description": "Synthetic 40x40 cm gray diffuse card, 3 cm orthographic view, GI off, 256x256 linear EXR. Each mode keeps S_ref=48 at the reference condition using the calibrated model; area-axis native parameters are adjusted by the model and distance/incidence keep fixed area=4 cm2 and reference parameters.",
+  "scene": {
+    "receiver_cm": [
+      40.0,
+      40.0
+    ],
+    "orthographic_width_cm": 3.0,
+    "camera_position_cm": [
+      0.0,
+      0.0,
+      35.0
+    ],
+    "reference_distance_cm": 8.0,
+    "reference_side_cm": 2.0,
+    "reference_area_cm2": 4.0,
+    "reference_incidence_deg": 0.0,
+    "S_ref": 48.0,
+    "axes": {
+      "distance_cm": [
+        4.0,
+        8.0,
+        16.0
+      ],
+      "area_cm2": [
+        1.0,
+        4.0,
+        16.0
+      ],
+      "incidence_angle_deg": [
+        0.0,
+        30.0,
+        60.0,
+        75.0
+      ]
+    }
+  },
+  "existing_mapping_g_arnold": 0.0036123058129980483,
+  "modes": {
+    "arnold_norm_true": {
+      "renderer": "arnold",
+      "run_dir_rel": "outputs/p1_geometry/geometry_arnold_norm_true",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10596697714379388,
+      "reference_ratio_to_arnold_default_pct": 0.0,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10596697714379388,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.1102101132273674,
+            "exr_relpath": "renders/arnold/raw.0001.exr",
+            "exr_sha256": "035477c0ed9974e44c76b791c688d63f942e5a8f14315a76c05a5e05ba0f3017",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.323665451076522,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 3.05439920813555,
+            "max_rgb": 0.35917994379997253,
+            "exr_relpath": "renders/arnold/raw.0002.exr",
+            "exr_sha256": "6cb5dab0556005eb13e6881a06f5fc5c92d8d80826d8ae6c1a64d4520b39a7d1",
+            "ratio_change_vs_reference_pct": 0.0
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.028905089304288367,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.27277450091895195,
+            "max_rgb": 0.029229987412691116,
+            "exr_relpath": "renders/arnold/raw.0003.exr",
+            "exr_sha256": "630e8f252715b1f4d1b0feedb19ba14d2be9c5ef714585561388fbfd853ca711",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11189323380801852,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 1.0559255045671718,
+            "max_rgb": 0.11691965907812119,
+            "exr_relpath": "renders/arnold/raw.0004.exr",
+            "exr_sha256": "065cf273a9332c5dc27411bea7942ffe2749b5cceff247c9994fa63ca9750068",
+            "ratio_change_vs_reference_pct": 0.0
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08744034770825238,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.8251660098749306,
+            "max_rgb": 0.0897955447435379,
+            "exr_relpath": "renders/arnold/raw.0005.exr",
+            "exr_sha256": "25357bba26baaba566b00850b2059afaf637ab0927504b5270cf18125a500e10",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09347748166555903,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.8821378526133948,
+            "max_rgb": 0.1186077892780304,
+            "exr_relpath": "renders/arnold/raw.0006.exr",
+            "exr_sha256": "42397a6e8d1374879caffb041e369111b4633b4a1ca483b5f71c8b79de666ad0",
+            "ratio_change_vs_reference_pct": 0.0
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.05608575072943722,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.5292757445872086,
+            "max_rgb": 0.08735831826925278,
+            "exr_relpath": "renders/arnold/raw.0007.exr",
+            "exr_sha256": "d7fe3284bb9c2169ee33294cb05b7b9ff08a4d2e8a97c4503b0558ac3995d546",
+            "ratio_change_vs_reference_pct": 0.0
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029459140685219154,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.2780030296159531,
+            "max_rgb": 0.048697229474782944,
+            "exr_relpath": "renders/arnold/raw.0008.exr",
+            "exr_sha256": "91928df73ba3401cce0cee32f2cd7eed71984ab00694cf33e31b1218021a070b",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0,
+          "response_vs_reference_range": [
+            0.27277450091895195,
+            3.05439920813555
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0,
+          "response_vs_reference_range": [
+            0.8251660098749306,
+            1.0559255045671718
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0,
+          "response_vs_reference_range": [
+            0.2780030296159531,
+            0.8821378526133948
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        }
+      }
+    },
+    "arnold_norm_false": {
+      "renderer": "arnold",
+      "run_dir_rel": "outputs/p1_geometry/geometry_arnold_norm_false",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10596698638050839,
+      "reference_ratio_to_arnold_default_pct": 8.716597155178363e-06,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10596698638050839,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0000000871659716,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.1102101132273674,
+            "exr_relpath": "renders/arnold/raw.0001.exr",
+            "exr_sha256": "704a7a31f281ef30c62d154df4ebfc4f198c97758ae4cff08939319d6a6ef122",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.323665476651513,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.000000079016747,
+            "response_vs_reference_condition": 3.0543991832445676,
+            "max_rgb": 0.35917994379997253,
+            "exr_relpath": "renders/arnold/raw.0002.exr",
+            "exr_sha256": "1887bbc35c663506bea0bec14c9c0bb2dac01fba752a7e79d4e391ee41aff0a7",
+            "ratio_change_vs_reference_pct": -8.149223962305996e-07
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.028905091634584323,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0000000806188811,
+            "response_vs_reference_condition": 0.27277449913307283,
+            "max_rgb": 0.029229987412691116,
+            "exr_relpath": "renders/arnold/raw.0003.exr",
+            "exr_sha256": "3d0b4376617a583b2638ab84675a466ea7d0129da0c5e676ae1be3d8591cde2d",
+            "ratio_change_vs_reference_pct": -6.54708987024577e-07
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11189325245368309,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.000000166637999,
+            "response_vs_reference_condition": 1.055925588483705,
+            "max_rgb": 0.11691968142986298,
+            "exr_relpath": "renders/arnold/raw.0004.exr",
+            "exr_sha256": "88e351effb657042ffa905452a4867ce696b7a1c71117dc712c3702a7eea846e",
+            "ratio_change_vs_reference_pct": 7.947202051994395e-06
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.0874403542067057,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.000000074318704,
+            "response_vs_reference_condition": 0.8251659992738033,
+            "max_rgb": 0.0897955521941185,
+            "exr_relpath": "renders/arnold/raw.0005.exr",
+            "exr_sha256": "a1b126cc55a73696aeec4a9d9eebf65edf1cb2305c3a56a54abedd6d8cfbd108",
+            "ratio_change_vs_reference_pct": -1.284726636185951e-06
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09347748954053259,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0000000842446055,
+            "response_vs_reference_condition": 0.8821378500363475,
+            "max_rgb": 0.11860781162977219,
+            "exr_relpath": "renders/arnold/raw.0006.exr",
+            "exr_sha256": "1baf1db30d9da12337a7c079d789439a7e4f8addd19b47daef1fe423fb40a57e",
+            "ratio_change_vs_reference_pct": -2.921365815922172e-07
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.05608575528208348,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 1.0000000811729575,
+            "response_vs_reference_condition": 0.5292757414152519,
+            "max_rgb": 0.08735831826925278,
+            "exr_relpath": "renders/arnold/raw.0007.exr",
+            "exr_sha256": "96f6fb5d353de287ab4cdaedf2763f1a5ea11566f3e9ae42f34f366cb6166fe2",
+            "ratio_change_vs_reference_pct": -5.993013529881352e-07
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029459140685219154,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 1.0,
+            "response_vs_reference_condition": 0.27800300538355105,
+            "max_rgb": 0.048697229474782944,
+            "exr_relpath": "renders/arnold/raw.0008.exr",
+            "exr_sha256": "48029da2ab2b7f37fffe7bd0f488c1c4edf95308f12930a7b28e2432278873a1",
+            "ratio_change_vs_reference_pct": -8.716596400226706e-06
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000000871659716,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000000871659716,
+          "response_vs_reference_range": [
+            0.27277449913307283,
+            3.0543991832445676
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -8.149223962305996e-07,
+            -6.54708987024577e-07
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 8.149223962305996e-07
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000000871659716,
+          "response_vs_reference_range": [
+            0.8251659992738033,
+            1.055925588483705
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.284726636185951e-06,
+            7.947202051994395e-06
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 7.947202051994395e-06
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000000871659716,
+          "response_vs_reference_range": [
+            0.27800300538355105,
+            0.8821378500363475
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -8.716596400226706e-06,
+            -2.921365815922172e-07
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 8.716596400226706e-06
+        }
+      }
+    },
+    "redshift_default": {
+      "renderer": "redshift",
+      "run_dir_rel": "outputs/p1_geometry/geometry_redshift_default",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10596812955177991,
+      "reference_ratio_to_arnold_default_pct": 0.0010875161461587624,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10596812955177991,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0000108751614616,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11088244616985321,
+            "exr_relpath": "renders/redshift/raw.0001.exr",
+            "exr_sha256": "6dbd312134187199acd32f9b44afd04b35c787d287b224f1793c38886d2dbd25",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.3236407721610116,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 0.9999237517769404,
+            "response_vs_reference_condition": 3.054133101432812,
+            "max_rgb": 0.36692842841148376,
+            "exr_relpath": "renders/redshift/raw.0002.exr",
+            "exr_sha256": "6e0393e9f42cf6f5beb4a6a7b4f941919dc10b6796ec0d2377938ed56b65262f",
+            "ratio_change_vs_reference_pct": -0.008712243705066847
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02890621613081726,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0000389836722878,
+            "response_vs_reference_condition": 0.27278216812058215,
+            "max_rgb": 0.02927151322364807,
+            "exr_relpath": "renders/redshift/raw.0003.exr",
+            "exr_sha256": "aa3fe209d497f4e36d12000f5b178f15d26acd07b1797ac3563e727bb944051e",
+            "ratio_change_vs_reference_pct": 0.0028108205144983245
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11189860989475618,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0000480465757822,
+            "response_vs_reference_condition": 1.0559647543847457,
+            "max_rgb": 0.11711588501930237,
+            "exr_relpath": "renders/redshift/raw.0004.exr",
+            "exr_sha256": "24c12d3d6e196745c77defa50e7baa0a84c8d65e8c6777959353758e67116633",
+            "ratio_change_vs_reference_pct": 0.0037171010079939393
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08744027682585587,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 0.9999991893628243,
+            "response_vs_reference_condition": 0.8251563672559621,
+            "max_rgb": 0.0926070436835289,
+            "exr_relpath": "renders/redshift/raw.0005.exr",
+            "exr_sha256": "5e9cd3df7dbd2b9adcd0df7b340d71c84964b06b3634aca2bc80cb4d8bfcab14",
+            "ratio_change_vs_reference_pct": -0.0011685671553740562
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09348032943623835,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0000304647774907,
+            "response_vs_reference_condition": 0.8821551331672834,
+            "max_rgb": 0.11921096593141556,
+            "exr_relpath": "renders/redshift/raw.0006.exr",
+            "exr_sha256": "54c92ed0c380a9dcb35f0555c506f982ab67bb5236f4f817237ff23a28d56c5c",
+            "ratio_change_vs_reference_pct": 0.0019589402991293525
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.056091170436854285,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 1.0000966325197858,
+            "response_vs_reference_condition": 0.529321133383279,
+            "max_rgb": 0.08909602463245392,
+            "exr_relpath": "renders/redshift/raw.0007.exr",
+            "exr_sha256": "e171c77ac2e82967867e73eb4bfc204755dabe44d943873197656912ec66e73f",
+            "ratio_change_vs_reference_pct": 0.008575642570929354
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029463087232724547,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 1.0001339668236613,
+            "response_vs_reference_condition": 0.2780372490988227,
+            "max_rgb": 0.051462963223457336,
+            "exr_relpath": "renders/redshift/raw.0008.exr",
+            "exr_sha256": "5ca478819dcea54f95685972b7fe6f793ee19e3e9e26d6730a84e305e738db11",
+            "ratio_change_vs_reference_pct": 0.01230903235724945
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000108751614616,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000108751614616,
+          "response_vs_reference_range": [
+            0.27278216812058215,
+            3.054133101432812
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.008712243705066847,
+            0.0028108205144983245
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.008712243705066847
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000108751614616,
+          "response_vs_reference_range": [
+            0.8251563672559621,
+            1.0559647543847457
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.0011685671553740562,
+            0.0037171010079939393
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0037171010079939393
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000108751614616,
+          "response_vs_reference_range": [
+            0.2780372490988227,
+            0.8821551331672834
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0019589402991293525,
+            0.01230903235724945
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.01230903235724945
+        }
+      }
+    },
+    "redshift_norm_true": {
+      "renderer": "redshift",
+      "run_dir_rel": "outputs/p1_geometry/geometry_redshift_norm_true",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10596812115180045,
+      "reference_ratio_to_arnold_default_pct": 0.0010795891676851355,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10596812115180045,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0000107958916769,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11088243871927261,
+            "exr_relpath": "renders/redshift/raw.0001.exr",
+            "exr_sha256": "931b8901dab2538a994dab263510a26ee0d4912a0419fb4ad61367d4d4716c39",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.3236407464216312,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 0.9999236722522944,
+            "response_vs_reference_condition": 3.054133100633279,
+            "max_rgb": 0.36692842841148376,
+            "exr_relpath": "renders/redshift/raw.0002.exr",
+            "exr_sha256": "83160f1777d142da77b55797e1c2731b03a9273141be50124a7b913258c46e3c",
+            "ratio_change_vs_reference_pct": -0.008712269881527845
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02890621380811868,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0000389033162456,
+            "response_vs_reference_condition": 0.2727821678248898,
+            "max_rgb": 0.029271507635712624,
+            "exr_relpath": "renders/redshift/raw.0003.exr",
+            "exr_sha256": "597500dd5631cbf92168962dbda7ce05b2b04844f06f3819905176abf54d5b4a",
+            "ratio_change_vs_reference_pct": 0.0028107121127218804
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11189860989475618,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0000480465757822,
+            "response_vs_reference_condition": 1.0559648380899407,
+            "max_rgb": 0.11711588501930237,
+            "exr_relpath": "renders/redshift/raw.0004.exr",
+            "exr_sha256": "225badffffeda307a5cf08a0df53c36c5c8c97e10c0e8b7feada0b6d6f45fae2",
+            "ratio_change_vs_reference_pct": 0.0037250281955225617
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08744027682585587,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 0.9999991893628243,
+            "response_vs_reference_condition": 0.8251564326652234,
+            "max_rgb": 0.0926070436835289,
+            "exr_relpath": "renders/redshift/raw.0005.exr",
+            "exr_sha256": "7666ed1b201d107a33f0d8f870fa47c570b59a592b16aacefbfd24413b687607",
+            "ratio_change_vs_reference_pct": -0.0011606403551134292
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09348032197542763,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0000303849635013,
+            "response_vs_reference_condition": 0.882155132688595,
+            "max_rgb": 0.11921095103025436,
+            "exr_relpath": "renders/redshift/raw.0006.exr",
+            "exr_sha256": "1f13a0cf12e6f8e333def5dd2c32578d0e44718c551cd8ff0337be6927210d9f",
+            "ratio_change_vs_reference_pct": 0.001958886034514329
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.05609116598885439,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 1.0000965532126564,
+            "response_vs_reference_condition": 0.5293211333671115,
+            "max_rgb": 0.08909600973129272,
+            "exr_relpath": "renders/redshift/raw.0007.exr",
+            "exr_sha256": "ac34eb63dcd53478b323558bba42b3b88da7bbdcd9cde22c15f0834269386ccb",
+            "ratio_change_vs_reference_pct": 0.008575639516283928
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02946310246035979,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 1.0001344837306345,
+            "response_vs_reference_condition": 0.2780374148386908,
+            "max_rgb": 0.05146297812461853,
+            "exr_relpath": "renders/redshift/raw.0008.exr",
+            "exr_sha256": "f69d33cd9a48fbd6b3746d10fc87e85f7852625d8592c3fafc219401f80cd487",
+            "ratio_change_vs_reference_pct": 0.012368650365157663
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000107958916769,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000107958916769,
+          "response_vs_reference_range": [
+            0.2727821678248898,
+            3.054133100633279
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.008712269881527845,
+            0.0028107121127218804
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.008712269881527845
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000107958916769,
+          "response_vs_reference_range": [
+            0.8251564326652234,
+            1.0559648380899407
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.0011606403551134292,
+            0.0037250281955225617
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0037250281955225617
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0000107958916769,
+          "response_vs_reference_range": [
+            0.2780374148386908,
+            0.882155132688595
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.001958886034514329,
+            0.012368650365157663
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.012368650365157663
+        }
+      }
+    },
+    "vray_units0": {
+      "renderer": "vray",
+      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units0",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10625588709854128,
+      "reference_ratio_to_arnold_default_pct": 0.2726414988278414,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10625588709854128,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0027264149882784,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11087492108345032,
+            "exr_relpath": "renders/vray/raw.0001.exr",
+            "exr_sha256": "cbf3f11f97d2351fa4a384a4f7587d924ae474d5ebf54bdcd2b69085fb81ca75",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.3253686509169711,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.0052622231837973,
+            "response_vs_reference_condition": 3.062123519003004,
+            "max_rgb": 0.3631468415260315,
+            "exr_relpath": "renders/vray/raw.0002.exr",
+            "exr_sha256": "2bc4d807e15ff52ef295d25948d512373a86e5a105583702c5e54d68b39496a4",
+            "ratio_change_vs_reference_pct": 0.25289133283166176
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02892549234758235,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0007058633543455,
+            "response_vs_reference_condition": 0.2722248445467964,
+            "max_rgb": 0.029278241097927094,
+            "exr_relpath": "renders/vray/raw.0003.exr",
+            "exr_sha256": "d82863c470dcfa4e937922d2583c7face860f9d088c772bda7c4aaa074010c08",
+            "ratio_change_vs_reference_pct": -0.20150577502803246
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.1122217981949234,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.002936409787464,
+            "response_vs_reference_condition": 1.0561466405230737,
+            "max_rgb": 0.11738801002502441,
+            "exr_relpath": "renders/vray/raw.0004.exr",
+            "exr_sha256": "70afa756fd350596a5c4654e36a272491154d00e718de2bc50eac891a4b871f2",
+            "ratio_change_vs_reference_pct": 0.020942382293576145
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08761307068061797,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.0019753234850104,
+            "response_vs_reference_condition": 0.8245479198659925,
+            "max_rgb": 0.09127610921859741,
+            "exr_relpath": "renders/vray/raw.0005.exr",
+            "exr_sha256": "3e31e8c2049542e64fb775ba093213fa96031df2d7f2dd0cb8d8ec46b3d96092",
+            "ratio_change_vs_reference_pct": -0.07490492840729335
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09362418019850338,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.001569346224679,
+            "response_vs_reference_condition": 0.8811199337282526,
+            "max_rgb": 0.12056349217891693,
+            "exr_relpath": "renders/vray/raw.0006.exr",
+            "exr_sha256": "c8e2660dca17d87e5186942bb635fcb08c56ce16270d7893e5df9984cd3a9261",
+            "ratio_change_vs_reference_pct": -0.11539226914779599
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.055918591551801455,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 0.9970195784943281,
+            "response_vs_reference_condition": 0.5262634671709322,
+            "max_rgb": 0.09218691289424896,
+            "exr_relpath": "renders/vray/raw.0007.exr",
+            "exr_sha256": "b0c1dd2b23cf2b9c657aa037b28af6f3238ffe4b5519579d55bf06e681688d16",
+            "ratio_change_vs_reference_pct": -0.5691319594903654
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02922251907888551,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 0.9919678035125999,
+            "response_vs_reference_condition": 0.27502023536620296,
+            "max_rgb": 0.05552329123020172,
+            "exr_relpath": "renders/vray/raw.0008.exr",
+            "exr_sha256": "2a8815d6624d9373b090aab017564c03185ce11ec29020318832ca293fee5704",
+            "ratio_change_vs_reference_pct": -1.0729358791055965
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0027264149882784,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0027264149882784,
+          "response_vs_reference_range": [
+            0.2722248445467964,
+            3.062123519003004
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.20150577502803246,
+            0.25289133283166176
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.25289133283166176
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0027264149882784,
+          "response_vs_reference_range": [
+            0.8245479198659925,
+            1.0561466405230737
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.07490492840729335,
+            0.020942382293576145
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.07490492840729335
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0027264149882784,
+          "response_vs_reference_range": [
+            0.27502023536620296,
+            0.8811199337282526
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.0729358791055965,
+            -0.11539226914779599
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 1.0729358791055965
+        }
+      }
+    },
+    "vray_units1": {
+      "renderer": "vray",
+      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units1",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10624856156232454,
+      "reference_ratio_to_arnold_default_pct": 0.2657284619420164,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10624856156232454,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0026572846194202,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11086727678775787,
+            "exr_relpath": "renders/vray/raw.0001.exr",
+            "exr_sha256": "6843df721b5d85a23441b23afa5a676f44b5a82a91806ebb50fea72bfe508260",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.32534618884255906,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.0051928241350656,
+            "response_vs_reference_condition": 3.062123233091618,
+            "max_rgb": 0.36312180757522583,
+            "exr_relpath": "renders/vray/raw.0002.exr",
+            "exr_sha256": "aaa13243cd7b9256d81679b58c8330dba43e2944df2e5e756740972333fd20ef",
+            "ratio_change_vs_reference_pct": 0.25288197218931163
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.028923498162924943,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.000636872574334,
+            "response_vs_reference_condition": 0.272224844624919,
+            "max_rgb": 0.029276220127940178,
+            "exr_relpath": "renders/vray/raw.0003.exr",
+            "exr_sha256": "2189b6a95204cb90cf5558bf9ce2ce366977acfb0541a6346de5fe77fde0ad4f",
+            "ratio_change_vs_reference_pct": -0.20150574638801988
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11221406134006884,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.002867264812462,
+            "response_vs_reference_condition": 1.056146640387644,
+            "max_rgb": 0.11737994104623795,
+            "exr_relpath": "renders/vray/raw.0004.exr",
+            "exr_sha256": "cfb11f225cb11bae89fd5f3ea6b3f847af231f2298d8e056db00db9af7de951e",
+            "ratio_change_vs_reference_pct": 0.02094236946790229
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08760710153694617,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.0019070581609555,
+            "response_vs_reference_condition": 0.8245485891642549,
+            "max_rgb": 0.09126982092857361,
+            "exr_relpath": "renders/vray/raw.0005.exr",
+            "exr_sha256": "a3b91e4f11c1031e41d2743949b3a14ba5f4cba173662ae564bfee78db2af4d0",
+            "ratio_change_vs_reference_pct": -0.07482381766661383
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.0936177467857533,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0015005230959912,
+            "response_vs_reference_condition": 0.8811201338555336,
+            "max_rgb": 0.12055517733097076,
+            "exr_relpath": "renders/vray/raw.0006.exr",
+            "exr_sha256": "b2dd557585bb19e4bd8cee5a490f1cadc2fce4e177a72e63a680a5400643ab57",
+            "ratio_change_vs_reference_pct": -0.11536958252569285
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.055914721720569105,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 0.9969505800199916,
+            "response_vs_reference_condition": 0.5262633291065308,
+            "max_rgb": 0.09218055754899979,
+            "exr_relpath": "renders/vray/raw.0007.exr",
+            "exr_sha256": "d8378ebfafabd9b4422d509800a23c96051bc6d471a18c8e38d754e5490e2bd7",
+            "ratio_change_vs_reference_pct": -0.5691580450237987
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029219979744937064,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 0.9918816050054682,
+            "response_vs_reference_condition": 0.27501529729225427,
+            "max_rgb": 0.055519476532936096,
+            "exr_relpath": "renders/vray/raw.0008.exr",
+            "exr_sha256": "4ce3c059a5bbc537e0d0046e0c0c3d4ddb4ef4d8d66c8b8372372f5608a8dcd3",
+            "ratio_change_vs_reference_pct": -1.0747121453410835
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026572846194202,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026572846194202,
+          "response_vs_reference_range": [
+            0.272224844624919,
+            3.062123233091618
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.20150574638801988,
+            0.25288197218931163
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.25288197218931163
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026572846194202,
+          "response_vs_reference_range": [
+            0.8245485891642549,
+            1.056146640387644
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.07482381766661383,
+            0.02094236946790229
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.07482381766661383
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026572846194202,
+          "response_vs_reference_range": [
+            0.27501529729225427,
+            0.8811201338555336
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.0747121453410835,
+            -0.11536958252569285
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 1.0747121453410835
+        }
+      }
+    },
+    "vray_units2": {
+      "renderer": "vray",
+      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units2",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10624969508648974,
+      "reference_ratio_to_arnold_default_pct": 0.2667981576111256,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10624969508648974,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.0026679815761113,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11086845397949219,
+            "exr_relpath": "renders/vray/raw.0001.exr",
+            "exr_sha256": "e200f2db9c85f4747b2a9411640eda840ebec8c8f64b59b6df3c5c733f60dca1",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.3253495641083646,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.005203252389902,
+            "response_vs_reference_condition": 3.0621223321490234,
+            "max_rgb": 0.36312568187713623,
+            "exr_relpath": "renders/vray/raw.0002.exr",
+            "exr_sha256": "c713c95e128b7650a190d6a682510f78e13fdd3d460831e36f9d299755ea1b03",
+            "ratio_change_vs_reference_pct": 0.2528524756326034
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.028923806728528234,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0006475477049328,
+            "response_vs_reference_condition": 0.2722248445511639,
+            "max_rgb": 0.02927653305232525,
+            "exr_relpath": "renders/vray/raw.0003.exr",
+            "exr_sha256": "30bc877e5a70cff0e15a9a42796b17e5fdf32e03cc7a8fe40e4ccbef3449010c",
+            "ratio_change_vs_reference_pct": -0.20150577342685771
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11221525856103653,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0028779644850603,
+            "response_vs_reference_condition": 1.0561466408886226,
+            "max_rgb": 0.11738117784261703,
+            "exr_relpath": "renders/vray/raw.0004.exr",
+            "exr_sha256": "4a78f3b4114d670a9016a0d11e2da08227a62a652810f5558a7b087de85ebc63",
+            "ratio_change_vs_reference_pct": 0.020942416912417272
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.0876079862766801,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.001917176370193,
+            "response_vs_reference_condition": 0.8245481194592149,
+            "max_rgb": 0.0912707969546318,
+            "exr_relpath": "renders/vray/raw.0005.exr",
+            "exr_sha256": "edf77312db971a04dd58a8ac4a7ac40eadd4259f921e7e344f1906506641a21b",
+            "ratio_change_vs_reference_pct": -0.07488074015667978
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09361874073204035,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.001511156098393,
+            "response_vs_reference_condition": 0.8811200884466774,
+            "max_rgb": 0.12055645138025284,
+            "exr_relpath": "renders/vray/raw.0006.exr",
+            "exr_sha256": "61b286217f58bd218763c89220062850dcac5f39ae4ced98c9e4221321d1d105",
+            "ratio_change_vs_reference_pct": -0.11537473011753452
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.0559154986222552,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 0.9969644320532798,
+            "response_vs_reference_condition": 0.5262650267065583,
+            "max_rgb": 0.09218154102563858,
+            "exr_relpath": "renders/vray/raw.0007.exr",
+            "exr_sha256": "0ce04a0d207592ca3f1cdbe288ec167241a9de2c74a491d4f0dbcae5312d190b",
+            "ratio_change_vs_reference_pct": -0.5688373048340467
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029220311770600915,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 0.991892875723355,
+            "response_vs_reference_condition": 0.27501548824977706,
+            "max_rgb": 0.05552005395293236,
+            "exr_relpath": "renders/vray/raw.0008.exr",
+            "exr_sha256": "31fb7564f697653ba4bb512e6291a7fc37c2dd9e5339c0b80a9c811851599ccd",
+            "ratio_change_vs_reference_pct": -1.0746434563332352
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026679815761113,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026679815761113,
+          "response_vs_reference_range": [
+            0.2722248445511639,
+            3.0621223321490234
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.20150577342685771,
+            0.2528524756326034
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.2528524756326034
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026679815761113,
+          "response_vs_reference_range": [
+            0.8245481194592149,
+            1.0561466408886226
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.07488074015667978,
+            0.020942416912417272
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.07488074015667978
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.0026679815761113,
+          "response_vs_reference_range": [
+            0.27501548824977706,
+            0.8811200884466774
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.0746434563332352,
+            -0.11537473011753452
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 1.0746434563332352
+        }
+      }
+    },
+    "vray_units3": {
+      "renderer": "vray",
+      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units3",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10624985583376656,
+      "reference_ratio_to_arnold_default_pct": 0.26694985324420273,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10624985583376656,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.002669498532442,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11086862534284592,
+            "exr_relpath": "renders/vray/raw.0001.exr",
+            "exr_sha256": "81e625ca36f2fe518dd92f73a0ae51f0a7ab2c07627901ec688898f1de118b6e",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.32535006121997867,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.0052047882708939,
+            "response_vs_reference_condition": 3.0621223781141484,
+            "max_rgb": 0.3631262481212616,
+            "exr_relpath": "renders/vray/raw.0002.exr",
+            "exr_sha256": "0c7c1c11685e6f5f402bf7854c71fd2f6139a4b0efadf018a44e7c61a7d858fd",
+            "ratio_change_vs_reference_pct": 0.2528539805152885
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.028923850484289915,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.000649061478553,
+            "response_vs_reference_condition": 0.2722248445168979,
+            "max_rgb": 0.02927657589316368,
+            "exr_relpath": "renders/vray/raw.0003.exr",
+            "exr_sha256": "b4583df703cbcf795ce0a9db321b0b4b887b01b7db4ab034ff7bd43884e6d3b3",
+            "ratio_change_vs_reference_pct": -0.20150578598892022
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11221542830094222,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0028794814660242,
+            "response_vs_reference_condition": 1.0561466405800033,
+            "max_rgb": 0.11738135665655136,
+            "exr_relpath": "renders/vray/raw.0004.exr",
+            "exr_sha256": "008281e14e4ec0be1f7dc7ad3009be952e677002141cab4cbbd1d234b2bc2e55",
+            "ratio_change_vs_reference_pct": 0.020942387685018993
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08760809886882726,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.001918464015429,
+            "response_vs_reference_condition": 0.824547931678088,
+            "max_rgb": 0.09127093106508255,
+            "exr_relpath": "renders/vray/raw.0005.exr",
+            "exr_sha256": "fae0cc5e8b291e1877bc86a48e51a87d90fb766a8fd29b37fcb149c82ac04983",
+            "ratio_change_vs_reference_pct": -0.07490349692618192
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.0936188830436322,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0015126785141588,
+            "response_vs_reference_condition": 0.8811200947896233,
+            "max_rgb": 0.12055663764476776,
+            "exr_relpath": "renders/vray/raw.0006.exr",
+            "exr_sha256": "07072fe30a3203a0368beeb171bd816837993c40d9ead1cc1d82abbb3565d8f7",
+            "ratio_change_vs_reference_pct": -0.11537401107507561
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.055915572100502686,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 0.9969657421587259,
+            "response_vs_reference_condition": 0.5262649220718522,
+            "max_rgb": 0.09218166768550873,
+            "exr_relpath": "renders/vray/raw.0007.exr",
+            "exr_sha256": "533534e62f9ccc53c1b7e9c9f191c7e75bd442da93ac6c802cc0e6590217b465",
+            "ratio_change_vs_reference_pct": -0.5688570742467425
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.029220332513745007,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 0.991893579856049,
+            "response_vs_reference_condition": 0.2750152674038611,
+            "max_rgb": 0.05552014708518982,
+            "exr_relpath": "renders/vray/raw.0008.exr",
+            "exr_sha256": "405438245f9403c81e2ebbf30f9050a3a4dd223f2abfdbc223dc2aa598bf2413",
+            "ratio_change_vs_reference_pct": -1.0747228964444688
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002669498532442,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002669498532442,
+          "response_vs_reference_range": [
+            0.2722248445168979,
+            3.0621223781141484
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.20150578598892022,
+            0.2528539805152885
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.2528539805152885
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002669498532442,
+          "response_vs_reference_range": [
+            0.824547931678088,
+            1.0561466405800033
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.07490349692618192,
+            0.020942387685018993
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.07490349692618192
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002669498532442,
+          "response_vs_reference_range": [
+            0.2750152674038611,
+            0.8811200947896233
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.0747228964444688,
+            -0.11537401107507561
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 1.0747228964444688
+        }
+      }
+    },
+    "vray_units4": {
+      "renderer": "vray",
+      "run_dir_rel": "outputs/p1_geometry/geometry_vray_units4",
+      "reference_condition": "ref_side2_d8_a0",
+      "reference_mean_luma": 0.10624791023644775,
+      "reference_ratio_to_arnold_default_pct": 0.2651138120818963,
+      "conditions": {
+        "reference": [
+          {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.10624791023644775,
+            "arnold_baseline_mean_luma": 0.10596697714379388,
+            "ratio_to_arnold_default": 1.002651138120819,
+            "response_vs_reference_condition": 1.0,
+            "max_rgb": 0.11086656898260117,
+            "exr_relpath": "renders/vray/raw.0001.exr",
+            "exr_sha256": "6e122ff167d3508e453d5b042532d0598179f030e3b2989ecee0e9a6ba4f5a05",
+            "ratio_change_vs_reference_pct": 0.0
+          }
+        ],
+        "distance": [
+          {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.32534395719085296,
+            "arnold_baseline_mean_luma": 0.323665451076522,
+            "ratio_to_arnold_default": 1.0051859292017364,
+            "response_vs_reference_condition": 3.0621210004678807,
+            "max_rgb": 0.36311960220336914,
+            "exr_relpath": "renders/vray/raw.0002.exr",
+            "exr_sha256": "e5551f953aa4092ff0623d087f6c8f86c7a35678092da525d804127c0af7cda4",
+            "ratio_change_vs_reference_pct": 0.2528088768410708
+          },
+          {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "width_cm": 2.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02892332086040028,
+            "arnold_baseline_mean_luma": 0.028905089304288367,
+            "ratio_to_arnold_default": 1.0006307386190711,
+            "response_vs_reference_condition": 0.27222484466784647,
+            "max_rgb": 0.029276041314005852,
+            "exr_relpath": "renders/vray/raw.0003.exr",
+            "exr_sha256": "10c675bada8d28596fd5b12606a3a16c2f6f5630a1f347e5414bdcd907611dd5",
+            "ratio_change_vs_reference_pct": -0.20150573065068622
+          }
+        ],
+        "area": [
+          {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "width_cm": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 1.0,
+            "mean_luma": 0.11221337346034943,
+            "arnold_baseline_mean_luma": 0.11189323380801852,
+            "ratio_to_arnold_default": 1.0028611171688915,
+            "response_vs_reference_condition": 1.0561466405374555,
+            "max_rgb": 0.11737920343875885,
+            "exr_relpath": "renders/vray/raw.0004.exr",
+            "exr_sha256": "3ff407f6fe072152f8bf91793c07b90c1c2ae90605e9bcb6db260e1514c7e7e4",
+            "ratio_change_vs_reference_pct": 0.02094238365559775
+          },
+          {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "width_cm": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "area_cm2": 16.0,
+            "mean_luma": 0.08760651275906639,
+            "arnold_baseline_mean_luma": 0.08744034770825238,
+            "ratio_to_arnold_default": 1.0019003246804146,
+            "response_vs_reference_condition": 0.8245481023024721,
+            "max_rgb": 0.09126926213502884,
+            "exr_relpath": "renders/vray/raw.0005.exr",
+            "exr_sha256": "1707e6a8d0112a368a91b51e736d6cae1197114123ddc3954d2ed32212beb662",
+            "ratio_change_vs_reference_pct": -0.07488281934348029
+          }
+        ],
+        "incidence_angle": [
+          {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.09361718021841625,
+            "arnold_baseline_mean_luma": 0.09347748166555903,
+            "ratio_to_arnold_default": 1.0014944620925608,
+            "response_vs_reference_condition": 0.8811202028357769,
+            "max_rgb": 0.12055444717407227,
+            "exr_relpath": "renders/vray/raw.0006.exr",
+            "exr_sha256": "16efa1ee7044b8953ee30edd42d49fb8d23504ef5c1278b6aa972ac6fa54e06e",
+            "ratio_change_vs_reference_pct": -0.11536176285862343
+          },
+          {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.05591441787044005,
+            "arnold_baseline_mean_luma": 0.05608575072943722,
+            "ratio_to_arnold_default": 0.9969451624205995,
+            "response_vs_reference_condition": 0.5262636954082784,
+            "max_rgb": 0.09217999130487442,
+            "exr_relpath": "renders/vray/raw.0007.exr",
+            "exr_sha256": "3e9805b3e6189f77c10c48f21a75504e516aad8468cef51c26cc726d0224732f",
+            "ratio_change_vs_reference_pct": -0.5690888369122793
+          },
+          {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "width_cm": 2.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "area_cm2": 4.0,
+            "mean_luma": 0.02921989677989245,
+            "arnold_baseline_mean_luma": 0.029459140685219154,
+            "ratio_to_arnold_default": 0.9918787887303603,
+            "response_vs_reference_condition": 0.275016202340973,
+            "max_rgb": 0.05551912635564804,
+            "exr_relpath": "renders/vray/raw.0008.exr",
+            "exr_sha256": "ebaa1d71e58f40a2a5d24c3dfb5d56f78b396ac08815a0a099dca03fb4500201",
+            "ratio_change_vs_reference_pct": -1.0743865917958617
+          }
+        ]
+      },
+      "axis_summaries": {
+        "reference": {
+          "conditions": [
+            "ref_side2_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002651138120819,
+          "response_vs_reference_range": [
+            1.0,
+            1.0
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            0.0,
+            0.0
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.0
+        },
+        "distance": {
+          "conditions": [
+            "side2_d4_a0",
+            "side2_d16_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002651138120819,
+          "response_vs_reference_range": [
+            0.27222484466784647,
+            3.0621210004678807
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.20150573065068622,
+            0.2528088768410708
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.2528088768410708
+        },
+        "area": {
+          "conditions": [
+            "side1_d8_a0",
+            "side4_d8_a0"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002651138120819,
+          "response_vs_reference_range": [
+            0.8245481023024721,
+            1.0561466405374555
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -0.07488281934348029,
+            0.02094238365559775
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 0.07488281934348029
+        },
+        "incidence_angle": {
+          "conditions": [
+            "side2_d8_a30",
+            "side2_d8_a60",
+            "side2_d8_a75"
+          ],
+          "ratio_to_arnold_reference_condition": 1.002651138120819,
+          "response_vs_reference_range": [
+            0.275016202340973,
+            0.8811202028357769
+          ],
+          "ratio_change_vs_reference_pct_range": [
+            -1.0743865917958617,
+            -0.11536176285862343
+          ],
+          "max_abs_ratio_change_vs_reference_pct": 1.0743865917958617
+        }
+      }
+    }
+  }
+}

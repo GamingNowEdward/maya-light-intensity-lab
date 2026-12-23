@@ -76,7 +76,20 @@ python scripts/analyze_real_size.py --run-dir outputs/real_size_primary --out-di
 # 给定 lookDev 场景派生副本测试（读取 F:\...\lookDev_v01_1_ARN.mb 为只读，派生副本写入 outputs/lookdev_scene_test_final）
 python scripts/run_lookdev_test.py --run-dir outputs/lookdev_scene_test_final
 python scripts/build_curated_data.py --calibration-run outputs/calibration_primary --validation-run outputs/validation_primary --redshift-normalized-run outputs/calibration_redshift_normalized --real-size-run outputs/real_size_primary --lookdev-run outputs/lookdev_scene_test_final --out-dir data
+# P1（2026-12-23）Dome、新面光模式与几何扫描；HDRI 路径一律通过 CLI 传入
+python scripts/generate_dome_cases.py
+python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_illumination_256 --width 256 --height 256 --overwrite
+python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_orientation_256 --width 256 --height 256 --overwrite
+python scripts/analyze_dome_calibration.py --illumination-run outputs/p1_dome_illumination_256 --orientation-run outputs/p1_dome_orientation_256 --out-dir data
+python scripts/generate_p1_area_cases.py
+# run_experiment.py --phase custom --cases-json <case>；Arnold 加 --arnold-normalize false，V-Ray 加 --vray-units <1..4>
+python scripts/analyze_p1_area_modes.py
+python scripts/generate_p1_geometry_cases.py
+# run_experiment.py --phase custom --scene-profile geometry 运行各 geometry_<mode>.json
+python scripts/analyze_p1_geometry.py
 ```
+
+`run_experiment.py` 现已支持 `--phase custom --cases-json`、`--arnold-normalize true/false`、`--redshift-units 0..4`、`--vray-units 0..4` 与 `--scene-profile geometry`。P1 原始 run 在忽略的 `outputs/p1_*` 下；完整结果和方法见 [P1 标定](p1-calibration/README_zh.md)。
 
 ### lookDev 场景派生测试说明
 

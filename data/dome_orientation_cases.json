@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ori_arnold_yaw0",
+    "renderer": "arnold",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ori_arnold_yaw30",
+    "renderer": "arnold",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 30.0
+  },
+  {
+    "id": "ori_redshift_yaw0",
+    "renderer": "redshift",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ori_redshift_yaw30",
+    "renderer": "redshift",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 30.0
+  },
+  {
+    "id": "ori_vray_yaw0",
+    "renderer": "vray",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ori_vray_yaw30",
+    "renderer": "vray",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 30.0
+  }
+]

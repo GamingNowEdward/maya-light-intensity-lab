@@ -1,0 +1,1289 @@
+{
+  "schema": "maya_light_lab_p1_dome_calibration_v1",
+  "scope": {
+    "luminance_proxy": "full-frame mean of Rec.709-weighted raw linear EXR RGB (not ACEScg physical luminance)",
+    "illumination_scene": "lab gray diffuse card (albedo 0.5), orthographic camera, direct dome lighting, GI off",
+    "orientation_scene": "perspective camera inside the dome, rendered HDRI background only",
+    "hdr_color_space": "Linear Rec.709 (sRGB)",
+    "hdr_asset": {
+      "basename": "brown_photostudio_07_8k_adj.hdr",
+      "size_bytes": 100876871,
+      "sha256": "473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9",
+      "width": 8192,
+      "height": 4096,
+      "channels": 3,
+      "format_description": "float hdr"
+    }
+  },
+  "illumination": {
+    "run_dir_rel": "outputs/p1_dome_illumination_256",
+    "schema": "maya_light_lab_dome_measurements_raw_v1",
+    "case_count": 60,
+    "hdr_asset": {
+      "basename": "brown_photostudio_07_8k_adj.hdr",
+      "size_bytes": 100876871,
+      "sha256": "473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9"
+    },
+    "hdr_color_space": "Linear Rec.709 (sRGB)",
+    "fits": {
+      "color": {
+        "arnold": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10780748489241053,
+              0.4312299765253555,
+              0.10780750785955255,
+              0.43122992300936264
+            ],
+            "h_luma": 0.21561497593475504,
+            "max_abs_rel_error": 1.845156745306786e-07,
+            "mean_abs_rel_error": 8.42848151584903e-08,
+            "channels": {
+              "r": {
+                "h": 0.4999999498184426,
+                "max_abs_rel_error": 1.8825461988914063e-07,
+                "mean_abs_rel_error": 8.355073073104471e-08
+              },
+              "g": {
+                "h": 0.4999999381437597,
+                "max_abs_rel_error": 1.8743010848149943e-07,
+                "mean_abs_rel_error": 8.602748240094806e-08
+              },
+              "b": {
+                "h": 0.4999999957048131,
+                "max_abs_rel_error": 5.891929975323929e-08,
+                "mean_abs_rel_error": 5.553336770358261e-08
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -1.534260944134818,
+              "intensity_exponent": 0.9999998186237404,
+              "intensity_exponent_stderr": 4.536438990943238e-08,
+              "rms_ln_residual": 2.223440631610174e-08,
+              "max_abs_rel_residual": 2.2234406538146345e-08,
+              "mean_abs_rel_residual": 2.223440631610174e-08,
+              "residuals_rel": [
+                -2.2234406094057135e-08,
+                -2.2234406094057135e-08,
+                2.2234406538146345e-08,
+                2.2234406538146345e-08
+              ],
+              "exposure_coefficient": 0.6931472234091407,
+              "exposure_coefficient_stderr": 3.1444198963545086e-08,
+              "implied_exposure_base": 2.000000085698393,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10780749219906056,
+              0.431229955694594,
+              0.10780749741540573,
+              0.4312299385378482
+            ],
+            "h_luma": 0.21561497450260206,
+            "max_abs_rel_error": 9.428012838125223e-08,
+            "mean_abs_rel_error": 4.499003276474718e-08,
+            "channels": {
+              "r": {
+                "h": 0.49999995526128355,
+                "max_abs_rel_error": 6.983057967438138e-08,
+                "mean_abs_rel_error": 5.676121732120819e-08
+              },
+              "g": {
+                "h": 0.4999999305132903,
+                "max_abs_rel_error": 1.1653852655664095e-07,
+                "mean_abs_rel_error": 4.872281852455475e-08
+              },
+              "b": {
+                "h": 0.4999999543558849,
+                "max_abs_rel_error": 1.1072018875301266e-07,
+                "mean_abs_rel_error": 6.758408449921426e-08
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -1.534260954484433,
+              "intensity_exponent": 0.9999999144818049,
+              "intensity_exponent_stderr": 4.38666555983037e-09,
+              "rms_ln_residual": 2.150032318848367e-09,
+              "max_abs_rel_residual": 2.1500325964041167e-09,
+              "mean_abs_rel_residual": 2.150032291092785e-09,
+              "residuals_rel": [
+                -2.1500325964041167e-09,
+                -2.1500322633372093e-09,
+                2.150032152314907e-09,
+                2.150032152314907e-09
+              ],
+              "exposure_coefficient": 0.6931471653689225,
+              "exposure_coefficient_stderr": 3.0406048648558353e-09,
+              "implied_exposure_base": 1.9999999696179547,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10781755857586096,
+              0.43130552039453424,
+              0.10782286014214809,
+              0.43126506854976965
+            ],
+            "h_luma": 0.2156425161467779,
+            "max_abs_rel_error": 4.750252433516649e-05,
+            "mean_abs_rel_error": 3.5741139121800664e-05,
+            "channels": {
+              "r": {
+                "h": 0.49988022516007435,
+                "max_abs_rel_error": 4.7502112128635844e-05,
+                "mean_abs_rel_error": 3.574081655782074e-05
+              },
+              "g": {
+                "h": 0.5001868761602215,
+                "max_abs_rel_error": 4.750280177142637e-05,
+                "mean_abs_rel_error": 3.574135436606819e-05
+              },
+              "b": {
+                "h": 0.5001023648315492,
+                "max_abs_rel_error": 4.750258168669996e-05,
+                "mean_abs_rel_error": 3.574122692689102e-05
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -1.5341378201740132,
+              "intensity_exponent": 0.9999558906803399,
+              "intensity_exponent_stderr": 2.27609793895197e-05,
+              "rms_ln_residual": 1.1155817699948223e-05,
+              "max_abs_rel_residual": 1.1155879926727508e-05,
+              "mean_abs_rel_residual": 1.1155817700198023e-05,
+              "residuals_rel": [
+                1.1155879926727508e-05,
+                1.1155879926283419e-05,
+                -1.1155755473946094e-05,
+                -1.1155755473835072e-05
+              ],
+              "exposure_coefficient": 0.6931880883769317,
+              "exposure_coefficient_stderr": 1.5776708690628604e-05,
+              "implied_exposure_base": 2.000081817307445,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.1078172803397294,
+              0.431249797719529,
+              0.10781693929304827,
+              0.4312566431146286
+            ],
+            "h_luma": 0.21562705782172986,
+            "max_abs_rel_error": 3.479431917265345e-05,
+            "mean_abs_rel_error": 2.0574710369247302e-05,
+            "channels": {
+              "r": {
+                "h": 0.4998443912649176,
+                "max_abs_rel_error": 3.4794742757639464e-05,
+                "mean_abs_rel_error": 2.0575553365292782e-05
+              },
+              "g": {
+                "h": 0.5001510203160174,
+                "max_abs_rel_error": 3.4794059791463345e-05,
+                "mean_abs_rel_error": 2.0574124295823e-05
+              },
+              "b": {
+                "h": 0.5000665143017177,
+                "max_abs_rel_error": 3.479366622795184e-05,
+                "mean_abs_rel_error": 2.057502573003021e-05
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -1.5341893790083518,
+              "intensity_exponent": 0.9999814101540456,
+              "intensity_exponent_stderr": 6.4830193996233106e-06,
+              "rms_ln_residual": 3.177516280372661e-06,
+              "max_abs_rel_residual": 3.1775213287232873e-06,
+              "mean_abs_rel_residual": 3.1775162804004164e-06,
+              "residuals_rel": [
+                -3.1775112320220344e-06,
+                -3.1775112321330568e-06,
+                3.1775213287232873e-06,
+                3.1775213287232873e-06
+              ],
+              "exposure_coefficient": 0.6931247768317901,
+              "exposure_coefficient_stderr": 4.493686618364327e-06,
+              "implied_exposure_base": 1.9999551930456128,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              1.0,
+              2.0,
+              4.0
+            ],
+            "mean_luma": [
+              0.1078106789877717,
+              0.2155499638539279,
+              0.43117479755299354,
+              0.8621704714789831
+            ],
+            "h_luma": 0.21555231926445803,
+            "max_abs_rel_error": 0.0003201849377704464,
+            "mean_abs_rel_error": 0.00013470938053585725,
+            "channels": {
+              "r": {
+                "h": 0.4998546561700403,
+                "max_abs_rel_error": 0.000320184201345502,
+                "mean_abs_rel_error": 0.00013470956937235162
+              },
+              "g": {
+                "h": 0.4998546392702674,
+                "max_abs_rel_error": 0.00032018533366358045,
+                "mean_abs_rel_error": 0.0001347092161948165
+              },
+              "b": {
+                "h": 0.49985466675210705,
+                "max_abs_rel_error": 0.0003201873518724191,
+                "mean_abs_rel_error": 0.00013471021348201973
+              }
+            },
+            "free_law": {
+              "renderer": "vray",
+              "n": 4,
+              "c0": -1.5343987568024937,
+              "intensity_exponent": 0.9998669724794824,
+              "intensity_exponent_stderr": 9.468881804895243e-05,
+              "rms_ln_residual": 0.00010377533903472965,
+              "max_abs_rel_residual": 0.00016377526616573324,
+              "mean_abs_rel_residual": 8.862004742191121e-05,
+              "residuals_rel": [
+                7.517008947544035e-05,
+                -0.00016377526616573324,
+                0.00010208077444673336,
+                -1.3454059599737889e-05
+              ]
+            }
+          }
+        }
+      },
+      "hdri": {
+        "arnold": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10786420142108,
+              0.43145934399944963,
+              0.10786436320427129,
+              0.4314605255976858
+            ],
+            "h_luma": 0.21572988488317016,
+            "max_abs_rel_error": 6.869939195020751e-06,
+            "mean_abs_rel_error": 3.744648902282887e-06,
+            "channels": {
+              "r": {
+                "h": 0.21572988488317016,
+                "max_abs_rel_error": 6.869939195020751e-06,
+                "mean_abs_rel_error": 3.744648902282887e-06
+              },
+              "g": {
+                "h": 0.21572988488317016,
+                "max_abs_rel_error": 6.869939195020751e-06,
+                "mean_abs_rel_error": 3.744648902282887e-06
+              },
+              "b": {
+                "h": 0.21572988488317016,
+                "max_abs_rel_error": 6.869939195020751e-06,
+                "mean_abs_rel_error": 3.744648902282887e-06
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -1.5337310555553596,
+              "intensity_exponent": 1.0000051373194732,
+              "intensity_exponent_stderr": 2.16192139045985e-06,
+              "rms_ln_residual": 1.0596205242685564e-06,
+              "max_abs_rel_residual": 1.0596210855418065e-06,
+              "mean_abs_rel_residual": 1.0596205242130452e-06,
+              "residuals_rel": [
+                -1.0596199627732616e-06,
+                -1.0596199629953063e-06,
+                1.0596210855418065e-06,
+                1.0596210855418065e-06
+              ],
+              "exposure_coefficient": 0.6931501221147309,
+              "exposure_coefficient_stderr": 1.4985297163894818e-06,
+              "implied_exposure_base": 2.000005883118224,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10786406204601917,
+              0.43145490500910455,
+              0.1078658726280537,
+              0.4314582042343318
+            ],
+            "h_luma": 0.21572837480281284,
+            "max_abs_rel_error": 1.562335339447643e-05,
+            "mean_abs_rel_error": 6.1080581217887054e-06,
+            "channels": {
+              "r": {
+                "h": 0.21572837480281284,
+                "max_abs_rel_error": 1.562335339447643e-05,
+                "mean_abs_rel_error": 6.1080581217887054e-06
+              },
+              "g": {
+                "h": 0.21572837480281284,
+                "max_abs_rel_error": 1.562335339447643e-05,
+                "mean_abs_rel_error": 6.1080581217887054e-06
+              },
+              "b": {
+                "h": 0.21572837480281284,
+                "max_abs_rel_error": 1.562335339447643e-05,
+                "mean_abs_rel_error": 6.1080581217887054e-06
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -1.5337317973407523,
+              "intensity_exponent": 0.9999911620174428,
+              "intensity_exponent_stderr": 1.2462202208768074e-05,
+              "rms_ln_residual": 6.108087600348311e-06,
+              "max_abs_rel_residual": 6.10810625500946e-06,
+              "mean_abs_rel_residual": 6.108087600403822e-06,
+              "residuals_rel": [
+                -6.108068945853695e-06,
+                -6.1080689459647175e-06,
+                6.10810625500946e-06,
+                6.108106254787415e-06
+              ],
+              "exposure_coefficient": 0.6931456239976419,
+              "exposure_coefficient_stderr": 8.638140324575515e-06,
+              "implied_exposure_base": 1.999996886877816,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": false,
+            "native_effective": [
+              1.0,
+              1.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.21641697257905482,
+              0.21641159338169363,
+              0.10821152251941572,
+              0.4327677970968084
+            ],
+            "h_luma": 0.21639518742625172,
+            "max_abs_rel_error": 0.0001287183283773263,
+            "mean_abs_rel_error": 8.934020908522101e-05,
+            "channels": {
+              "r": {
+                "h": 0.2163891448067443,
+                "max_abs_rel_error": 0.0001287164367860963,
+                "mean_abs_rel_error": 8.933876390938375e-05
+              },
+              "g": {
+                "h": 0.21639757399630072,
+                "max_abs_rel_error": 0.0001287189756159356,
+                "mean_abs_rel_error": 8.934065402995192e-05
+              },
+              "b": {
+                "h": 0.21638933958714004,
+                "max_abs_rel_error": 0.00012871748673175062,
+                "mean_abs_rel_error": 8.93400567835714e-05
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -1.5305857122017508,
+              "intensity_exponent": 0.9998695112252741,
+              "intensity_exponent_stderr": 5.096742883279111e-05,
+              "rms_ln_residual": 2.498061858249856e-05,
+              "max_abs_rel_residual": 2.498093060077089e-05,
+              "mean_abs_rel_residual": 2.4980618585052072e-05,
+              "residuals_rel": [
+                2.4980930600548845e-05,
+                2.498093060077089e-05,
+                -2.498030656949979e-05,
+                -2.4980306569388766e-05
+              ],
+              "exposure_coefficient": -1.2428009111498106e-05,
+              "exposure_coefficient_stderr": 3.5327929595838825e-05,
+              "implied_exposure_base": 0.9999875720681158,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": false,
+            "native_effective": [
+              1.0,
+              1.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.216403012743807,
+              0.21638257882196985,
+              0.10819192038686244,
+              0.43281940627107535
+            ],
+            "h_luma": 0.2164032582882174,
+            "max_abs_rel_error": 9.556899802260961e-05,
+            "mean_abs_rel_error": 5.4055216129130147e-05,
+            "channels": {
+              "r": {
+                "h": 0.21639721495043887,
+                "max_abs_rel_error": 9.556993428357491e-05,
+                "mean_abs_rel_error": 5.40552595640583e-05
+              },
+              "g": {
+                "h": 0.21640564510715193,
+                "max_abs_rel_error": 9.556873552651661e-05,
+                "mean_abs_rel_error": 5.4055182109308526e-05
+              },
+              "b": {
+                "h": 0.21639741009869795,
+                "max_abs_rel_error": 9.556884143122837e-05,
+                "mean_abs_rel_error": 5.405542520370605e-05
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -1.5306508379110384,
+              "intensity_exponent": 1.0000862108543496,
+              "intensity_exponent_stderr": 1.874398950153647e-05,
+              "rms_ln_residual": 9.186974174985041e-06,
+              "max_abs_rel_residual": 9.187016375644674e-06,
+              "mean_abs_rel_residual": 9.186974175123819e-06,
+              "residuals_rel": [
+                -9.186931974825008e-06,
+                -9.186931974602963e-06,
+                9.187016375644674e-06,
+                9.18701637542263e-06
+              ],
+              "exposure_coefficient": -4.721488480796676e-05,
+              "exposure_coefficient_stderr": 1.2992343475435221e-05,
+              "implied_exposure_base": 0.9999527862297972,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              1.0,
+              2.0,
+              4.0
+            ],
+            "mean_luma": [
+              0.1081503098755248,
+              0.2163924341014626,
+              0.4327595289440524,
+              0.865414169500169
+            ],
+            "h_luma": 0.21635968587896498,
+            "max_abs_rel_error": 0.00027307424261359577,
+            "mean_abs_rel_error": 0.00013640010108809933,
+            "channels": {
+              "r": {
+                "h": 0.2163696525458684,
+                "max_abs_rel_error": 0.0002730736156523683,
+                "mean_abs_rel_error": 0.0001363999897159597
+              },
+              "g": {
+                "h": 0.21635837172709002,
+                "max_abs_rel_error": 0.0002730745586110953,
+                "mean_abs_rel_error": 0.00013640015539306325
+              },
+              "b": {
+                "h": 0.21634335579637723,
+                "max_abs_rel_error": 0.0002730729586069933,
+                "mean_abs_rel_error": 0.00013639989108060884
+              }
+            },
+            "free_law": {
+              "renderer": "vray",
+              "n": 4,
+              "c0": -1.5308611340229359,
+              "intensity_exponent": 1.0000974358806325,
+              "intensity_exponent_stderr": 0.00013163068872644717,
+              "rms_ln_residual": 0.00014426222263013184,
+              "max_abs_rel_residual": 0.00019945872861093505,
+              "mean_abs_rel_residual": 0.00013639550416483237,
+              "residuals_rel": [
+                -0.00015739697181926804,
+                0.00019945872861093505,
+                7.335309154865577e-05,
+                -0.00011537322468047062
+              ]
+            }
+          }
+        }
+      },
+      "white": {
+        "arnold": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.25,
+              1.0,
+              0.25,
+              1.0
+            ],
+            "h_luma": 0.5,
+            "max_abs_rel_error": 0.0,
+            "mean_abs_rel_error": 0.0,
+            "channels": {
+              "r": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              },
+              "g": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              },
+              "b": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -0.6931471805599453,
+              "intensity_exponent": 1.0,
+              "intensity_exponent_stderr": 0.0,
+              "rms_ln_residual": 0.0,
+              "max_abs_rel_residual": 0.0,
+              "mean_abs_rel_residual": 0.0,
+              "residuals_rel": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "exposure_coefficient": 0.6931471805599453,
+              "exposure_coefficient_stderr": 0.0,
+              "implied_exposure_base": 2.0,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.25,
+              1.0,
+              0.25,
+              1.0
+            ],
+            "h_luma": 0.5,
+            "max_abs_rel_error": 0.0,
+            "mean_abs_rel_error": 0.0,
+            "channels": {
+              "r": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              },
+              "g": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              },
+              "b": {
+                "h": 0.5,
+                "max_abs_rel_error": 0.0,
+                "mean_abs_rel_error": 0.0
+              }
+            },
+            "free_law": {
+              "renderer": "arnold",
+              "n": 4,
+              "c0": -0.6931471805599453,
+              "intensity_exponent": 1.0,
+              "intensity_exponent_stderr": 0.0,
+              "rms_ln_residual": 0.0,
+              "max_abs_rel_residual": 0.0,
+              "mean_abs_rel_residual": 0.0,
+              "residuals_rel": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "exposure_coefficient": 0.6931471805599453,
+              "exposure_coefficient_stderr": 0.0,
+              "implied_exposure_base": 2.0,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.24999078929405522,
+              1.0004314803643184,
+              0.24999733080231015,
+              1.0003534997259342
+            ],
+            "h_luma": 0.5001840023798456,
+            "max_abs_rel_error": 0.0004048624997481021,
+            "mean_abs_rel_error": 0.00021537405733792252,
+            "channels": {
+              "r": {
+                "h": 0.5001700391872632,
+                "max_abs_rel_error": 0.00040486173365969914,
+                "mean_abs_rel_error": 0.00021537371472920126
+              },
+              "g": {
+                "h": 0.5001895175568921,
+                "max_abs_rel_error": 0.00040486268013506163,
+                "mean_abs_rel_error": 0.0002153741693966578
+              },
+              "b": {
+                "h": 0.5001704860378728,
+                "max_abs_rel_error": 0.00040486296861550283,
+                "mean_abs_rel_error": 0.00021537395607064324
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -0.6929628545067424,
+              "intensity_exponent": 1.0002626528085201,
+              "intensity_exponent_stderr": 2.6413138935183497e-05,
+              "rms_ln_residual": 1.2945847267889886e-05,
+              "max_abs_rel_residual": 1.294593106582198e-05,
+              "mean_abs_rel_residual": 1.294584726826975e-05,
+              "residuals_rel": [
+                1.294593106582198e-05,
+                1.294593106582198e-05,
+                -1.2945763470662008e-05,
+                -1.294576347077303e-05
+              ],
+              "exposure_coefficient": 0.6933812959629088,
+              "exposure_coefficient_stderr": 1.8308192782660558e-05,
+              "implied_exposure_base": 2.0004682856202263,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          },
+          "normalize=true": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.25000781003875605,
+              1.000376212209635,
+              0.24999974936166083,
+              1.0004083814784204
+            ],
+            "h_luma": 0.5001850549501552,
+            "max_abs_rel_error": 0.00037111282572746426,
+            "mean_abs_rel_error": 0.00018858198862802046,
+            "channels": {
+              "r": {
+                "h": 0.5001710911183582,
+                "max_abs_rel_error": 0.0003711111720824395,
+                "mean_abs_rel_error": 0.00018858148091941343
+              },
+              "g": {
+                "h": 0.5001905703959972,
+                "max_abs_rel_error": 0.0003711133854428014,
+                "mean_abs_rel_error": 0.00018858215708106465
+              },
+              "b": {
+                "h": 0.5001715378278357,
+                "max_abs_rel_error": 0.0003711121502824649,
+                "mean_abs_rel_error": 0.00018858181485727167
+              }
+            },
+            "free_law": {
+              "renderer": "redshift",
+              "n": 4,
+              "c0": -0.6929435113884035,
+              "intensity_exponent": 1.000295248021444,
+              "intensity_exponent_stderr": 4.364517967402086e-08,
+              "rms_ln_residual": 2.139177139930343e-08,
+              "max_abs_rel_residual": 2.1391771687362393e-08,
+              "mean_abs_rel_residual": 2.1391771409806637e-08,
+              "residuals_rel": [
+                2.1391771687362393e-08,
+                2.1391771687362393e-08,
+                -2.1391771021228578e-08,
+                -2.1391771243273183e-08
+              ],
+              "exposure_coefficient": 0.6933196314561978,
+              "exposure_coefficient_stderr": 3.0252533236079795e-08,
+              "implied_exposure_base": 2.000344931533526,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              1.0,
+              2.0,
+              4.0
+            ],
+            "mean_luma": [
+              0.25004474248703445,
+              0.49998559974392265,
+              1.0001886274585559,
+              2.000609484026427
+            ],
+            "h_luma": 0.5001328546828357,
+            "max_abs_rel_error": 0.000294518360105809,
+            "mean_abs_rel_error": 0.00012433259575994363,
+            "channels": {
+              "r": {
+                "h": 0.5001328546828357,
+                "max_abs_rel_error": 0.000294518360105809,
+                "mean_abs_rel_error": 0.00012433259575994363
+              },
+              "g": {
+                "h": 0.5001328546828357,
+                "max_abs_rel_error": 0.000294518360105809,
+                "mean_abs_rel_error": 0.00012433259575994363
+              },
+              "b": {
+                "h": 0.5001328546828357,
+                "max_abs_rel_error": 0.000294518360105809,
+                "mean_abs_rel_error": 0.00012433259575994363
+              }
+            },
+            "free_law": {
+              "renderer": "vray",
+              "n": 4,
+              "c0": -0.6930160477710372,
+              "intensity_exponent": 1.0000857877772313,
+              "intensity_exponent_stderr": 9.133274453580124e-05,
+              "rms_ln_residual": 0.00010009721025639082,
+              "max_abs_rel_residual": 0.00015992092709049555,
+              "mean_abs_rel_residual": 8.095880926642374e-05,
+              "residuals_rel": [
+                0.00010729045714263918,
+                -0.00015992092709049555,
+                -1.9866722154038285e-06,
+                5.463718061715639e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ratios": {
+      "color": {
+        "arnold": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.0000000066421777,
+            "relative_deviation_pct": 6.642177719080794e-07,
+            "channel_h_relative_to_arnold_default": {
+              "r": 0.9999999891143171,
+              "g": 1.000000015260941,
+              "b": 1.000000082697864
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.0,
+            "relative_deviation_pct": 0.0,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.0001277353033544,
+            "relative_deviation_pct": 0.01277353033544116,
+            "channel_h_relative_to_arnold_default": {
+              "r": 0.9997605397761553,
+              "g": 1.0003738913458233,
+              "b": 1.0002048209700265
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.0000560411871007,
+            "relative_deviation_pct": 0.005604118710065641,
+            "channel_h_relative_to_arnold_default": {
+              "r": 0.9996888719794291,
+              "g": 1.0003021796474492,
+              "b": 1.000133119903818
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "relative_to_arnold_default": 0.9997094114715893,
+            "relative_deviation_pct": -0.029058852841072475,
+            "channel_h_relative_to_arnold_default": {
+              "r": 0.9997094017915116,
+              "g": 0.999709417473571,
+              "b": 0.9997094247659182
+            }
+          }
+        }
+      },
+      "hdri": {
+        "arnold": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.0000069999153274,
+            "relative_deviation_pct": 0.0006999915327293185,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0000069999153274,
+              "g": 1.0000069999153274,
+              "b": 1.0000069999153274
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.0,
+            "relative_deviation_pct": 0.0,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.003090982463704,
+            "relative_deviation_pct": 0.30909824637040667,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0030629721497482,
+              "g": 1.0031020453109127,
+              "b": 1.0030638750462537
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.003128394612074,
+            "relative_deviation_pct": 0.31283946120738365,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0031003809686017,
+              "g": 1.003139458612981,
+              "b": 1.0031012855703225
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "relative_to_arnold_default": 1.0029264165028322,
+            "relative_deviation_pct": 0.2926416502832265,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0029726165769417,
+              "g": 1.0029203248059186,
+              "b": 1.0028507190772957
+            }
+          }
+        }
+      },
+      "white": {
+        "arnold": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.0,
+            "relative_deviation_pct": 0.0,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.0,
+            "relative_deviation_pct": 0.0,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0
+            }
+          }
+        },
+        "redshift": {
+          "normalize=false": {
+            "relative_to_arnold_default": 1.0003680047596912,
+            "relative_deviation_pct": 0.03680047596912317,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0003400783745264,
+              "g": 1.0003790351137842,
+              "b": 1.0003409720757457
+            }
+          },
+          "normalize=true": {
+            "relative_to_arnold_default": 1.0003701099003104,
+            "relative_deviation_pct": 0.037010990031038915,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0003421822367164,
+              "g": 1.0003811407919945,
+              "b": 1.0003430756556715
+            }
+          }
+        },
+        "vray": {
+          "default": {
+            "relative_to_arnold_default": 1.0002657093656715,
+            "relative_deviation_pct": 0.026570936567149595,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0002657093656715,
+              "g": 1.0002657093656715,
+              "b": 1.0002657093656715
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "arnold": {
+        "normalize=false": {
+          "materials": [
+            "color",
+            "hdri",
+            "white"
+          ],
+          "mean_relative_to_arnold_default": 1.0000023355191683,
+          "min_relative_to_arnold_default": 1.0,
+          "max_relative_to_arnold_default": 1.0000069999153274,
+          "max_abs_deviation_from_arnold_pct": 0.0006999915327376982
+        },
+        "normalize=true": {
+          "materials": [
+            "color",
+            "hdri",
+            "white"
+          ],
+          "mean_relative_to_arnold_default": 1.0,
+          "min_relative_to_arnold_default": 1.0,
+          "max_relative_to_arnold_default": 1.0,
+          "max_abs_deviation_from_arnold_pct": 0.0
+        }
+      },
+      "redshift": {
+        "normalize=false": {
+          "materials": [
+            "color",
+            "hdri",
+            "white"
+          ],
+          "mean_relative_to_arnold_default": 1.0011955741755834,
+          "min_relative_to_arnold_default": 1.0001277353033544,
+          "max_relative_to_arnold_default": 1.003090982463704,
+          "max_abs_deviation_from_arnold_pct": 0.3090982463703984
+        },
+        "normalize=true": {
+          "materials": [
+            "color",
+            "hdri",
+            "white"
+          ],
+          "mean_relative_to_arnold_default": 1.001184848566495,
+          "min_relative_to_arnold_default": 1.0000560411871007,
+          "max_relative_to_arnold_default": 1.003128394612074,
+          "max_abs_deviation_from_arnold_pct": 0.3128394612073926
+        }
+      },
+      "vray": {
+        "default": {
+          "materials": [
+            "color",
+            "hdri",
+            "white"
+          ],
+          "mean_relative_to_arnold_default": 1.0009671791133643,
+          "min_relative_to_arnold_default": 0.9997094114715893,
+          "max_relative_to_arnold_default": 1.0029264165028322,
+          "max_abs_deviation_from_arnold_pct": 0.29264165028322076
+        }
+      }
+    }
+  },
+  "orientation": {
+    "run_dir_rel": "outputs/p1_dome_orientation_256",
+    "case_count": 6,
+    "hdr_asset": {
+      "basename": "brown_photostudio_07_8k_adj.hdr",
+      "size_bytes": 100876871,
+      "sha256": "473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9",
+      "width": 8192,
+      "height": 4096,
+      "channels": 3,
+      "format_description": "float hdr"
+    },
+    "hdr_color_space": "Linear Rec.709 (sRGB)",
+    "resolutions": {
+      "arnold": [
+        256,
+        256
+      ],
+      "redshift": [
+        256,
+        256
+      ],
+      "vray": [
+        256,
+        256
+      ]
+    },
+    "yaws_world_degrees": [
+      0.0,
+      30.0
+    ],
+    "against_vray_reference": {
+      "yaw_0": {
+        "arnold": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.01626262734253932,
+          "max_abs_diff": 2.732161521911621,
+          "l1_relative_to_reference": 0.02547537492431019,
+          "luma_pearson": 0.997900304153254,
+          "log_luma_pearson": 0.9963143294229133
+        },
+        "redshift": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.012330983205192325,
+          "max_abs_diff": 2.1682968139648438,
+          "l1_relative_to_reference": 0.019316461831228062,
+          "luma_pearson": 0.9988246839585542,
+          "log_luma_pearson": 0.9970794808319896
+        },
+        "vray": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "l1_relative_to_reference": 0.0,
+          "luma_pearson": 1.0,
+          "log_luma_pearson": 1.0
+        }
+      },
+      "yaw_30": {
+        "arnold": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.004428586622755877,
+          "max_abs_diff": 0.7798408269882202,
+          "l1_relative_to_reference": 0.01737709515744104,
+          "luma_pearson": 0.9950831693528108,
+          "log_luma_pearson": 0.9960100702431411
+        },
+        "redshift": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.0036527556828337047,
+          "max_abs_diff": 0.5562952756881714,
+          "l1_relative_to_reference": 0.01433285345742774,
+          "luma_pearson": 0.9972903465605115,
+          "log_luma_pearson": 0.996920264082538
+        },
+        "vray": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.0,
+          "max_abs_diff": 0.0,
+          "l1_relative_to_reference": 0.0,
+          "luma_pearson": 1.0,
+          "log_luma_pearson": 1.0
+        }
+      }
+    },
+    "rotation_change_last_vs_first": {
+      "arnold": {
+        "pixel_count": 65536,
+        "mean_abs_diff": 0.49250990441821685,
+        "max_abs_diff": 13.069456005468965,
+        "l1_relative_to_reference": 0.7666724256198708,
+        "luma_pearson": 0.10807089697744983,
+        "log_luma_pearson": 0.20212709770775877
+      },
+      "redshift": {
+        "pixel_count": 65536,
+        "mean_abs_diff": 0.49233126743094147,
+        "max_abs_diff": 13.09420827543363,
+        "l1_relative_to_reference": 0.7662445410481253,
+        "luma_pearson": 0.10947062750975166,
+        "log_luma_pearson": 0.20238072210041297
+      },
+      "vray": {
+        "pixel_count": 65536,
+        "mean_abs_diff": 0.48852866373114406,
+        "max_abs_diff": 12.724431363865733,
+        "l1_relative_to_reference": 0.7652792262704496,
+        "luma_pearson": 0.1150772398376458,
+        "log_luma_pearson": 0.19232748073653672
+      }
+    },
+    "keyframe_yaw_readbacks": {
+      "arnold_yaw0": -90.0,
+      "arnold_yaw30": -59.99999999999999,
+      "redshift_yaw0": 180.0,
+      "redshift_yaw30": 210.00000000000003,
+      "vray_yaw0": 0.0,
+      "vray_yaw30": 29.999999999999996
+    }
+  },
+  "redshift_exposure_mode_probe": {
+    "shader": {
+      "runs": {
+        "-1.0": {
+          "case_id": "p_shader_em1",
+          "exposure": -1.0,
+          "intensity": 1.0,
+          "mean_luma": 0.21641431961626478,
+          "exposure0_readback": -1.0,
+          "exposure_applies": null,
+          "run_dir_rel": "outputs/p1_dome_probe_rs/run_shader_em1",
+          "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
+          "exr_sha256": "a2250ae535c385abc3bf60032aa119626a968999a40e1ca2045ed5406b02bd34"
+        },
+        "1.0": {
+          "case_id": "p_shader_e1",
+          "exposure": 1.0,
+          "intensity": 1.0,
+          "mean_luma": 0.21641431961626478,
+          "exposure0_readback": 1.0,
+          "exposure_applies": null,
+          "run_dir_rel": "outputs/p1_dome_probe_rs/run_shader_e1",
+          "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
+          "exr_sha256": "c9ebcff55308e4204f3161f8c2a317fe70a9c893c0b83452dba0bcd48645ef68"
+        }
+      },
+      "ratio_pos_over_neg": 1.0,
+      "resolved_exposure_applies": false,
+      "shader_ignores_exposure0": true,
+      "note": "RedshiftDomeLight mapSource=Shader ignores exposure0; mapSource=Texture applies exposure0 (measured at intensity=1)."
+    },
+    "texture": {
+      "runs": {
+        "-1.0": {
+          "case_id": "p_texture_em1",
+          "exposure": -1.0,
+          "intensity": 1.0,
+          "mean_luma": 0.10823259937077946,
+          "exposure0_readback": -1.0,
+          "exposure_applies": null,
+          "run_dir_rel": "outputs/p1_dome_probe_rs/run_texture_em1",
+          "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
+          "exr_sha256": "a06e5b233b776542766d8542165c0cbe2a853a9173e9bf1a89ae830c65e504bc"
+        },
+        "1.0": {
+          "case_id": "p_texture_e1",
+          "exposure": 1.0,
+          "intensity": 1.0,
+          "mean_luma": 0.4329288856774611,
+          "exposure0_readback": 1.0,
+          "exposure_applies": null,
+          "run_dir_rel": "outputs/p1_dome_probe_rs/run_texture_e1",
+          "exr_relpath": "renders/redshift/hdri/raw.0001.exr",
+          "exr_sha256": "2909be488500cd354af2a04e4248696feb0c49d6c4f64034e1dc225cd37dafb1"
+        }
+      },
+      "ratio_pos_over_neg": 3.999986031882579,
+      "resolved_exposure_applies": true,
+      "shader_ignores_exposure0": false,
+      "note": "RedshiftDomeLight mapSource=Shader ignores exposure0; mapSource=Texture applies exposure0 (measured at intensity=1)."
+    }
+  }
+}

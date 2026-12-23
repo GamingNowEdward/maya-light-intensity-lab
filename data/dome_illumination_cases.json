@@ -1,0 +1,950 @@
+[
+  {
+    "id": "ill_white_arnold_normT_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_arnold_normT_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_arnold_normT_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_arnold_normT_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_arnold_normF_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_arnold_normF_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_arnold_normF_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_arnold_normF_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_redshift_normT_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_redshift_normT_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_redshift_normT_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_redshift_normT_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_white_redshift_normF_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_redshift_normF_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_redshift_normF_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_redshift_normF_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_white_vray_default_i0.5_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_vray_default_i1_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_vray_default_i2_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_vray_default_i4_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 4.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_arnold_normT_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_arnold_normT_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_arnold_normT_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_arnold_normT_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_arnold_normF_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_arnold_normF_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_arnold_normF_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_arnold_normF_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_redshift_normT_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_redshift_normT_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_redshift_normT_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_redshift_normT_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_color_redshift_normF_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_redshift_normF_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_redshift_normF_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_redshift_normF_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_color_vray_default_i0.5_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_vray_default_i1_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_vray_default_i2_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_vray_default_i4_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 4.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_arnold_normT_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_arnold_normT_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_arnold_normT_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_arnold_normT_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_arnold_normF_i1_e-1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_arnold_normF_i1_e1",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_arnold_normF_i0.5_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_arnold_normF_i2_e0",
+    "renderer": "arnold",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_redshift_normT_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_redshift_normT_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_redshift_normT_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_redshift_normT_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": true
+  },
+  {
+    "id": "ill_hdri_redshift_normF_i1_e-1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_redshift_normF_i1_e1",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_redshift_normF_i0.5_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_redshift_normF_i2_e0",
+    "renderer": "redshift",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0,
+    "normalize": false
+  },
+  {
+    "id": "ill_hdri_vray_default_i0.5_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_vray_default_i1_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_vray_default_i2_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_vray_default_i4_e0",
+    "renderer": "vray",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 4.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  }
+]

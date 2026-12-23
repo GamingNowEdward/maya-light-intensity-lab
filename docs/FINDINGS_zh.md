@@ -1,6 +1,6 @@
 # 主要发现：Arnold / Redshift / V-Ray 面光强度映射
 
-本文汇总独立实验仓库的核心结论。主体实测来自自建的合成单面光场景与无头 Maya 2024 渲染；§9 补充后续在只读 `mayama.ma` 副本上的实景多灯验证（同步自外部 `lightConvert` 项目的渲染验证研究），标定常数与代码未改变。产品仓库与用户给定 lookDev 场景均未修改。方法细节见 [METHOD_zh.md](METHOD_zh.md)，原生属性见 [NATIVE_ATTRIBUTES_zh.md](NATIVE_ATTRIBUTES_zh.md)，渲染流程见 [RENDERING_zh.md](RENDERING_zh.md)，数据字段见 [DATA_zh.md](DATA_zh.md)；实景验证专题（[中文](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)）与精炼数据 [`../data/real_scene_validation.json`](../data/real_scene_validation.json) 收录完整表格、对照与原始记录索引。
+本文汇总独立实验仓库的核心结论。主体实测来自自建的合成单面光场景与无头 Maya 2024 渲染；§9 补充后续在只读 `light_conversion_reference.ma` 副本上的实景多灯验证（同步自外部 `lightConvert` 项目的渲染验证研究），标定常数与代码未改变。产品仓库与用户给定 lookDev 场景均未修改。方法细节见 [METHOD_zh.md](METHOD_zh.md)，原生属性见 [NATIVE_ATTRIBUTES_zh.md](NATIVE_ATTRIBUTES_zh.md)，渲染流程见 [RENDERING_zh.md](RENDERING_zh.md)，数据字段见 [DATA_zh.md](DATA_zh.md)；实景验证专题（[中文](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)）与精炼数据 [`../data/real_scene_validation.json`](../data/real_scene_validation.json) 收录完整表格、对照与原始记录索引。
 
 ## 1. 结论速览
 
@@ -240,15 +240,15 @@ V-Ray 目标只能设 `intensityMult = J_V`。
 
 三渲染器 mean luma 离散度 **0.200%**；5×5 分区相对离散度最大 **0.432%**（平均 `0.246%`）。这直接验证了面积感知模型在真实 `50×50 cm` 面光（`2500 cm²`，比 `real_size` 网格上限 `400 cm²` 大 6.25 倍）与真实 lookDev 几何/三灯叠加下的跨渲染器一致性（残余 0.2% 与材质/BRDF 差异量级一致）。
 
-## 9. 实景验证补充（后续研究：`mayama` 三灯、GI 与精度边界）
+## 9. 实景验证补充（后续研究：`light_conversion_reference.ma` 三灯、GI 与精度边界）
 
 > 本节同步自外部 `lightConvert` 项目的实景 QA 研究（原始记录日期 2026-12-22），提炼与本仓标定相关的结论；完整报告、全部对照、图表和原始记录索引见 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)，机器可读精炼数据见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)。本节没有修改本仓任何标定常数、数据或代码。
 
 ### 9.1 场景、口径与历史语境
 
-- 场景与模式：Maya 2024 中只读打开 `mayama.ma` 的渲染副本（原文件 SHA-256 未变；第 1 帧、相机 `CAM_render` 50 mm、`filmFit=1`、960×540，另有 320×180 同构图初筛）；三套重叠几何组每次只显示一套，无贴图、环境灯或 HDRI。副本使用 Arnold `normalize=True`、Redshift 目标显式 `normalize=True` 变体（`k_AR_norm=1.000093578`）与 V-Ray `units=0`（含面积项）。真实 `LightConverter` 转换三盏 Arnold 面光 Key/Fill/Rim（面积 12.96 / 17.64 / 3.24 cm²）3/3 成功、0 `WARN`/`ERROR`，新灯注册/集合/回读通过。主对照材质为中性 Lambert `lambert1`（`color=0.5, diffuse=1.0`，无反射/高光）；另有原 PBR、`VRayMtl` 原材质转换版和纯漫反射 `VRayMtl` 精度对照。转换自身带来的强度差约 −0.0094%（Redshift Exposure 约 −0.000135 EV）和 ≤3×10⁻⁸（V-Ray 回写），远小于渲染差。
+- 场景与模式：Maya 2024 中只读打开 `light_conversion_reference.ma` 的渲染副本（原文件 SHA-256 未变；第 1 帧、相机 `CAM_render` 50 mm、`filmFit=1`、960×540，另有 320×180 同构图初筛）；三套重叠几何组每次只显示一套，无贴图、环境灯或 HDRI。副本使用 Arnold `normalize=True`、Redshift 目标显式 `normalize=True` 变体（`k_AR_norm=1.000093578`）与 V-Ray `units=0`（含面积项）。真实 `LightConverter` 转换三盏 Arnold 面光 Key/Fill/Rim（面积 12.96 / 17.64 / 3.24 cm²）3/3 成功、0 `WARN`/`ERROR`，新灯注册/集合/回读通过。主对照材质为中性 Lambert `lambert1`（`color=0.5, diffuse=1.0`，无反射/高光）；另有原 PBR、`VRayMtl` 原材质转换版和纯漫反射 `VRayMtl` 精度对照。转换自身带来的强度差约 −0.0094%（Redshift Exposure 约 −0.000135 EV）和 ≤3×10⁻⁸（V-Ray 回写），远小于渲染差。
 - 指标口径：原始线性 EXR、不降噪/不套色调映射/不做后处理（`qa_gi`、`qa_rs`、精度调查为 32-bit float；`qa_vray` 原图为 16-bit half）。全图/区域/逐像素亮度统一用 Rec.709 权重比较代理 `Y = 0.2126 R + 0.7152 G + 0.0722 B`；场景工作空间为 ACEScg，因此 `Y` **不是 ACEScg 物理亮度或色度学亮度**，仅用于同口径相对比较。相对差 `Δ = (B−A)/A × 100%`，分母明确区分（见 9.3、9.5）；不同条件或不同分母的百分比不能直接相减来分配原因。
-- 历史语境：早先 `mayama` QA 在同一中性 Lambert 版本测得 Redshift 相对 Arnold +3.64%、V-Ray +3.06%，原 PBR 版本 Redshift +6.91%（`qa_rs` 中 Arnold 0.145283、Redshift 0.155324）；`qa_vray` 原材质版改为 `VRayMtl`（mean 0.16026），不是等值比较。后续 `qa_gi` 表明 Lambert 的 +3.64% 主要来自 GI 反弹预算不同（Arnold 1 次、Redshift 4 次），V-Ray 的 +3.06% 主要来自“准 4 次平台 vs Arnold 1 次”的 GI 深度差，均非转换器标定错误；**PBR +6.91% 根因未隔离**，不能把 Lambert 的 GI/遮挡结论外推到 PBR。早期对 V-Ray 多灯残差的不确定解释也已由后续精度调查更正为灯矩形遮挡（9.3）。这些实景发现限定了标定常数的精度边界，不改变 §4–§8 的标定/验证结论。
+- 历史语境：早先 QA 在同一中性 Lambert 版本测得 Redshift 相对 Arnold +3.64%、V-Ray +3.06%，原 PBR 版本 Redshift +6.91%（`qa_rs` 中 Arnold 0.145283、Redshift 0.155324）；`qa_vray` 原材质版改为 `VRayMtl`（mean 0.16026），不是等值比较。后续 `qa_gi` 表明 Lambert 的 +3.64% 主要来自 GI 反弹预算不同（Arnold 1 次、Redshift 4 次），V-Ray 的 +3.06% 主要来自“准 4 次平台 vs Arnold 1 次”的 GI 深度差，均非转换器标定错误；**PBR +6.91% 根因未隔离**，不能把 Lambert 的 GI/遮挡结论外推到 PBR。早期对 V-Ray 多灯残差的不确定解释也已由后续精度调查更正为灯矩形遮挡（9.3）。这些实景发现限定了标定常数的精度边界，不改变 §4–§8 的标定/验证结论。
 
 ### 9.2 原始 QA 差异复核与 GI 反弹
 
@@ -282,7 +282,7 @@ GI 关下全图 `mean Y`（A/B/C 为单灯，D 为三灯）：
 
 ### 9.4 单灯几何依赖：距离、面积、入射角
 
-`qa_vray_geometry` 在独立合成场景（40×40 cm 平面，`lambert1` 语义 `color=0.5, diffuse=1.0`，正交相机，256×256，第 1 帧，32-bit float 线性 EXR，GI 关，无降噪/色调映射）做单变量实渲：每个条件同时调整 Arnold 源灯并用真实 `LightConverter` 生成配对 V-Ray 目标灯；V-Ray 目标统一设 `invisible=True`，仅用于避免 6×6/8×8 cm 大灯在默认 `invisible=False` 下进入相机画面造成全黑（64×64 探针恢复 0.0346396 对 Arnold 0.03462，基准覆写前后同为 +0.2871%），不改变强度、颜色、几何或矩阵。该实验给出方向与量级，不是 `mayama` 实景的逐灯反演。
+`qa_vray_geometry` 在独立合成场景（40×40 cm 平面，`lambert1` 语义 `color=0.5, diffuse=1.0`，正交相机，256×256，第 1 帧，32-bit float 线性 EXR，GI 关，无降噪/色调映射）做单变量实渲：每个条件同时调整 Arnold 源灯并用真实 `LightConverter` 生成配对 V-Ray 目标灯；V-Ray 目标统一设 `invisible=True`，仅用于避免 6×6/8×8 cm 大灯在默认 `invisible=False` 下进入相机画面造成全黑（64×64 探针恢复 0.0346396 对 Arnold 0.03462，基准覆写前后同为 +0.2871%），不改变强度、颜色、几何或矩阵。该实验给出方向与量级，不是 `light_conversion_reference.ma` 实景的逐灯反演。
 
 | 轴 | 条件与实测（V-Ray 相对 Arnold） | 结论 |
 |---|---|---|
@@ -318,7 +318,15 @@ GI 关下全图 `mean Y`（A/B/C 为单灯，D 为三灯）：
 - **lookDev 派生测试边界**：为进行跨渲染器亮度对比，派生副本将原场景 3 个 mesh 的材质统一替换为纯漫反射灰、移除 dome 与缺失 HDR、断开灯光贴图并统一白色、Arnold 曝光整体降 2 档；因此该测试验证的是灯光几何/面积/多灯位置与换算的一致性，不覆盖原 lookDev 的贴图灯光颜色、dome 补光、复杂 PBR 材质或间接光。
 - **非插件**：本仓库只测量与提供离线换算模型/常数，不实现灯光转换插件、不修改 `materialConvert` 或其它产品代码。
 
-## 11. 复现与证据
+## 11. P1 补充：Dome、归一化/单位模式与几何范围（2026-12-23）
+
+P1 独立实验完整报告、方法、表格和复现命令见 [P1 标定（中文）](p1-calibration/README_zh.md) / [English](p1-calibration/README.md)，精炼数据在 `data/p1_dome_calibration.json`、`data/p1_area_modes.json`、`data/p1_geometry.json`。既有面积常数未改动。
+
+- **Dome**：只读 `brown_photostudio_07_8k_adj.hdr`（8192×4096，SHA-256 `473b16b4…137bb9`，`Linear Rec.709 (sRGB)` → ACEScg）与白/彩色常量，在 256×256 灰卡直接光场景覆盖强度/曝光与 normalize true/false。相对 Arnold 默认，常量差 ≤0.037%、HDRI 差 ≤0.313%；过原点线性残差 ≤0.041%。标定 profile 用 `factor=1.0, power=0` 保留原始 `J`，不用固定倍率补偿过滤/采样。Redshift `mapSource=Shader` 忽略 `exposure0`（曝光 ±1 平均亮度均 `0.2164143`），`mapSource=Texture` 生效（`0.1082326/0.4329289`，4×）；配置 `exposure_condition={"mapSource":0}`。HDRI 背景在 yaw 0°/30° 与 V-Ray 亮度相关 `0.995083–0.998825`（对数亮度 `0.996010–0.997079`），旋转 30° 后同引擎相关降到 `0.108–0.115`（对数亮度 `0.192–0.202`）。
+- **Area 新模式的系数**：Arnold `normalize=false`：`k=4.0,p=1`（lab 自由强度指数 0.999998，real_cm 面积斜率 1.000000，最大误差 0.000024%）。V-Ray `units=1..4`：`k=6.377634195707588 / 0.008014286109283243 / 4355.871291817964 / 5.473848845179782`（见数据文件与报告），`p=0 / 1 / 0 / 1`；lab 线性残差 ≤0.0224%，real_cm 5×5 cm 误差 ≤0.157%。Redshift `unitsType=1..4` 未测，不猜测。
+- **几何适用范围**：40×40 cm 灰卡、3 cm 正交视图、关 GI 的单变量扫描（面积 1–16 cm²、距离 4–16 cm、入射 0–75°）。Redshift 默认/归一化相对 Arnold 各轴变化 ≤0.012 pp；Arnold true/false 与 Redshift true/false 成对模式相对几何一致（<0.001%）。V-Ray `units=0..4` 相对 Arnold 的未归一化偏差：参考 `+0.265%..+0.273%`（`+0.273%` 为 `units=0` 示例），75° `−0.812%..−0.803%`（`−0.803%` 为 `units=0` 示例）；同条件五种模式原始比值极差最大 `0.008901 pp`，各模式除以自身参考点后的归一化响应差最大 `0.001787 pp`（`≤0.004 pp` 指此口径）。`units=0` 示例的 30°/60° 为 `+0.157%/−0.298%`，距离相对变化 `−0.20..+0.25 pp`，面积 `−0.075..+0.02 pp`，角度从 0° 到 75° 约 `−1.07 pp`（唯一变号轴）。归一化族绝对响应仍随近场几何变化（side 1/4 cm：0.825–1.056；d 4/16 cm：3.054/0.273；30/60/75°：0.882/0.526/0.275），模型不声称像素级或 0.1% 级等价，也不应用固定倍率补偿。
+
+## 12. 复现与证据
 
 ```powershell
 python -m unittest discover -s tests

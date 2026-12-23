@@ -2,11 +2,11 @@
 
 [English report](README.md) · [项目中文入口](../README_zh.md) · [精炼数据](../../data/real_scene_validation.json)
 
-日期：2026-12-22。范围：对同级 `lightConvert` 项目的上游渲染验证报告及 `qa_rs`、`qa_vray`、`qa_gi`、`qa_vray_precision`、`qa_vray_geometry` 实测证据的研究性综合。本仓库保持独立：本报告无运行时依赖，不修改 `lightConvert` 或其标定，也不附带 `mayama` 场景或渲染 EXR。
+日期：2026-12-22。范围：对同级 `lightConvert` 项目的上游渲染验证报告及 `qa_rs`、`qa_vray`、`qa_gi`、`qa_vray_precision`、`qa_vray_geometry` 实测证据的研究性综合。本仓库保持独立：本报告无运行时依赖，不修改 `lightConvert` 或其标定，也不附带 `light_conversion_reference.ma` 场景或渲染 EXR。历史数据与测试保持不变。
 
 ## 摘要
 
-- **标定模型约束的是特定模式下的灯光参数，而非一般意义上的图像等价。** `mayama` 转换使用 Arnold `normalize=True`、显式 Redshift `normalize=True` 变体和 V-Ray `units=0`。真实 `LightConverter` 回读与模型吻合到约 `10^-4` 或更小，而渲染残差可达百分点级。
+- **标定模型约束的是特定模式下的灯光参数，而非一般意义上的图像等价。** `light_conversion_reference.ma` 转换使用 Arnold `normalize=True`、显式 Redshift `normalize=True` 变体和 V-Ray `units=0`。真实 `LightConverter` 回读与模型吻合到约 `10^-4` 或更小，而渲染残差可达百分点级。
 - **原始 Lambert 全图差异主要来自 GI 反弹预算不匹配。** 原对比是 1 次反弹的 Arnold 对 4 次反弹的 Redshift；V-Ray 默认 BF + Light Cache、`dmc_depth = 3` 位于 4 次反弹平台附近。匹配反弹后，本场景 Redshift 与 Arnold 差在 `0.02%` 以内；V-Ray 在 4 次（`F`）和 1 次（`E`）仍分别差 `-0.6120%` 和 `-0.7930%`，且这些 GI 开条件没有在无遮挡设置下复测。
 - **V-Ray 关 GI 直接光残差已定位到灯矩形互遮挡。** 默认 `VRayLightRectShape.invisible = False` 时，后方 Rim 灯矩形挡住三灯 `D` 中 Key/Fill 的部分阴影射线；单灯场景改变了这一遮挡条件。仅设 `Rim.invisible = True`（或三灯全部）可使实测结果近似满足 `D ≈ A + B + C`，并使三灯相对 Arnold 的差由 `-0.3141%` 变为 `+0.0373%`。`invisible=True` 同时会隐藏相机可见的灯矩形，因此只是诊断控制，不是产品修复。
 - **可加性有前提。** Arnold 在浮点精度内可加，Redshift 为零均值采样噪声，V-Ray 在无互遮挡的合成平面上可加；当单灯场景隐藏其它灯矩形时，实景 `D - (A+B+C)` 不是同条件的线性检验。
@@ -165,7 +165,7 @@ Redshift normalize=True 变体（面积归一化；非新建节点默认）：
 
 ## 7. 适用边界与因果谨慎
 
-- **版本与场景：** Maya 2024；MtoA 5.5.6.2 / Arnold 7.4.5.2；Redshift 2027.1.0（`redshift-core 2026.12`，GPU RTX 5080）；V-Ray for Maya 7.40.02（core 7.40.01，CPU 24 线程）。`mayama.ma` 副本使用第 1 帧、`CAM_render`（50 mm，`filmFit=1`）、960×540（另有 320×180 初筛）、ACEScg 工作空间，无贴图、环境灯或 HDRI。Lambert 副本直接使用 `lambert1`（`color=0.5`、`diffuse=1.0`）；PBR 与材质转换版本不在 Lambert 结论范围内。
+- **版本与场景：** Maya 2024；MtoA 5.5.6.2 / Arnold 7.4.5.2；Redshift 2027.1.0（`redshift-core 2026.12`，GPU RTX 5080）；V-Ray for Maya 7.40.02（core 7.40.01，CPU 24 线程）。`light_conversion_reference.ma` 副本使用第 1 帧、`CAM_render`（50 mm，`filmFit=1`）、960×540（另有 320×180 初筛）、ACEScg 工作空间，无贴图、环境灯或 HDRI。Lambert 副本直接使用 `lambert1`（`color=0.5`、`diffuse=1.0`）；PBR 与材质转换版本不在 Lambert 结论范围内。
 - **标定模型覆盖：** 白色矩形灯、中性纯漫反射接收面、仅直接光；主模式 Arnold `normalize=True` / Redshift 默认 `normalize=False, unitsType=0` / V-Ray `units=0`；次要变体 Redshift `normalize=True`；受控面积 `6.25–400 cm²` 及派生三灯 `50×50 cm` 测试。未覆盖：Arnold `normalize=False`、Redshift `unitsType=1..4`、V-Ray `units=1..4`、非矩形灯（Disc/Sphere/Cylinder/Mesh）、IES/聚光/点光、纹理或色温发光、Dome/环境光、GI、高光/反射/折射/SSS 材质、极端尺寸/距离/视角组合，以及系统性的 `>400 cm²` 单灯扫描。Redshift 输出在约 `21.1` 以上会裁剪，不在有效线性范围内。
 - **V-Ray 遮挡证据：** 仅关 GI、静态三灯、Lambert 与纯漫反射 `VRayMtl`、960×540 与 320×180、CPU、单相机单帧。GI 开 1/4 次未在控制遮挡后重测。`invisible=True` 仅作诊断；`VRAY_DIRECT_EVAL_LIGHT_TREE` 未公开，不能用于产品。剩余单灯与阴影实现残差未完全分解。
 - **几何实验：** 每轴 5–6 个单变量点、单一正交合成平面，无连续响应曲线或二维交互网格；入射角通过旋转接收面、固定灯方向得到。高采样仍可能有 `<0.01 pp` 修正，未做多随机种子方差研究；支持方向与量级，不支持逐灯精确分解。

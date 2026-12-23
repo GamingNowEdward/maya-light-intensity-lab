@@ -1,0 +1,2116 @@
+{
+  "schema": "maya_light_lab_p1_area_modes_v1",
+  "description": "P1 area follow-up modes: Arnold normalize=false and V-Ray units=1..4, lab 1x1 calibration plus real_cm shape validation against the existing Arnold normalize=true real_size baseline.",
+  "baseline": {
+    "g_arnold_normalized_lab": 0.0036123058129980483,
+    "existing_constants": {
+      "g_arnold": 0.0036123058129980483,
+      "g_redshift": 0.014450575397736247,
+      "g_vray": 0.014474183241781456,
+      "arnold_per_redshift": 4.000374316520818,
+      "arnold_per_vray": 4.0069097111599605,
+      "redshift_per_vray": 1.0016336957799554,
+      "redshift_per_arnold": 0.2499766074065074,
+      "vray_per_arnold": 0.24956888776775307,
+      "vray_per_redshift": 0.998368968828786
+    },
+    "existing_redshift_normalized": {
+      "g_redshift_normalized": 0.0036126438455627834,
+      "arnold_per_redshift_normalized": 1.000093578058513,
+      "redshift_normalized_per_arnold": 0.9999064306975208,
+      "redshift_normalized_per_vray": 4.00653478741319,
+      "vray_per_redshift_normalized": 0.2495922419397356
+    }
+  },
+  "modes": {
+    "arnold_unnorm": {
+      "renderer": "arnold",
+      "options": {
+        "arnold_normalize": false
+      },
+      "lab": {
+        "run_dir_rel": "outputs/p1_area_modes/arnold_unnorm_lab",
+        "case_count": 11,
+        "free_law": {
+          "renderer": "arnold",
+          "n": 9,
+          "c0": -4.237091960704584,
+          "intensity_exponent": 0.9999977284210406,
+          "intensity_exponent_stderr": 3.5107861627427466e-06,
+          "rms_ln_residual": 9.733966121016021e-06,
+          "max_abs_rel_residual": 1.318149145312919e-05,
+          "mean_abs_rel_residual": 9.16652121429884e-06,
+          "residuals_rel": [
+            -1.318149145312919e-05,
+            8.809275109822323e-06,
+            -7.73052764035942e-06,
+            1.1648635591665624e-05,
+            1.0877182919033501e-05,
+            1.6801089770535071e-06,
+            -1.2427253309854613e-05,
+            8.23435605412648e-06,
+            -7.909859873644898e-06
+          ],
+          "exposure_coefficient": 0.6931442862246477,
+          "exposure_coefficient_stderr": 2.4334915302540053e-06,
+          "implied_exposure_base": 1.999994211337782,
+          "expected_exposure_coefficient_ln2": 0.6931471805599453
+        },
+        "through_origin": {
+          "g": 0.014449223251992193,
+          "n": 9,
+          "max_abs_rel_error": 3.222337771378242e-05,
+          "mean_abs_rel_error": 1.5244483478342715e-05,
+          "rms_rel_error": 1.850234441777028e-05,
+          "residuals_rel": [
+            -1.0542772347970235e-05,
+            -2.674461432295758e-05,
+            -4.416497789282358e-06,
+            -3.222337771378242e-05,
+            -2.5663453006934e-05,
+            -1.067803851592876e-05,
+            -4.998909025425171e-06,
+            -1.987170616066598e-05,
+            2.0609824221379336e-06
+          ],
+          "native_effective": [
+            2.0,
+            8.0,
+            32.0,
+            8.0,
+            32.0,
+            128.0,
+            32.0,
+            128.0,
+            512.0
+          ],
+          "measured_mean_luma": [
+            0.028898751176939186,
+            0.11559687760984616,
+            0.46237718615157064,
+            0.11559751095819593,
+            0.46238701051106545,
+            1.8495203255042725,
+            0.4623774554465854,
+            1.84953732971735,
+            7.3979870578987175
+          ]
+        },
+        "size_probes": {
+          "probes": [
+            {
+              "case_id": "size_arnold_unnorm_s0.50",
+              "light_scale": 0.5,
+              "intensity": 32.0,
+              "exposure": 0.0,
+              "native_effective": 32.0,
+              "measured_mean_luma": 0.11972727603165367,
+              "ratio_to_unit_scale_prediction": 0.2589396890572176
+            },
+            {
+              "case_id": "size_arnold_unnorm_s2.00",
+              "light_scale": 2.0,
+              "intensity": 32.0,
+              "exposure": 0.0,
+              "native_effective": 32.0,
+              "measured_mean_luma": 1.6267961064568226,
+              "ratio_to_unit_scale_prediction": 3.518346795546015
+            }
+          ],
+          "equivalent_area_exponent": -0.9746559915964144
+        }
+      },
+      "k_lab_relative_to_arnold_default": 4.0,
+      "real_size": {
+        "run_dir_rel": "outputs/p1_area_modes/arnold_unnorm_real",
+        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "shapes": [
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.020434216113372372,
+              "per_effective": 0.010217108056686186,
+              "max_rgb": 0.027545958757400513,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9690999aa9bad6597c32bf26b640c97844b8c07632b1d54c0b21d0a011aa88b6"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955,
+              "max_rgb": 0.027548525482416153,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247"
+            },
+            "measured_ratio_to_arnold_default": 100.0000238025163,
+            "expected_ratio_lab_k_rounded_power": 100.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.38025162913047e-05,
+            "expected_ratio_real_fit": 100.00002377750106,
+            "relative_error_pct_vs_real_fit": 2.5015234328407132e-08
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.07070437652186001,
+              "per_effective": 0.035352188260930006,
+              "max_rgb": 0.09188151359558105,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "e357e0f0de031035705f7f470eda9299f3aa99950361860faa2592e72aee3b34"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05,
+              "max_rgb": 0.022972526028752327,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "5bc956f382152a39f958d213483cd02c6783ce93a09a07d152a96afae2cda11f"
+            },
+            "measured_ratio_to_arnold_default": 400.0000952858815,
+            "expected_ratio_lab_k_rounded_power": 400.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.3821470374052467e-05,
+            "expected_ratio_real_fit": 400.0000952378593,
+            "relative_error_pct_vs_real_fit": 1.2005552108007578e-08
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.020450175073690957,
+              "per_effective": 0.010225087536845479,
+              "max_rgb": 0.0276197362691164,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "0596e00eceb046d1e9bbb738012ed916e224f47f6d5fbdf6df385af5f85ac4de"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993,
+              "max_rgb": 0.027622321620583534,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "89d51dd72a367789c452529b0efc5a4129e1bef9ccf0bee7a18f5c5970cde6e9"
+            },
+            "measured_ratio_to_arnold_default": 100.00002372220399,
+            "expected_ratio_lab_k_rounded_power": 100.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.3722204001153102e-05,
+            "expected_ratio_real_fit": 100.00002377750106,
+            "relative_error_pct_vs_real_fit": -5.529705582318911e-08
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.07084753756697637,
+              "per_effective": 0.035423768783488185,
+              "max_rgb": 0.09268992394208908,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "3b2cea553dacdac2f606da4f10e3e3faf6cfee2fae41489e3bb1639348230d2f"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05,
+              "max_rgb": 0.023174645379185677,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "39ce947e830411c78a9f6bdc701cccc38dd8d64fa2a60d2d8c3c2686f9d05713"
+            },
+            "measured_ratio_to_arnold_default": 400.0000954708854,
+            "expected_ratio_lab_k_rounded_power": 400.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.386772135487547e-05,
+            "expected_ratio_real_fit": 400.0000952378593,
+            "relative_error_pct_vs_real_fit": 5.8256510726550914e-08
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.07790939680364772,
+              "per_effective": 0.03895469840182386,
+              "max_rgb": 0.10378171503543854,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "822f867ed091c95ea14786eebc335f9f9c97fff37429a26f4e72a60075b5762b"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05,
+              "max_rgb": 0.025947848334908485,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "8830c4f1775bcc47b421b5c90ff000619fdad03885fd4692de73026495b94449"
+            },
+            "measured_ratio_to_arnold_default": 400.0000947621429,
+            "expected_ratio_lab_k_rounded_power": 400.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.3690535733145168e-05,
+            "expected_ratio_real_fit": 400.0000952378593,
+            "relative_error_pct_vs_real_fit": -1.189290665948306e-07
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "mode": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.24065600956669186,
+              "per_effective": 0.12032800478334593,
+              "max_rgb": 0.3017851710319519,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "67b4a45b6560c3a860137fb650a7767ebaa767c0c7f77c118f55c7708da65f86"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05,
+              "max_rgb": 0.018863333389163017,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "2a1a781d94f194d5ae8825d2a1af73a3756b752302587f5adfb002df6fdeda96"
+            },
+            "measured_ratio_to_arnold_default": 1600.0003824541302,
+            "expected_ratio_lab_k_rounded_power": 1600.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.3903383139511902e-05,
+            "expected_ratio_real_fit": 1600.0003814628574,
+            "relative_error_pct_vs_real_fit": 6.195453039481436e-08
+          },
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "mode": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.00536969821750688,
+              "per_effective": 0.00268484910875344,
+              "max_rgb": 0.0073410505428910255,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "6393c66651c487aaf7baf1b38d76872dfa858c0f3cfd4ef1025510de08789370"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466,
+              "max_rgb": 0.029366955161094666,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "374b21e5abe7238953372899c011a046d914176fdaac7c6cbb6ba9bd393bfed4"
+            },
+            "measured_ratio_to_arnold_default": 25.000005955194776,
+            "expected_ratio_lab_k_rounded_power": 25.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.3820779104788414e-05,
+            "expected_ratio_real_fit": 25.000005936384323,
+            "relative_error_pct_vs_real_fit": 7.524179057583069e-08
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 1.0,
+              "native_effective": 2.0,
+              "measured_mean_luma": 0.021044931068274764,
+              "per_effective": 0.010522465534137382,
+              "max_rgb": 0.02861291728913784,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "9f6057181202d9f55a96256b91b81c8a777781d0ea2c144c399ce1ed38e62973"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647,
+              "max_rgb": 0.028615588322281837,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "16801f3d0da18a645438df89372ac337e7eaaf0ac3485293294ca65fb4cdab2b"
+            },
+            "measured_ratio_to_arnold_default": 100.000023719254,
+            "expected_ratio_lab_k_rounded_power": 100.0,
+            "relative_error_pct_vs_lab_k_rounded_power": 2.371925400534991e-05,
+            "expected_ratio_real_fit": 100.00002377750106,
+            "relative_error_pct_vs_real_fit": -5.824704052415086e-08
+          }
+        ],
+        "area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "log_log_fit": {
+          "implied_k_at_1cm2": 4.00000094813134,
+          "area_exponent": 1.0000000002305698,
+          "max_abs_log_residual": 1.1892913320821208e-09,
+          "rounded_power": 1,
+          "k_from_lab_calibration": 4.0,
+          "max_abs_relative_error_pct_vs_lab_k_rounded_power": 2.3903383139511902e-05,
+          "max_abs_relative_error_pct_vs_real_fit": 1.189290665948306e-07
+        }
+      },
+      "recommended_profile": {
+        "factor": 4.0,
+        "power": 1,
+        "factor_source": "lab 1x1 through-origin fit relative to Arnold normalize=true g_arnold",
+        "power_source": "real_cm area slope rounded to 0 or 1 (slope=1.0000000002305698)",
+        "real_size_max_abs_relative_error_pct": 2.3903383139511902e-05
+      }
+    },
+    "vray_u1": {
+      "renderer": "vray",
+      "options": {
+        "vray_units": 1
+      },
+      "lab": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u1_lab",
+        "case_count": 6,
+        "free_law": {
+          "renderer": "vray",
+          "n": 4,
+          "c0": -3.7705549369127267,
+          "intensity_exponent": 0.9999912144156232,
+          "intensity_exponent_stderr": 4.6992543796571195e-05,
+          "rms_ln_residual": 8.477464715728102e-05,
+          "max_abs_rel_residual": 0.0001401354398855581,
+          "mean_abs_rel_residual": 7.006412648730143e-05,
+          "residuals_rel": [
+            -8.777873569376649e-05,
+            0.0001401354398855581,
+            -2.192310621540461e-05,
+            -3.041922415447651e-05
+          ]
+        },
+        "through_origin": {
+          "g": 0.023037965078329656,
+          "n": 4,
+          "max_abs_rel_error": 0.00018728752569891318,
+          "mean_abs_rel_error": 5.909684684722304e-05,
+          "rms_rel_error": 9.52130739848566e-05,
+          "residuals_rel": [
+            3.0951672141033934e-05,
+            -0.00018728752569891318,
+            -1.4678385446973432e-05,
+            3.469804101971613e-06
+          ],
+          "native_effective": [
+            1.0,
+            3.0,
+            10.0,
+            30.0
+          ],
+          "measured_mean_luma": [
+            0.02303725203685758,
+            0.06912684183015472,
+            0.23038303243424707,
+            0.6911365542414387
+          ]
+        },
+        "size_probes": {
+          "probes": [
+            {
+              "case_id": "size_vray_u1_s0.50",
+              "light_scale": 0.5,
+              "intensity": 3.0,
+              "exposure": 0.0,
+              "native_effective": 3.0,
+              "measured_mean_luma": 0.07157845375888883,
+              "ratio_to_unit_scale_prediction": 1.0356593781253436
+            },
+            {
+              "case_id": "size_vray_u1_s2.00",
+              "light_scale": 2.0,
+              "intensity": 3.0,
+              "exposure": 0.0,
+              "native_effective": 3.0,
+              "measured_mean_luma": 0.06077609774473558,
+              "ratio_to_unit_scale_prediction": 0.8793614878469131
+            }
+          ],
+          "equivalent_area_exponent": -0.0927358723151627
+        }
+      },
+      "k_lab_relative_to_arnold_default": 6.377634195707588,
+      "real_size": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u1_real",
+        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "shapes": [
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.020416291606352388,
+              "per_effective": 0.0006507599402783409,
+              "max_rgb": 0.027993369847536087,
+              "exr_relpath": "renders/vray/raw.0005.exr",
+              "exr_sha256": "1ed386c1d7350f5a4ec23df2594d9cc7a1a4a735b5ade0ea96cfb4d073c5c75c"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955,
+              "max_rgb": 0.027548525482416153,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247"
+            },
+            "measured_ratio_to_arnold_default": 6.369317927979799,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.13039737734388268,
+            "expected_ratio_real_fit": 6.3700957116364645,
+            "relative_error_pct_vs_real_fit": -0.012209921041594907
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.017664561478142105,
+              "per_effective": 0.0005630498032748575,
+              "max_rgb": 0.023965083062648773,
+              "exr_relpath": "renders/vray/raw.0007.exr",
+              "exr_sha256": "8ca5cac2260d6b57774ea9706f7576e9eeb61a667b4a759ee276e84efa6dd255"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05,
+              "max_rgb": 0.022972526028752327,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "5bc956f382152a39f958d213483cd02c6783ce93a09a07d152a96afae2cda11f"
+            },
+            "measured_ratio_to_arnold_default": 6.3707506109189005,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10793320183400956,
+            "expected_ratio_real_fit": 6.370934401954647,
+            "relative_error_pct_vs_real_fit": -0.00288483641724957
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.02043891072081294,
+              "per_effective": 0.000651480914187771,
+              "max_rgb": 0.027871407568454742,
+              "exr_relpath": "renders/vray/raw.0006.exr",
+              "exr_sha256": "0d5851cf35e5b906ee2e24d812e56a51d53fb86965948b8bf2b5bfe7de4383c0"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993,
+              "max_rgb": 0.027622321620583534,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "89d51dd72a367789c452529b0efc5a4129e1bef9ccf0bee7a18f5c5970cde6e9"
+            },
+            "measured_ratio_to_arnold_default": 6.3713984490189475,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.0977752329043513,
+            "expected_ratio_real_fit": 6.3700957116364645,
+            "relative_error_pct_vs_real_fit": 0.020450829021356753
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.017700581339553878,
+              "per_effective": 0.0005641979198531819,
+              "max_rgb": 0.023533577099442482,
+              "exr_relpath": "renders/vray/raw.0008.exr",
+              "exr_sha256": "320d613ff481bb5c4257b6b7e768f59110ee9a64c18b41188d74f4fb8a75a0e4"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05,
+              "max_rgb": 0.023174645379185677,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "39ce947e830411c78a9f6bdc701cccc38dd8d64fa2a60d2d8c3c2686f9d05713"
+            },
+            "measured_ratio_to_arnold_default": 6.370841656773174,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10650562145734233,
+            "expected_ratio_real_fit": 6.370934401954647,
+            "relative_error_pct_vs_real_fit": -0.0014557547703630824
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.01946712843387388,
+              "per_effective": 0.0006205057990588685,
+              "max_rgb": 0.026382530108094215,
+              "exr_relpath": "renders/vray/raw.0003.exr",
+              "exr_sha256": "7d6cca737837c8787e097e269ed51848e25db527f2c8870a90fcb5b3044b4784"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05,
+              "max_rgb": 0.025947848334908485,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "8830c4f1775bcc47b421b5c90ff000619fdad03885fd4692de73026495b94449"
+            },
+            "measured_ratio_to_arnold_default": 6.371564627808432,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09516958346782456,
+            "expected_ratio_real_fit": 6.370934401954647,
+            "relative_error_pct_vs_real_fit": 0.009892204408679106
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "mode": {
+              "case_id": "real_vray_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.01503127022031947,
+              "per_effective": 0.0004791148509967,
+              "max_rgb": 0.01964445598423481,
+              "exr_relpath": "renders/vray/raw.0004.exr",
+              "exr_sha256": "1d978cf8aaa5fefc566c128f9638a444b93bedb84a2e24833504236e327a9952"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05,
+              "max_rgb": 0.018863333389163017,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "2a1a781d94f194d5ae8825d2a1af73a3756b752302587f5adfb002df6fdeda96"
+            },
+            "measured_ratio_to_arnold_default": 6.370785805136803,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10738136369430329,
+            "expected_ratio_real_fit": 6.371773202695263,
+            "relative_error_pct_vs_real_fit": -0.015496432893158385
+          },
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "mode": {
+              "case_id": "real_vray_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.021454287671687666,
+              "per_effective": 0.0006838455892546988,
+              "max_rgb": 0.029433513060212135,
+              "exr_relpath": "renders/vray/raw.0001.exr",
+              "exr_sha256": "2fda3e42a5408acd29c2aa1383742d9dbe436f4f140ed44a5f8230f575fe90ad"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466,
+              "max_rgb": 0.029366955161094666,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "374b21e5abe7238953372899c011a046d914176fdaac7c6cbb6ba9bd393bfed4"
+            },
+            "measured_ratio_to_arnold_default": 6.367636731636958,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.15675819220486442,
+            "expected_ratio_real_fit": 6.369257131726172,
+            "relative_error_pct_vs_real_fit": -0.025440958901512545
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 31.373,
+              "exposure": 0.0,
+              "native_effective": 31.373,
+              "measured_mean_luma": 0.021034749224241978,
+              "per_effective": 0.0006704729934734319,
+              "max_rgb": 0.02884463034570217,
+              "exr_relpath": "renders/vray/raw.0002.exr",
+              "exr_sha256": "114969b714c97746fe5f22fe444b9ba146d8c6945af10f67e54336a2cab7171e"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647,
+              "max_rgb": 0.028615588322281837,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "16801f3d0da18a645438df89372ac337e7eaaf0ac3485293294ca65fb4cdab2b"
+            },
+            "measured_ratio_to_arnold_default": 6.371825598567653,
+            "expected_ratio_lab_k_rounded_power": 6.377634195707588,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09107761533022618,
+            "expected_ratio_real_fit": 6.3700957116364645,
+            "relative_error_pct_vs_real_fit": 0.027156372674719265
+          }
+        ],
+        "area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "log_log_fit": {
+          "implied_k_at_1cm2": 6.368148758802461,
+          "area_exponent": 9.496676123098626e-05,
+          "max_abs_log_residual": 0.0002715268599926546,
+          "rounded_power": 0,
+          "k_from_lab_calibration": 6.377634195707588,
+          "max_abs_relative_error_pct_vs_lab_k_rounded_power": 0.15675819220486442,
+          "max_abs_relative_error_pct_vs_real_fit": 0.027156372674719265
+        }
+      },
+      "recommended_profile": {
+        "factor": 6.377634195707588,
+        "power": 0,
+        "factor_source": "lab 1x1 through-origin fit relative to Arnold normalize=true g_arnold",
+        "power_source": "real_cm area slope rounded to 0 or 1 (slope=9.496676123098626e-05)",
+        "real_size_max_abs_relative_error_pct": 0.15675819220486442
+      }
+    },
+    "vray_u2": {
+      "renderer": "vray",
+      "options": {
+        "vray_units": 2
+      },
+      "lab": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u2_lab",
+        "case_count": 6,
+        "free_law": {
+          "renderer": "vray",
+          "n": 4,
+          "c0": -10.449751442450456,
+          "intensity_exponent": 0.9999841952591195,
+          "intensity_exponent_stderr": 5.446971288826729e-05,
+          "rms_ln_residual": 9.826347581545826e-05,
+          "max_abs_rel_residual": 0.00016359951302002962,
+          "mean_abs_rel_residual": 8.179492851534409e-05,
+          "residuals_rel": [
+            -9.828084415908211e-05,
+            0.00016359951302002962,
+            -3.8577025606167936e-05,
+            -2.672233127609669e-05
+          ]
+        },
+        "through_origin": {
+          "g": 2.895005229959337e-05,
+          "n": 4,
+          "max_abs_rel_error": 0.00022412739443276414,
+          "mean_abs_rel_error": 6.24979526187586e-05,
+          "rms_rel_error": 0.00011254190274810583,
+          "residuals_rel": [
+            2.035621602107406e-05,
+            -0.00022412739443276414,
+            -2.9601303520814255e-06,
+            2.5480696691147825e-06
+          ],
+          "native_effective": [
+            1000.0,
+            3000.0,
+            10000.0,
+            30000.0
+          ],
+          "measured_mean_luma": [
+            0.028949462998070885,
+            0.08686962676188159,
+            0.2895013799577555,
+            0.8684993559909344
+          ]
+        },
+        "size_probes": {
+          "probes": [
+            {
+              "case_id": "size_vray_u2_s0.50",
+              "light_scale": 0.5,
+              "intensity": 3000.0,
+              "exposure": 0.0,
+              "native_effective": 3000.0,
+              "measured_mean_luma": 0.02248666573380831,
+              "ratio_to_unit_scale_prediction": 0.25891335763521406
+            },
+            {
+              "case_id": "size_vray_u2_s2.00",
+              "light_scale": 2.0,
+              "intensity": 3000.0,
+              "exposure": 0.0,
+              "native_effective": 3000.0,
+              "measured_mean_luma": 0.30548269263931616,
+              "ratio_to_unit_scale_prediction": 3.5173533767514353
+            }
+          ],
+          "equivalent_area_exponent": -0.9747293487239227
+        }
+      },
+      "k_lab_relative_to_arnold_default": 0.008014286109283243,
+      "real_size": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u2_real",
+        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "shapes": [
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.02040946881955108,
+              "per_effective": 2.044422400035168e-05,
+              "max_rgb": 0.02798401564359665,
+              "exr_relpath": "renders/vray/raw.0005.exr",
+              "exr_sha256": "193a200e7fde1858fd4c82c7972454cc485aa00f698b3172a55eb2df6bd82bdb"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955,
+              "max_rgb": 0.027548525482416153,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247"
+            },
+            "measured_ratio_to_arnold_default": 0.20009799987592874,
+            "expected_ratio_lab_k_rounded_power": 0.20035715273208107,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.12934544767606582,
+            "expected_ratio_real_fit": 0.20012055196121334,
+            "relative_error_pct_vs_real_fit": -0.011269249991352481
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.07062764201816663,
+              "per_effective": 7.074791347106744e-05,
+              "max_rgb": 0.09355705976486206,
+              "exr_relpath": "renders/vray/raw.0007.exr",
+              "exr_sha256": "1d311e7a8831625a8f5a6d5dba29ece00bda0f6a801ebb7647f9c77f30bfde07"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05,
+              "max_rgb": 0.022972526028752327,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "5bc956f382152a39f958d213483cd02c6783ce93a09a07d152a96afae2cda11f"
+            },
+            "measured_ratio_to_arnold_default": 0.8004927989416578,
+            "expected_ratio_lab_k_rounded_power": 0.8014286109283243,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.11676797832093078,
+            "expected_ratio_real_fit": 0.8005854845063387,
+            "relative_error_pct_vs_real_fit": -0.01157722272944195
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.02043208038423927,
+              "per_effective": 2.046687407015854e-05,
+              "max_rgb": 0.02786209248006344,
+              "exr_relpath": "renders/vray/raw.0006.exr",
+              "exr_sha256": "1969870599291f3fe055c89f6268327d249bb7baf4c8967849fb0b69ebe34a40"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993,
+              "max_rgb": 0.027622321620583534,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "89d51dd72a367789c452529b0efc5a4129e1bef9ccf0bee7a18f5c5970cde6e9"
+            },
+            "measured_ratio_to_arnold_default": 0.20016336145388497,
+            "expected_ratio_lab_k_rounded_power": 0.20035715273208107,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.0967229148316151,
+            "expected_ratio_real_fit": 0.20012055196121334,
+            "relative_error_pct_vs_real_fit": 0.02139185218714701
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.07077767929337142,
+              "per_effective": 7.08982062439862e-05,
+              "max_rgb": 0.09350690990686417,
+              "exr_relpath": "renders/vray/raw.0008.exr",
+              "exr_sha256": "3c781344bf9b2c6b2c9a145df0eb3e361284627d5e8aa3523b00e41e57f3a661"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05,
+              "max_rgb": 0.023174645379185677,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "39ce947e830411c78a9f6bdc701cccc38dd8d64fa2a60d2d8c3c2686f9d05713"
+            },
+            "measured_ratio_to_arnold_default": 0.8005723343454045,
+            "expected_ratio_lab_k_rounded_power": 0.8014286109283243,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10684377513399124,
+            "expected_ratio_real_fit": 0.8005854845063387,
+            "relative_error_pct_vs_real_fit": -0.0016425679941312055
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.07784249143639954,
+              "per_effective": 7.79750490197331e-05,
+              "max_rgb": 0.10549484193325043,
+              "exr_relpath": "renders/vray/raw.0003.exr",
+              "exr_sha256": "3db8b4dedd398b0b48ebf7325d1bb25ea29cae35102b9aa076e7a37a02d37abb"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05,
+              "max_rgb": 0.025947848334908485,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "8830c4f1775bcc47b421b5c90ff000619fdad03885fd4692de73026495b94449"
+            },
+            "measured_ratio_to_arnold_default": 0.8006743288125587,
+            "expected_ratio_lab_k_rounded_power": 0.8014286109283243,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09411719340688407,
+            "expected_ratio_real_fit": 0.8005854845063387,
+            "relative_error_pct_vs_real_fit": 0.011097416570682306
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "mode": {
+              "case_id": "real_vray_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.2404264592266827,
+              "per_effective": 0.00024083588022306193,
+              "max_rgb": 0.3048374354839325,
+              "exr_relpath": "renders/vray/raw.0004.exr",
+              "exr_sha256": "2b0089074c2811dbb2d75996a749e48f7d662ca8073511be93e9f88346096125"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05,
+              "max_rgb": 0.018863333389163017,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "2a1a781d94f194d5ae8825d2a1af73a3756b752302587f5adfb002df6fdeda96"
+            },
+            "measured_ratio_to_arnold_default": 3.2023925033859535,
+            "expected_ratio_lab_k_rounded_power": 3.205714443713297,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10362558442653658,
+            "expected_ratio_real_fit": 3.202755097969514,
+            "relative_error_pct_vs_real_fit": -0.01132133342915953
+          },
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "mode": {
+              "case_id": "real_vray_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.005361779501303232,
+              "per_effective": 5.370910048385488e-06,
+              "max_rgb": 0.007355919573456049,
+              "exr_relpath": "renders/vray/raw.0001.exr",
+              "exr_sha256": "e4eca885be3292c6357dd916ea7242952937f3ace8ddfd82f1d428a60bba86aa"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466,
+              "max_rgb": 0.029366955161094666,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "374b21e5abe7238953372899c011a046d914176fdaac7c6cbb6ba9bd393bfed4"
+            },
+            "measured_ratio_to_arnold_default": 0.050011295888726784,
+            "expected_ratio_lab_k_rounded_power": 0.05008928818302027,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.1557065335177299,
+            "expected_ratio_real_fit": 0.05002368403163773,
+            "relative_error_pct_vs_real_fit": -0.024764555331657778
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 998.3,
+              "exposure": 0.0,
+              "native_effective": 998.3,
+              "measured_mean_luma": 0.021027719785053023,
+              "per_effective": 2.1063527782282906e-05,
+              "max_rgb": 0.02883499301970005,
+              "exr_relpath": "renders/vray/raw.0002.exr",
+              "exr_sha256": "7fe65bcd625b6676363266e91f57ed3b47ce28c63882f60ecdb002d2a897d1f0"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647,
+              "max_rgb": 0.028615588322281837,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "16801f3d0da18a645438df89372ac337e7eaaf0ac3485293294ca65fb4cdab2b"
+            },
+            "measured_ratio_to_arnold_default": 0.20017678090804336,
+            "expected_ratio_lab_k_rounded_power": 0.20035715273208107,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09002514838035713,
+            "expected_ratio_real_fit": 0.20012055196121334,
+            "relative_error_pct_vs_real_fit": 0.0280975373488479
+          }
+        ],
+        "area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "log_log_fit": {
+          "implied_k_at_1cm2": 0.008002424582414524,
+          "area_exponent": 1.0000930608545053,
+          "max_abs_log_residual": 0.0002809359073006057,
+          "rounded_power": 1,
+          "k_from_lab_calibration": 0.008014286109283243,
+          "max_abs_relative_error_pct_vs_lab_k_rounded_power": 0.1557065335177299,
+          "max_abs_relative_error_pct_vs_real_fit": 0.0280975373488479
+        }
+      },
+      "recommended_profile": {
+        "factor": 0.008014286109283243,
+        "power": 1,
+        "factor_source": "lab 1x1 through-origin fit relative to Arnold normalize=true g_arnold",
+        "power_source": "real_cm area slope rounded to 0 or 1 (slope=1.0000930608545053)",
+        "real_size_max_abs_relative_error_pct": 0.1557065335177299
+      }
+    },
+    "vray_u3": {
+      "renderer": "vray",
+      "options": {
+        "vray_units": 3
+      },
+      "lab": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u3_lab",
+        "case_count": 6,
+        "free_law": {
+          "renderer": "vray",
+          "n": 4,
+          "c0": 2.7559018839373177,
+          "intensity_exponent": 1.0000098427969486,
+          "intensity_exponent_stderr": 2.3281104936790346e-05,
+          "rms_ln_residual": 4.199916193070702e-05,
+          "max_abs_rel_residual": 6.781858330873192e-05,
+          "mean_abs_rel_residual": 3.390840968042763e-05,
+          "residuals_rel": [
+            -4.514961085011482e-05,
+            6.781858330873192e-05,
+            -2.3543847217366576e-06,
+            -2.0311059841127133e-05
+          ]
+        },
+        "through_origin": {
+          "g": 15.734739188105351,
+          "n": 4,
+          "max_abs_rel_error": 6.42287132746972e-05,
+          "mean_abs_rel_error": 3.273087153184678e-05,
+          "rms_rel_error": 4.389801519625829e-05,
+          "residuals_rel": [
+            5.9551328622209224e-05,
+            -6.42287132746972e-05,
+            -5.9105471785019875e-06,
+            1.2328970519787104e-06
+          ],
+          "native_effective": [
+            0.01,
+            0.03,
+            0.1,
+            0.3
+          ],
+          "measured_mean_luma": [
+            0.15733802219278914,
+            0.4720724962521672,
+            1.5734832189573353,
+            4.720415936644713
+          ]
+        },
+        "size_probes": {
+          "probes": [
+            {
+              "case_id": "size_vray_u3_s0.50",
+              "light_scale": 0.5,
+              "intensity": 0.03,
+              "exposure": 0.0,
+              "native_effective": 0.03,
+              "measured_mean_luma": 0.48886550301403986,
+              "ratio_to_unit_scale_prediction": 1.0356394581648503
+            },
+            {
+              "case_id": "size_vray_u3_s2.00",
+              "light_scale": 2.0,
+              "intensity": 0.03,
+              "exposure": 0.0,
+              "native_effective": 0.03,
+              "measured_mean_luma": 0.4151051007429487,
+              "ratio_to_unit_scale_prediction": 0.8793813819228448
+            }
+          ],
+          "equivalent_area_exponent": -0.09271955322430289
+        }
+      },
+      "k_lab_relative_to_arnold_default": 4355.871291817964,
+      "real_size": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u3_real",
+        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "shapes": [
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.020414464965881507,
+              "per_effective": 0.44446908264492724,
+              "max_rgb": 0.02799087017774582,
+              "exr_relpath": "renders/vray/raw.0005.exr",
+              "exr_sha256": "00201f0801d79b12ac2814ee9d92e4f1924c9a4de8bf5cc568e49355b4a86bc4"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955,
+              "max_rgb": 0.027548525482416153,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247"
+            },
+            "measured_ratio_to_arnold_default": 4350.244569928842,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.12917557733378437,
+            "expected_ratio_real_fit": 4350.7757961399,
+            "relative_error_pct_vs_real_fit": -0.012209919240835365
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.01766298103453323,
+              "per_effective": 0.3845630532230183,
+              "max_rgb": 0.023962942883372307,
+              "exr_relpath": "renders/vray/raw.0007.exr",
+              "exr_sha256": "3fb3a63ce2c8ba7b00833ade38541a53b0811edac317a92235a4dd68a7fc8ecb"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05,
+              "max_rgb": 0.022972526028752327,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "5bc956f382152a39f958d213483cd02c6783ce93a09a07d152a96afae2cda11f"
+            },
+            "measured_ratio_to_arnold_default": 4351.223092535946,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10671112552727013,
+            "expected_ratio_real_fit": 4351.3486234153925,
+            "relative_error_pct_vs_real_fit": -0.0028848729511254945
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.020437082053661015,
+              "per_effective": 0.4449615078088617,
+              "max_rgb": 0.027868909761309624,
+              "exr_relpath": "renders/vray/raw.0006.exr",
+              "exr_sha256": "3208a50354f5fcb90cb7ddf3dfc836b0b471886cf227450b8846a829b95d9d7e"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993,
+              "max_rgb": 0.027622321620583534,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "89d51dd72a367789c452529b0efc5a4129e1bef9ccf0bee7a18f5c5970cde6e9"
+            },
+            "measured_ratio_to_arnold_default": 4351.665565308329,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09655304823941169,
+            "expected_ratio_real_fit": 4350.7757961399,
+            "relative_error_pct_vs_real_fit": 0.02045081636286028
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.01769899767118943,
+              "per_effective": 0.3853472168776275,
+              "max_rgb": 0.023531470447778702,
+              "exr_relpath": "renders/vray/raw.0008.exr",
+              "exr_sha256": "18818223d15075f130d36f7f49a977e8a1e30e4e96a5dedf3b1f7dfbe46c8849"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05,
+              "max_rgb": 0.023174645379185677,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "39ce947e830411c78a9f6bdc701cccc38dd8d64fa2a60d2d8c3c2686f9d05713"
+            },
+            "measured_ratio_to_arnold_default": 4351.285276352036,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10528353935853607,
+            "expected_ratio_real_fit": 4351.3486234153925,
+            "relative_error_pct_vs_real_fit": -0.0014558029898026348
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.019465386725912026,
+              "per_effective": 0.42380550241480575,
+              "max_rgb": 0.02638016641139984,
+              "exr_relpath": "renders/vray/raw.0003.exr",
+              "exr_sha256": "4def11b5bad402b50046774f2697b26b1a0e3fd5ce9eaf6dbf3ef055e1b11fcd"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05,
+              "max_rgb": 0.025947848334908485,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "8830c4f1775bcc47b421b5c90ff000619fdad03885fd4692de73026495b94449"
+            },
+            "measured_ratio_to_arnold_default": 4351.779068547552,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09394729541479796,
+            "expected_ratio_real_fit": 4351.3486234153925,
+            "relative_error_pct_vs_real_fit": 0.009892223524521349
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "mode": {
+              "case_id": "real_vray_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.015029925389328014,
+              "per_effective": 0.32723547549157445,
+              "max_rgb": 0.019642695784568787,
+              "exr_relpath": "renders/vray/raw.0004.exr",
+              "exr_sha256": "379819d46a2026cb83411506b787b98a2d99079d299b3c11d770dcbc0b4d97d4"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05,
+              "max_rgb": 0.018863333389163017,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "2a1a781d94f194d5ae8825d2a1af73a3756b752302587f5adfb002df6fdeda96"
+            },
+            "measured_ratio_to_arnold_default": 4351.247133880377,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10615919589436196,
+            "expected_ratio_real_fit": 4351.92152610987,
+            "relative_error_pct_vs_real_fit": -0.015496424405780918
+          },
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "mode": {
+              "case_id": "real_vray_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.021452368142604428,
+              "per_effective": 0.4670665826824391,
+              "max_rgb": 0.029430881142616272,
+              "exr_relpath": "renders/vray/raw.0001.exr",
+              "exr_sha256": "c56552a4863613b18ebb1c2e0f5e4684f1fb6db3593f5557753bc0ad3a9ce0c7"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466,
+              "max_rgb": 0.029366955161094666,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "374b21e5abe7238953372899c011a046d914176fdaac7c6cbb6ba9bd393bfed4"
+            },
+            "measured_ratio_to_arnold_default": 4349.096308788416,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.15553680482420784,
+            "expected_ratio_real_fit": 4350.203044273462,
+            "relative_error_pct_vs_real_fit": -0.025441007552584605
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 0.04593,
+              "exposure": 0.0,
+              "native_effective": 0.04593,
+              "measured_mean_luma": 0.02103286727468401,
+              "per_effective": 0.4579330998189421,
+              "max_rgb": 0.028842048719525337,
+              "exr_relpath": "renders/vray/raw.0002.exr",
+              "exr_sha256": "e688054d5f9ce8c6970b32a60fdb7978547be3eccd3d07938b2f864ccfc9af40"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647,
+              "max_rgb": 0.028615588322281837,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "16801f3d0da18a645438df89372ac337e7eaaf0ac3485293294ca65fb4cdab2b"
+            },
+            "measured_ratio_to_arnold_default": 4351.957314106783,
+            "expected_ratio_lab_k_rounded_power": 4355.871291817964,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.0898552195179314,
+            "expected_ratio_real_fit": 4350.7757961399,
+            "relative_error_pct_vs_real_fit": 0.027156489376700677
+          }
+        ],
+        "area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "log_log_fit": {
+          "implied_k_at_1cm2": 4349.446023204054,
+          "area_exponent": 9.496704838834043e-05,
+          "max_abs_log_residual": 0.0002715280266958331,
+          "rounded_power": 0,
+          "k_from_lab_calibration": 4355.871291817964,
+          "max_abs_relative_error_pct_vs_lab_k_rounded_power": 0.15553680482420784,
+          "max_abs_relative_error_pct_vs_real_fit": 0.027156489376700677
+        }
+      },
+      "recommended_profile": {
+        "factor": 4355.871291817964,
+        "power": 0,
+        "factor_source": "lab 1x1 through-origin fit relative to Arnold normalize=true g_arnold",
+        "power_source": "real_cm area slope rounded to 0 or 1 (slope=9.496704838834043e-05)",
+        "real_size_max_abs_relative_error_pct": 0.15553680482420784
+      }
+    },
+    "vray_u4": {
+      "renderer": "vray",
+      "options": {
+        "vray_units": 4
+      },
+      "lab": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u4_lab",
+        "case_count": 6,
+        "free_law": {
+          "renderer": "vray",
+          "n": 4,
+          "c0": -3.9233755220520927,
+          "intensity_exponent": 0.9999932812202953,
+          "intensity_exponent_stderr": 4.700873619629748e-05,
+          "rms_ln_residual": 8.480385828020656e-05,
+          "max_abs_rel_residual": 0.0001397713855013638,
+          "mean_abs_rel_residual": 6.988209682026736e-05,
+          "residuals_rel": [
+            -8.848475815370627e-05,
+            0.0001397713855013638,
+            -1.8974280615702277e-05,
+            -3.229796301029708e-05
+          ]
+        },
+        "through_origin": {
+          "g": 0.01977321600291558,
+          "n": 4,
+          "max_abs_rel_error": 0.0001838255027760051,
+          "mean_abs_rel_error": 6.038949126206443e-05,
+          "rms_rel_error": 9.416211026643996e-05,
+          "residuals_rel": [
+            3.702724234074834e-05,
+            -0.0001838255027760051,
+            -1.70169489014322e-05,
+            3.6882710300720745e-06
+          ],
+          "native_effective": [
+            1.0,
+            3.0,
+            10.0,
+            30.0
+          ],
+          "measured_mean_luma": [
+            0.01977248388236319,
+            0.059330554477753594,
+            0.19773552488447876,
+            0.5931942922261442
+          ]
+        },
+        "size_probes": {
+          "probes": [
+            {
+              "case_id": "size_vray_u4_s0.50",
+              "light_scale": 0.5,
+              "intensity": 3.0,
+              "exposure": 0.0,
+              "native_effective": 3.0,
+              "measured_mean_luma": 0.015358392255308217,
+              "ratio_to_unit_scale_prediction": 0.25890902543864736
+            },
+            {
+              "case_id": "size_vray_u4_s2.00",
+              "light_scale": 2.0,
+              "intensity": 3.0,
+              "exposure": 0.0,
+              "native_effective": 3.0,
+              "measured_mean_luma": 0.20865355501405247,
+              "ratio_to_unit_scale_prediction": 3.5174442536018806
+            }
+          ],
+          "equivalent_area_exponent": -0.9747414185739474
+        }
+      },
+      "k_lab_relative_to_arnold_default": 5.473848845179782,
+      "real_size": {
+        "run_dir_rel": "outputs/p1_area_modes/vray_u4_real",
+        "baseline_run_dir_rel": "outputs/real_size_primary",
+        "shapes": [
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.020406121424997536,
+              "per_effective": 0.013963405929244242,
+              "max_rgb": 0.027979426085948944,
+              "exr_relpath": "renders/vray/raw.0005.exr",
+              "exr_sha256": "21dba9c9a198872d18b4d6c3d2771dbcaca05a441480524653fc8d4b99755e71"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect10x2p5",
+              "width_cm": 10.0,
+              "height_cm": 2.5,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955,
+              "max_rgb": 0.027548525482416153,
+              "exr_relpath": "renders/arnold/raw.0005.exr",
+              "exr_sha256": "9eabd8022ac8aa213941fd0f895d9fd3ca6df7720014b7d63c5ac54137504247"
+            },
+            "measured_ratio_to_arnold_default": 136.66694308619364,
+            "expected_ratio_lab_k_rounded_power": 136.84622112949455,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.1310069374376499,
+            "expected_ratio_real_fit": 136.68240008398635,
+            "relative_error_pct_vs_real_fit": -0.011308696498757431
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.07061644897737551,
+              "per_effective": 0.048321095509357814,
+              "max_rgb": 0.093541719019413,
+              "exr_relpath": "renders/vray/raw.0007.exr",
+              "exr_sha256": "093247d705a1ffa320439c5fdf8019619b62aaf6adff0238c8d9715f6d15e158"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect20x5",
+              "width_cm": 20.0,
+              "height_cm": 5.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05,
+              "max_rgb": 0.022972526028752327,
+              "exr_relpath": "renders/arnold/raw.0007.exr",
+              "exr_sha256": "5bc956f382152a39f958d213483cd02c6783ce93a09a07d152a96afae2cda11f"
+            },
+            "measured_ratio_to_arnold_default": 546.7396435377784,
+            "expected_ratio_lab_k_rounded_power": 547.3848845179782,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.1178770182461264,
+            "expected_ratio_real_fit": 546.800012335248,
+            "relative_error_pct_vs_real_fit": -0.011040379683191492
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.02042872925409256,
+              "per_effective": 0.013978875909465279,
+              "max_rgb": 0.027857525274157524,
+              "exr_relpath": "renders/vray/raw.0006.exr",
+              "exr_sha256": "faf1154d50bc5badfe3b9fa8c8648bc0607ded01f03ccf3defb4d29f8b8e48d8"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect2p5x10",
+              "width_cm": 2.5,
+              "height_cm": 10.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993,
+              "max_rgb": 0.027622321620583534,
+              "exr_relpath": "renders/arnold/raw.0006.exr",
+              "exr_sha256": "89d51dd72a367789c452529b0efc5a4129e1bef9ccf0bee7a18f5c5970cde6e9"
+            },
+            "measured_ratio_to_arnold_default": 136.71158486605324,
+            "expected_ratio_lab_k_rounded_power": 136.84622112949455,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09838507949291309,
+            "expected_ratio_real_fit": 136.68240008398635,
+            "relative_error_pct_vs_real_fit": 0.021352260458518124
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.07076601502848234,
+              "per_effective": 0.04842343987168629,
+              "max_rgb": 0.0934915840625763,
+              "exr_relpath": "renders/vray/raw.0008.exr",
+              "exr_sha256": "b845111f9e3ffe0f2807266bb551c9d55aab072e15e1531f75c7ad43de5e7a0a"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_rect5x20",
+              "width_cm": 5.0,
+              "height_cm": 20.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05,
+              "max_rgb": 0.023174645379185677,
+              "exr_relpath": "renders/arnold/raw.0008.exr",
+              "exr_sha256": "39ce947e830411c78a9f6bdc701cccc38dd8d64fa2a60d2d8c3c2686f9d05713"
+            },
+            "measured_ratio_to_arnold_default": 546.7905092224885,
+            "expected_ratio_lab_k_rounded_power": 547.3848845179782,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10858452841882027,
+            "expected_ratio_real_fit": 546.800012335248,
+            "relative_error_pct_vs_real_fit": -0.001737950355729101
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "mode": {
+              "case_id": "real_vray_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.07782972427060031,
+              "per_effective": 0.05325696200260046,
+              "max_rgb": 0.10547753423452377,
+              "exr_relpath": "renders/vray/raw.0003.exr",
+              "exr_sha256": "9e5b8add2e8765b542c07fa810d40cf4c050fe259db24ac8612acfe7c5608a4b"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq10",
+              "width_cm": 10.0,
+              "height_cm": 10.0,
+              "area_cm2": 100.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05,
+              "max_rgb": 0.025947848334908485,
+              "exr_relpath": "renders/arnold/raw.0003.exr",
+              "exr_sha256": "8830c4f1775bcc47b421b5c90ff000619fdad03885fd4692de73026495b94449"
+            },
+            "measured_ratio_to_arnold_default": 546.8606027453322,
+            "expected_ratio_lab_k_rounded_power": 547.3848845179782,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09577936612328308,
+            "expected_ratio_real_fit": 546.800012335248,
+            "relative_error_pct_vs_real_fit": 0.011080908690086488
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "mode": {
+              "case_id": "real_vray_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.24038642442224045,
+              "per_effective": 0.1644905052841388,
+              "max_rgb": 0.30478739738464355,
+              "exr_relpath": "renders/vray/raw.0004.exr",
+              "exr_sha256": "649c7106837a9c3db224db7777e8b25ab3fc4a52d43d8ee9f17614160ae5743b"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq20",
+              "width_cm": 20.0,
+              "height_cm": 20.0,
+              "area_cm2": 400.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05,
+              "max_rgb": 0.018863333389163017,
+              "exr_relpath": "renders/arnold/raw.0004.exr",
+              "exr_sha256": "2a1a781d94f194d5ae8825d2a1af73a3756b752302587f5adfb002df6fdeda96"
+            },
+            "measured_ratio_to_arnold_default": 2187.2287489397604,
+            "expected_ratio_lab_k_rounded_power": 2189.539538071913,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.10553767547798465,
+            "expected_ratio_real_fit": 2187.4817336109754,
+            "relative_error_pct_vs_real_fit": -0.01156511011396466
+          },
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "mode": {
+              "case_id": "real_vray_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.005360900100477295,
+              "per_effective": 0.0036683318054449806,
+              "max_rgb": 0.007354713045060635,
+              "exr_relpath": "renders/vray/raw.0001.exr",
+              "exr_sha256": "9f49c86eb138f95f9963c4d11d2ef6b02567ad51356ebf961a4d5633def15f0d"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq2p5",
+              "width_cm": 2.5,
+              "height_cm": 2.5,
+              "area_cm2": 6.25,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466,
+              "max_rgb": 0.029366955161094666,
+              "exr_relpath": "renders/arnold/raw.0001.exr",
+              "exr_sha256": "374b21e5abe7238953372899c011a046d914176fdaac7c6cbb6ba9bd393bfed4"
+            },
+            "measured_ratio_to_arnold_default": 34.15771734908953,
+            "expected_ratio_lab_k_rounded_power": 34.21155528237364,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.15736768714471605,
+            "expected_ratio_real_fit": 34.16619983772926,
+            "relative_error_pct_vs_real_fit": -0.02482713523896951
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "mode": {
+              "case_id": "real_vray_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.4614,
+              "exposure": 0.0,
+              "native_effective": 1.4614,
+              "measured_mean_luma": 0.02102427096299664,
+              "per_effective": 0.014386390422195592,
+              "max_rgb": 0.028830260038375854,
+              "exr_relpath": "renders/vray/raw.0002.exr",
+              "exr_sha256": "f81219b5ba267e368c309dd2b07aa54f57fcb340f759dcd84eadb1c3508a6760"
+            },
+            "arnold_normalized_baseline": {
+              "case_id": "real_arnold_sq5",
+              "width_cm": 5.0,
+              "height_cm": 5.0,
+              "area_cm2": 25.0,
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647,
+              "max_rgb": 0.028615588322281837,
+              "exr_relpath": "renders/arnold/raw.0002.exr",
+              "exr_sha256": "16801f3d0da18a645438df89372ac337e7eaaf0ac3485293294ca65fb4cdab2b"
+            },
+            "measured_ratio_to_arnold_default": 136.72075035900278,
+            "expected_ratio_lab_k_rounded_power": 136.84622112949455,
+            "relative_error_pct_vs_lab_k_rounded_power": -0.09168742070929659,
+            "expected_ratio_real_fit": 136.68240008398635,
+            "relative_error_pct_vs_real_fit": 0.028057946738480055
+          }
+        ],
+        "area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "log_log_fit": {
+          "implied_k_at_1cm2": 5.46566143702808,
+          "area_exponent": 1.000092894642428,
+          "max_abs_log_residual": 0.0002805401123273654,
+          "rounded_power": 1,
+          "k_from_lab_calibration": 5.473848845179782,
+          "max_abs_relative_error_pct_vs_lab_k_rounded_power": 0.15736768714471605,
+          "max_abs_relative_error_pct_vs_real_fit": 0.028057946738480055
+        }
+      },
+      "recommended_profile": {
+        "factor": 5.473848845179782,
+        "power": 1,
+        "factor_source": "lab 1x1 through-origin fit relative to Arnold normalize=true g_arnold",
+        "power_source": "real_cm area slope rounded to 0 or 1 (slope=1.000092894642428)",
+        "real_size_max_abs_relative_error_pct": 0.15736768714471605
+      }
+    }
+  }
+}

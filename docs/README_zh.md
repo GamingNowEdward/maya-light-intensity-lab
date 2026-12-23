@@ -31,6 +31,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [原生灯光属性 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md)：三个灯光节点的属性名、默认值、枚举与实验配置
 - [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
 - [数据说明 (DATA_zh.md)](DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
+- [P1 标定（中英）](p1-calibration/README_zh.md) / [English](p1-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/p1_dome_calibration.json`、`data/p1_area_modes.json`、`data/p1_geometry.json`
 
 ## 核心结果
 
@@ -40,6 +41,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - **给定 lookDev 场景测试**（`lookDev_v01_1_ARN.mb` 派生副本；灯光贴图断开并设为白色、移除 dome、替换为纯漫反射灰材质、保留原三盏 50×50 cm 面光变换）：Arnold / Redshift 默认 / V-Ray 的全画面平均线性亮度离散度 **0.200%**（5×5 分区最大离散度 **0.432%**）。
 - **灯尺寸行为（0.5×/1×/2× 探针）**：Redshift 默认与 V-Ray `units=0` 行为几乎一致（相对单位尺寸预测：0.5× → `0.259×`，2× → `3.518×`）；Arnold `normalize=True` 与 Redshift `normalize=True` 保持在单位尺寸附近（`1.036×` / `0.880×`，近场几何重分布）。离线模型/CLI 已通过 `--area-cm2` 支持矩形灯面积感知换算；超出已测范围、非矩形形状和极端距离尚未验证。
 - **Redshift 边界**：输出在约 `21.1` 亮度以上会饱和，因此标定点都控制在饱和区以下；Redshift 采用每帧独立 `Render.exe` 进程渲染，避免多帧 OptiX RT reset 导致的灯光状态异常。
+- **P1 后续（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [P1 标定](p1-calibration/README_zh.md)。
 
 ## 快速开始
 

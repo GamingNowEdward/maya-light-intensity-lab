@@ -181,10 +181,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", default="pilot",
                         choices=("pilot", "calibration", "validation", "probe_redshift_default",
-                                 "calibration_redshift_normalized", "real_size"))
+                                 "calibration_redshift_normalized", "real_size", "custom"))
+    parser.add_argument("--cases-json", default=None,
+                        help="case list JSON used with --phase custom")
     parser.add_argument("--redshift-normalize", choices=("true", "false"), default="false",
                         help="RedshiftPhysicalLight.normalize for the built scene (default false = fresh node default)")
-    parser.add_argument("--scene-profile", choices=("auto", "lab", "real_cm"), default="auto",
+    parser.add_argument("--arnold-normalize", choices=("true", "false"), default="true",
+                        help="Arnold aiAreaLight.normalize for the built scene (default true)")
+    parser.add_argument("--redshift-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
+                        help="RedshiftPhysicalLight.unitsType for the built scene")
+    parser.add_argument("--vray-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
+                        help="VRayLightRectShape.units for the built scene")
+    parser.add_argument("--scene-profile", choices=("auto", "lab", "real_cm", "geometry"), default="auto",
                         help="auto: real_cm for phase real_size, lab otherwise")
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--renderers", default=",".join(RENDERERS),
@@ -230,7 +238,16 @@ def main(argv=None):
 
     started_utc = now_utc()
     overall = time.perf_counter()
-    cases = cases_for_phase(args.phase)
+    if args.phase == "custom":
+        if not args.cases_json:
+            parser.error("--cases-json is required with --phase custom")
+        cases = read_json(os.path.abspath(args.cases_json))
+        if not isinstance(cases, list) or not cases:
+            parser.error("--cases-json must contain a non-empty case list")
+    else:
+        if args.cases_json:
+            parser.error("--cases-json is only supported with --phase custom")
+        cases = cases_for_phase(args.phase)
     write_json(os.path.join(run_dir, "cases.json"), cases)
     subdirs = ("input", "scenes", "renders", "json", "logs", "pfm", "app_build", "app_render",
                "tmp_build", "tmp_render", "tmp_extract")
@@ -252,6 +269,10 @@ def main(argv=None):
         "started_utc": started_utc,
         "resolution": [args.width, args.height],
         "redshift_normalize": args.redshift_normalize == "true",
+        "arnold_normalize": args.arnold_normalize == "true",
+        "redshift_units": args.redshift_units,
+        "vray_units": args.vray_units,
+        "scene_profile": args.scene_profile,
         "app_dirs": {"build": app_build, "render": app_render},
         "processes": {},
         "renderers": {},
@@ -273,6 +294,9 @@ def main(argv=None):
                 "--scene-out", scene_path, "--report-out", build_report_path,
                 "--width", str(args.width), "--height", str(args.height),
                 "--redshift-normalize", args.redshift_normalize,
+                "--arnold-normalize", args.arnold_normalize,
+                "--redshift-units", str(args.redshift_units),
+                "--vray-units", str(args.vray_units),
                 "--scene-profile", scene_profile,
             ]
             log("build %s" % renderer)

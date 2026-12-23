@@ -1,0 +1,226 @@
+"""Checks for the P1 area-mode and dome calibration curated data."""
+
+import json
+import math
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+AREA_PATH = os.path.join(ROOT, "data", "p1_area_modes.json")
+DOME_PATH = os.path.join(ROOT, "data", "p1_dome_calibration.json")
+GEOMETRY_PATH = os.path.join(ROOT, "data", "p1_geometry.json")
+
+
+def iter_strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from iter_strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from iter_strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+class P1AreaModesDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(AREA_PATH, "r", encoding="utf-8") as handle:
+            cls.doc = json.load(handle)
+
+    def test_schema_existing_and_new_constants(self):
+        doc = self.doc
+        self.assertEqual(doc["schema"], "maya_light_lab_p1_area_modes_v1")
+        existing = doc["baseline"]["existing_constants"]
+        self.assertAlmostEqual(existing["arnold_per_redshift"], 4.000374316520818, places=12)
+        self.assertAlmostEqual(existing["arnold_per_vray"], 4.0069097111599605, places=12)
+        arnold = doc["modes"]["arnold_unnorm"]["recommended_profile"]
+        self.assertEqual(arnold["factor"], 4.0)
+        self.assertEqual(arnold["power"], 1)
+        v1 = doc["modes"]["vray_u1"]["recommended_profile"]
+        self.assertEqual(v1["power"], 0)
+        self.assertAlmostEqual(v1["factor"], 6.377634195707588, places=10)
+        v2 = doc["modes"]["vray_u2"]["recommended_profile"]
+        self.assertEqual(v2["power"], 1)
+        self.assertAlmostEqual(v2["factor"], 0.008014286109283243, places=13)
+        v3 = doc["modes"]["vray_u3"]["recommended_profile"]
+        self.assertEqual(v3["power"], 0)
+        self.assertAlmostEqual(v3["factor"], 4355.871291817964, places=9)
+        v4 = doc["modes"]["vray_u4"]["recommended_profile"]
+        self.assertEqual(v4["power"], 1)
+        self.assertAlmostEqual(v4["factor"], 5.473848845179782, places=9)
+
+    def test_fit_and_real_size_tolerances(self):
+        doc = self.doc
+        for name, info in doc["modes"].items():
+            with self.subTest(mode=name):
+                lab = info["lab"]
+                free = lab["free_law"]
+                self.assertAlmostEqual(free["intensity_exponent"], 1.0, delta=5e-4)
+                self.assertLess(free["max_abs_rel_residual"], 0.0005)
+                self.assertLess(lab["through_origin"]["max_abs_rel_error"], 0.0005)
+                real = info["real_size"]
+                fit = real["log_log_fit"]
+                self.assertLess(fit["max_abs_relative_error_pct_vs_lab_k_rounded_power"], 0.25)
+                self.assertAlmostEqual(fit["area_exponent"],
+                                       0.0 if fit["rounded_power"] == 0 else 1.0,
+                                       delta=0.002)
+                self.assertEqual(fit["max_abs_log_residual"] < 0.0005, True)
+
+    def test_no_absolute_paths_in_curated_data(self):
+        for value in iter_strings(self.doc):
+            self.assertNotIn("C:/", value)
+            self.assertNotIn("C:\\", value)
+            self.assertNotIn("Program Files", value)
+
+
+class CompareRgbRegressionTests(unittest.TestCase):
+    def test_nonzero_mean_pearson_uses_pixel_count_and_channel_metrics_stay_correct(self):
+        scripts_dir = os.path.join(ROOT, "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from analyze_dome_calibration import _compare_rgb
+
+        a = [0.10, 0.10, 0.10, 0.20, 0.20, 0.20,
+             0.30, 0.30, 0.30, 0.40, 0.40, 0.40]
+        b = [0.15, 0.15, 0.15, 0.18, 0.18, 0.18,
+             0.36, 0.36, 0.36, 0.41, 0.41, 0.41]
+        pixels = len(a) // 3
+
+        def luma(values):
+            return [0.2126 * values[i] + 0.7152 * values[i + 1] + 0.0722 * values[i + 2]
+                    for i in range(0, len(values), 3)]
+
+        def pearson(xs, ys):
+            mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+            cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+            vx = sum((x - mx) ** 2 for x in xs)
+            vy = sum((y - my) ** 2 for y in ys)
+            return cov / math.sqrt(vx * vy)
+
+        la, lb = luma(a), luma(b)
+        expected_luma = pearson(la, lb)
+        expected_log = pearson([math.log(x) for x in la], [math.log(y) for y in lb])
+        result = _compare_rgb(a, b)
+        self.assertEqual(result["pixel_count"], pixels)
+        self.assertAlmostEqual(result["luma_pearson"], expected_luma, places=12)
+        self.assertAlmostEqual(result["log_luma_pearson"], expected_log, places=12)
+
+        channels = len(a)
+        mean_abs = sum(abs(x - y) for x, y in zip(a, b)) / channels
+        l1_rel = sum(abs(x - y) for x, y in zip(a, b)) / sum(abs(y) for y in b)
+        self.assertAlmostEqual(result["mean_abs_diff"], mean_abs, places=12)
+        self.assertAlmostEqual(result["max_abs_diff"], 0.06, places=12)
+        self.assertAlmostEqual(result["l1_relative_to_reference"], l1_rel, places=12)
+
+        # The old code divided the pixel-luma sum by the 3*pixel RGB count,
+        # which produced a different correlation on nonzero-mean images.
+        wrong_la = luma(a)
+        wrong_lb = luma(b)
+        wrong_ma, wrong_mb = sum(wrong_la) / channels, sum(wrong_lb) / channels
+        wrong_cov = sum((x - wrong_ma) * (y - wrong_mb)
+                        for x, y in zip(wrong_la, wrong_lb))
+        wrong_va = sum((x - wrong_ma) ** 2 for x in wrong_la)
+        wrong_vb = sum((y - wrong_mb) ** 2 for y in wrong_lb)
+        wrong_pearson = wrong_cov / math.sqrt(wrong_va * wrong_vb)
+        self.assertGreater(abs(result["luma_pearson"] - wrong_pearson), 1e-3)
+
+        # Identical nonzero-mean images have correlation 1.0 in both domains.
+        identical = _compare_rgb(a, a)
+        self.assertAlmostEqual(identical["luma_pearson"], 1.0, places=12)
+        self.assertAlmostEqual(identical["log_luma_pearson"], 1.0, places=12)
+
+
+class P1DomeDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(DOME_PATH, "r", encoding="utf-8") as handle:
+            cls.doc = json.load(handle)
+
+    def test_schema_asset_and_color_space(self):
+        doc = self.doc
+        self.assertEqual(doc["schema"], "maya_light_lab_p1_dome_calibration_v1")
+        asset = doc["scope"]["hdr_asset"]
+        self.assertEqual(asset["basename"], "brown_photostudio_07_8k_adj.hdr")
+        self.assertEqual(asset["size_bytes"], 100876871)
+        self.assertEqual(len(asset["sha256"]), 64)
+        self.assertEqual(doc["scope"]["hdr_color_space"], "Linear Rec.709 (sRGB)")
+
+    def test_illumination_ratios_and_mode_coverage(self):
+        doc = self.doc
+        illum = doc["illumination"]
+        for material in ("white", "color", "hdri"):
+            for renderer in ("arnold", "redshift", "vray"):
+                modes = illum["ratios"][material][renderer]
+                if renderer in ("arnold", "redshift"):
+                    self.assertEqual(set(modes), {"normalize=true", "normalize=false"})
+                else:
+                    self.assertEqual(set(modes), {"default"})
+                for mode, ratio in modes.items():
+                    self.assertLess(abs(ratio["relative_to_arnold_default"] - 1.0), 0.01,
+                                    (material, renderer, mode))
+        # Redshift HDRI uses the Shader mapSource and ignores exposure0; its
+        # fit must therefore use intensity only and still match Arnold.
+        redshifts = illum["fits"]["hdri"]["redshift"]
+        for mode, fit in redshifts.items():
+            self.assertFalse(fit["exposure_applies"], mode)
+            self.assertEqual(fit["sample_count"], 4)
+
+    def test_redshift_exposure_mode_probe(self):
+        probe = self.doc["redshift_exposure_mode_probe"]
+        self.assertAlmostEqual(probe["shader"]["ratio_pos_over_neg"], 1.0, delta=0.01)
+        self.assertTrue(probe["shader"]["shader_ignores_exposure0"])
+        self.assertFalse(probe["shader"]["resolved_exposure_applies"])
+        self.assertAlmostEqual(probe["texture"]["ratio_pos_over_neg"], 4.0, delta=0.05)
+        self.assertTrue(probe["texture"]["resolved_exposure_applies"])
+
+    def test_orientation_alignment_and_rotation(self):
+        orientation = self.doc["orientation"]
+        comps = orientation["against_vray_reference"]
+        for yaw in ("yaw_0", "yaw_30"):
+            for renderer in ("arnold", "redshift"):
+                metrics = comps[yaw][renderer]
+                self.assertEqual(metrics["pixel_count"], 65536, (yaw, renderer))
+                self.assertGreater(metrics["luma_pearson"], 0.99, (yaw, renderer))
+                self.assertLess(metrics["l1_relative_to_reference"], 0.05, (yaw, renderer))
+        # Rotating the dome by 30 degrees must materially change the image.
+        for renderer, metrics in orientation["rotation_change_last_vs_first"].items():
+            self.assertLess(metrics["luma_pearson"], 0.8, renderer)
+
+    def test_no_absolute_paths_in_curated_data(self):
+        for value in iter_strings(self.doc):
+            self.assertNotIn("C:/", value)
+            self.assertNotIn("C:\\", value)
+            self.assertNotIn("Program Files", value)
+
+
+@unittest.skipUnless(os.path.isfile(GEOMETRY_PATH), "geometry curated data not generated yet")
+class P1GeometryDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(GEOMETRY_PATH, "r", encoding="utf-8") as handle:
+            cls.doc = json.load(handle)
+
+    def test_schema_and_mode_coverage(self):
+        doc = self.doc
+        self.assertEqual(doc["schema"], "maya_light_lab_p1_geometry_v1")
+        self.assertIn("arnold_norm_true", doc["modes"])
+        for name in ("arnold_norm_false", "redshift_default", "redshift_norm_true",
+                     "vray_units0", "vray_units1", "vray_units2", "vray_units3", "vray_units4"):
+            self.assertIn(name, doc["modes"])
+        self.assertEqual(doc["scene"]["axes"]["distance_cm"], [4.0, 8.0, 16.0])
+        self.assertEqual(doc["scene"]["axes"]["area_cm2"], [1.0, 4.0, 16.0])
+        self.assertEqual(doc["scene"]["axes"]["incidence_angle_deg"], [0.0, 30.0, 60.0, 75.0])
+
+    def test_no_absolute_paths(self):
+        for value in iter_strings(self.doc):
+            self.assertNotIn("C:/", value)
+            self.assertNotIn("C:\\", value)
+
+
+if __name__ == "__main__":
+    unittest.main()

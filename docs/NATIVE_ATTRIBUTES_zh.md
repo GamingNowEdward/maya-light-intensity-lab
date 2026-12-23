@@ -85,6 +85,10 @@
 
 实验写入：`units=0`, `shapeType=0`（Rectangle）, `colorMode=0`, `uSize=1`, `vSize=1`, `invisible=True`, `decayRate=2`, `noDecay=False`, `useRectTex=False`, `enabled=True`, `shadows=True`, `color=(1,1,1)`；逐帧动画 `intensityMult`。
 
-V-Ray 的 `units=0` 是默认 “Default (image)” 模式，实测更接近“固定辐亮度”语义：把灯变换放大到 2×（面积 4×）时亮度约变为 `3.5175×`，缩小到 0.5×（面积 0.25×）时约 `0.2589×`，与 Redshift 默认 `normalize=False` 的 `3.5181× / 0.25895×` 几乎一致。它没有 Arnold/Redshift 那样的 `normalize` 属性。`units=1..4`（lm/luminance/W/radiance）不在本次实验范围。
+V-Ray 的 `units=0` 是默认 “Default (image)” 模式，实测更接近“固定辐亮度”语义：把灯变换放大到 2×（面积 4×）时亮度约变为 `3.5175×`，缩小到 0.5×（面积 0.25×）时约 `0.2589×`，与 Redshift 默认 `normalize=False` 的 `3.5181× / 0.25895×` 几乎一致。它没有 Arnold/Redshift 那样的 `normalize` 属性。
+
+P1（2026-12-23）补测了 `units=1..4`（`Lumens / lm/m/m/sr / Watts / w/m/m/sr`）：均为强度线性（自由指数 `1±1×10⁻⁴`），`units=1/3` 为 `p=0` 面积不敏感（相对 Arnold `k=6.377634195707588 / 4355.871291817964`，尺寸探针呈归一化族几何响应），`units=2/4` 为 `p=1` 面积敏感（`k=0.008014286109283243 / 5.473848845179782`）；real_cm 5×5 cm 最大误差 `0.156%–0.157%`。详见 `data/p1_area_modes.json` 与 [P1 标定](p1-calibration/README_zh.md)。
+
+Redshift Dome 追加实测（P1）：`mapSource=Shader` 时 `exposure0` 不影响发光（静态 `intensity=1, exposure0=±1` 均 `0.2164143`），`mapSource=Texture` 时生效（`0.1082326 → 0.4329289`，4×）；常量颜色也应用 `exposure0`。`RedshiftDomeLight.normalize` true/false 在常量与 HDRI 亮度上差异 ≤0.002%。
 
 真实尺寸验证（矩形灯 6.25–400 cm²、长宽比 1:1/4:1/1:4，`data/real_size_validation.json`）确认 V-Ray `units=0` 的亮度同样按面积缩放，`V-Ray/Arnold` 比值与 `4.006909711 × area_cm2` 最大误差 0.150%（面积指数 1.00009）；`VRayLightRectShape` 的 `uSize/vSize` 保持 1，面积由 transform `scaleX × scaleY`（cm²）给出。在 lookDev 场景 `50×50 cm` 灯测试（`area_cm2=2500`）中 V-Ray 与 Arnold/Redshift 亮度离散度 0.200%。

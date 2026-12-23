@@ -67,6 +67,13 @@
 - `lookdev_scene_test`：给定 lookDev 场景派生副本测试的源场景路径、状态、耗时与各阶段进程/水印命中记录。
 - 运行目录/场景/EXR 路径均为相对项目根的路径；仅插件安装文件（`Program Files` 下的插件 `.mll`）作为环境记录保留本机绝对路径。
 
+### P1 新增精炼数据（2026-12-23）
+
+- `p1_dome_calibration.json` / `p1_dome_measurements.csv`：Dome 白/彩色常量、指定 8k HDRI、方向背景 yaw 0°/30°、Redshift Shader/Texture 曝光探针；含资产文件名、大小、SHA-256、分辨率/通道/格式（不记录本地路径）。case 为 `dome_illumination_cases.json`、`dome_orientation_cases.json`。
+- `p1_area_modes.json` / `p1_area_modes_real_size.csv`：Arnold `normalize=false` 与 V-Ray `units=1..4` 的 lab 标定、尺寸探针、real_cm 8 形状与新 `k`/`p`；既有常数在 `baseline.existing_constants` 保留并核对未变。
+- `p1_geometry.json` / `p1_geometry_measurements.csv`：9 个面积模式在合成 40×40 cm 灰卡上的面积（1/4/16 cm²）、距离（4/8/16 cm）、入射角（0/30/60/75°）扫描与逐条件比值。
+- 原始 run 在忽略的 `outputs/p1_dome_illumination_256/`、`outputs/p1_dome_orientation_256/`、`outputs/p1_dome_probe_rs/`、`outputs/p1_area_modes/`、`outputs/p1_geometry/`；HDRI 资产不提交，公开摘要只记录文件名、大小、SHA-256、分辨率/通道/色彩空间。
+
 ## 3. 重新生成
 
 ```powershell
@@ -81,3 +88,18 @@ python scripts/build_curated_data.py --calibration-run outputs/calibration_prima
 ```
 
 注意：`generate_validation_cases.py` 会用当时的 `data/mapping.json` 重写 `data/validation_cases.json`；已提交的验证 case 是用当前已发布主常数生成的固定集合。若只重跑验证而不改变常数，直接执行 validation run 与 `build_curated_data.py` 即可。`build_curated_data.py` 的默认 run 路径分别为 `outputs/calibration_primary`、`outputs/validation_primary`、`outputs/calibration_redshift_normalized`、`outputs/real_size_primary`、`outputs/lookdev_scene_test_final`。真实尺寸汇总 `real_size_validation.json` / `real_size_measurements.csv` 由 `analyze_real_size.py` 写出，lookDev 测试汇总由 `run_lookdev_test.py` 写出。
+
+P1（2026-12-23）新增实验脚本与精炼数据（命令详见 [P1 标定](p1-calibration/README_zh.md)）：
+
+```powershell
+python scripts/generate_dome_cases.py
+python scripts/run_dome_experiment.py --cases data/dome_illumination_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_illumination_256 --width 256 --height 256 --overwrite
+python scripts/run_dome_experiment.py --cases data/dome_orientation_cases.json --hdr <path-to-hdr> --out-dir outputs/p1_dome_orientation_256 --width 256 --height 256 --overwrite
+python scripts/analyze_dome_calibration.py --illumination-run outputs/p1_dome_illumination_256 --orientation-run outputs/p1_dome_orientation_256 --out-dir data
+python scripts/generate_p1_area_cases.py
+python scripts/analyze_p1_area_modes.py
+python scripts/generate_p1_geometry_cases.py
+python scripts/analyze_p1_geometry.py
+```
+
+`run_experiment.py` 在 P1 扩展支持 `--phase custom --cases-json`、`--arnold-normalize true/false`、`--redshift-units 0..4`、`--vray-units 0..4` 和 `--scene-profile geometry`；HDRI 路径一律通过 `--hdr`/`<path-to-hdr>` 传入，不在脚本或数据中硬编码本机路径。原始输出仍只写入忽略的 `outputs/`。

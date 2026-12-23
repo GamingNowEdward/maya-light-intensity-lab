@@ -106,13 +106,13 @@
 - 常数适用条件：同款面光节点、Arnold `normalize=True`、Redshift `normalize=False, unitsType=0`（主）/ `normalize=True`（次要变体）、V-Ray `units=0` 矩形灯、纯漫反射中性接收面、仅直接光、原始线性输出，且 Redshift 输出处于非饱和区（亮度 < ~21.1）。1×1 参考常数即 `area_cm2=1`；矩形灯面积项 `area_cm2 = width_cm × height_cm` 已由 6.25–400 cm²（8 形状）与 lookDev 三盏 50×50 cm 灯（`area_cm2=2500`）验证。面积远大于 400 cm² 的受控单灯扫描、非矩形形状、极端距离/视角未系统覆盖。
 - 超出此范围的解释见 `docs/FINDINGS_zh.md` 的“限制与未覆盖”。实景场景的补充验证属于后续研究，方法控制见 §8，结果与边界见 [FINDINGS_zh.md](FINDINGS_zh.md) §9；它不修改 §1–§7 的标定口径与常数。
 
-## 8. 实景场景验证方法（`mayama` 副本，后续研究）
+## 8. 实景场景验证方法（`light_conversion_reference.ma` 副本，后续研究）
 
 本节记录同步自外部 `lightConvert` 项目的渲染验证研究（原始记录日期 2026-12-22）的实景 QA 方法控制；不参与本仓主标定/验证拟合，也不修改 §1–§7 的常数、数据或代码。完整表格、图表与原始记录索引见 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)，精炼数据见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)，结论与边界见 [FINDINGS_zh.md](FINDINGS_zh.md) §9。
 
 ### 8.1 场景、转换核对与材质控制
 
-- 场景与版本：Maya 2024（隔离进程、`executeScriptNodes=False`）；Arnold 7.4.5.2 / MtoA 5.5.6.2，Redshift 2027.1.0（`redshift-core 2026.12`，GPU RTX 5080），V-Ray for Maya 7.40.02（core 7.40.01，CPU 24 线程）。只读打开 `mayama.ma` 并在副本上工作（原文件 SHA-256 未变；第 1 帧、`CAM_render` 50 mm、`filmFit=1`、960×540 与 320×180 初筛、16:9）；三套重叠几何组每次只显示一套，无贴图/环境灯/HDRI。
+- 场景与版本：Maya 2024（隔离进程、`executeScriptNodes=False`）；Arnold 7.4.5.2 / MtoA 5.5.6.2，Redshift 2027.1.0（`redshift-core 2026.12`，GPU RTX 5080），V-Ray for Maya 7.40.02（core 7.40.01，CPU 24 线程）。只读打开 `light_conversion_reference.ma` 并在副本上工作（原文件 SHA-256 未变；第 1 帧、`CAM_render` 50 mm、`filmFit=1`、960×540 与 320×180 初筛、16:9）；三套重叠几何组每次只显示一套，无贴图/环境灯/HDRI。
 - 真实转换核对：使用真实 `LightConverter` 转换三盏 Arnold 面光 Key/Fill/Rim（面积 12.96 / 17.64 / 3.24 cm²；Arnold `normalize=True`、Redshift 显式 `normalize=True` 变体、V-Ray `units=0` 含面积项），核对 3/3 converted、0 `WARN`/`ERROR`、命名/父子关系、`:defaultLightSet`、`lightList1` 与 Hypershade 注册、关键参数与矩阵回读；原灯与材质分配未被改动。按本仓面积模型 `S = J × k × A^p`、`J_target = S / (k_target × A_target^p_target)` 核对目标参数：Arnold `normalize=true`（k=1, p=0）、Redshift `unitsType=0, normalize=true`（k=1.000093578058513, p=0）、V-Ray `units=0`（k=4.0069097111599605, p=1）；Redshift Exposure 约低 0.000135 EV（约 −0.0094% 强度），V-Ray 回读误差 <3×10⁻⁸（记录为标定输入差异，不是新标定）。
 - 材质分层：主对照为 Maya `lambert1`（`color=(0.5,0.5,0.5)`、`diffuse=1.0`，无反射/高光，三引擎直接渲染未经 `materialConvert`）；`qa_rs` 原 PBR 为参数对应的 `aiOpenPBRSurface`/`RedshiftOpenPBRMaterial`；`qa_vray` 原材质经 `materialConvert` 转为 `VRayMtl`（不与 Arnold/Redshift 作等值比较）；`qa_vray_precision` 另换纯漫反射 `VRayMtl`（`color=0.5`、`diffuseColorAmount=1.0`、`reflectionColor=0`、关闭反射/折射追踪）排除材质因素。Lambert 结论不外推到 PBR。
 
@@ -137,3 +137,9 @@
 ### 8.5 证据与范围
 
 实景验证的完整数值、全图/区域/像素指标、GI 0/1/4 与遮挡/几何对照结果及未测项见 [FINDINGS_zh.md](FINDINGS_zh.md) §9 与 [实景验证说明（中文）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)；精炼数据见 [`data/real_scene_validation.json`](../data/real_scene_validation.json)。该研究只限定实景多灯/GI 下的精度边界，不修改本仓标定常数与代码。
+
+### 8.6 P1 补充实验方法（2026-12-23）
+
+- **Dome**：256×256 lab 灰卡（albedo 0.5、正交、GI 关、直接光）；白色/彩色常量与指定 8k HDRI 分开构建场景；每个渲染器的 Maya `file` 节点统一 `Linear Rec.709 (sRGB)`、`colorManagementEnabled=true`、OCIO `ACEScg`，HDRI Dome Transform 按 `yaw_degrees` 基准对齐。Arnold/Redshift 用 4 帧 `intensity×exposure` 网格并分别测试 `normalize` true/false；V-Ray 用 4 个 `intensityMult`。过原点与自由幂律拟合按渲染器/模式/材质分组；HDRI 的 Redshift Shader 模式另以静态 `exposure0=±1` 探针确认曝光是否生效。方向用 256×256 背景透视相机（焦距 8mm）在世界 yaw 0°/30° 与 V-Ray 参考逐像素比较（Pearson 相关、平均/最大绝对通道差、L1 相对差、同引擎旋转前后相关）。
+- **Area**：lab 1×1 参考网格（Arnold `normalize=false` 9+2 帧；V-Ray units 1..4 各 4+2 帧）拟合 `g`/线性；
+  real_cm 8 形状（16 帧 Arnold/每 V-Ray mode 8 帧）与既有 `real_size_primary` Arnold 基线比较得到面积指数和最大误差。几何：40×40 cm 灰卡、3 cm 正交视图、256×256，按模型调节原生参数保持 `S_ref=48`，每 mode 8 帧（参考 2×2 cm、8 cm、0°；距离 4/16 cm；面积 side 1/4 cm；入射 30/60/75°）。结果与完整边界见 [P1 标定](p1-calibration/README_zh.md)。

@@ -31,8 +31,15 @@ def parse_args():
     parser.add_argument("--height", type=int, default=256)
     parser.add_argument("--redshift-normalize", choices=("true", "false"), default="true",
                         help="RedshiftPhysicalLight.normalize value (fresh node default is false)")
-    parser.add_argument("--scene-profile", choices=("lab", "real_cm"), default="lab",
-                        help="lab: 1x1 reference light at 5.3 units; real_cm: 10x10 cm card, light at ~34 cm")
+    parser.add_argument("--arnold-normalize", choices=("true", "false"), default="true",
+                        help="Arnold aiAreaLight normalize value (fresh node default is true)")
+    parser.add_argument("--redshift-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
+                        help="RedshiftPhysicalLight.unitsType value (default 0 = Image)")
+    parser.add_argument("--vray-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
+                        help="VRayLightRectShape.units value (default 0 = default/image)")
+    parser.add_argument("--scene-profile", choices=("lab", "real_cm", "geometry"), default="lab",
+                        help="lab: 1x1 reference light at 5.3 units; real_cm: 10x10 cm card, light at ~34 cm; "
+                             "geometry: 40x40 cm card, narrow ortho view, case-driven light position/size")
     return parser.parse_args()
 
 
@@ -186,7 +193,7 @@ def load_renderer_plugin(cmds, renderer):
 
 
 def create_receiver(cmds, renderer, profile="lab"):
-    plane_size = 4.0 if profile == "lab" else 10.0
+    plane_size = {"lab": 4.0, "real_cm": 10.0, "geometry": 40.0}[profile]
     receiver = cmds.polyPlane(
         name="receiver", width=plane_size, height=plane_size, axis=(0.0, 0.0, 1.0),
         sx=1, sy=1, ch=False)[0]
@@ -256,9 +263,12 @@ def create_camera(cmds, width, height, profile="lab"):
     if profile == "lab":
         cam_pos = (0.0, 0.0, 6.0)
         ortho_width = 1.6
-    else:
+    elif profile == "real_cm":
         cam_pos = (0.0, 0.0, 35.0)
         ortho_width = 10.0
+    else:
+        cam_pos = (0.0, 0.0, 35.0)
+        ortho_width = 3.0
     cmds.xform(cam_transform, worldSpace=True, translation=cam_pos,
                rotation=(0.0, 0.0, 0.0))
     cmds.setAttr(cam_shape + ".orthographic", True)
@@ -281,9 +291,12 @@ def create_light(cmds, renderer, profile="lab"):
     """Create the area light and return (transform, shape, fresh native info)."""
     if profile == "lab":
         position = (-2.8, 2.8, 3.5)  # well outside the ortho camera frustum
-    else:
+    elif profile == "real_cm":
         # Realistic cm setup: 10x10 cm card, light ~34.4 cm away at (-16,12,28).
         position = (-16.0, 12.0, 28.0)
+    else:
+        # Geometry profile: 40x40 cm card, 3 cm ortho view, case-driven light.
+        position = (0.0, 0.0, 8.0)
     if renderer == "arnold":
         result = cmds.shadingNode("aiAreaLight", asLight=True, name="areaLightShape")
         shapes = cmds.listRelatives(result, shapes=True, fullPath=True) or [result]
@@ -351,13 +364,15 @@ def create_light(cmds, renderer, profile="lab"):
     return transform, shape, fresh
 
 
-def configure_light(cmds, renderer, transform, shape, redshift_normalize=True):
+def configure_light(cmds, renderer, transform, shape, redshift_normalize=True,
+                    arnold_normalize=True, redshift_units=0, vray_units=0):
     """Static (non-animated) light setup. Returns readback of configured values."""
     if renderer == "arnold":
+        normalize_value = bool(arnold_normalize)
         settings = {
             "color": (1.0, 1.0, 1.0),
-            "normalize": True,
-            "aiNormalize": True,
+            "normalize": normalize_value,
+            "aiNormalize": normalize_value,
             "aiSamples": 4,
             "aiSpread": 1.0,
             "decayRate": 2.0,
@@ -368,15 +383,16 @@ def configure_light(cmds, renderer, transform, shape, redshift_normalize=True):
         }
         for attr, value in settings.items():
             set_optional(cmds, shape, attr, value)
-        required = {"normalize": True, "color": (1.0, 1.0, 1.0)}
+        required = {"normalize": normalize_value, "color": (1.0, 1.0, 1.0)}
         for attr, expected in required.items():
             set_required(cmds, shape, attr, expected)
         key_attrs = ["color", "normalize", "aiNormalize", "aiSamples", "aiSpread", "decayRate", "aiDiffuse", "aiSpecular"]
     elif renderer == "redshift":
         normalize_value = bool(redshift_normalize)
+        units_value = int(redshift_units)
         settings = {
             "normalize": normalize_value,
-            "unitsType": 0,
+            "unitsType": units_value,
             "areaShape": 0,
             "areaSamples": 16,
             "areaSpread": 1.0,
@@ -393,7 +409,7 @@ def configure_light(cmds, renderer, transform, shape, redshift_normalize=True):
         for attr, value in settings.items():
             set_optional(cmds, shape, attr, value)
         set_required(cmds, shape, "normalize", normalize_value)
-        set_required(cmds, shape, "unitsType", 0)
+        set_required(cmds, shape, "unitsType", units_value)
         set_required(cmds, shape, "areaShape", 0)
         set_required(cmds, shape, "intensity", 100.0)
         set_required(cmds, shape, "exposure", 0.0)
@@ -401,8 +417,9 @@ def configure_light(cmds, renderer, transform, shape, redshift_normalize=True):
                      "areaSamples", "areaSpread", "areaVisibleInRender", "colorMode",
                      "temperature", "decayType", "on"]
     else:
+        units_value = int(vray_units)
         settings = {
-            "units": 0,
+            "units": units_value,
             "shapeType": 0,
             "colorMode": 0,
             "uSize": 1.0,
@@ -421,7 +438,7 @@ def configure_light(cmds, renderer, transform, shape, redshift_normalize=True):
         }
         for attr, value in settings.items():
             set_optional(cmds, shape, attr, value)
-        set_required(cmds, shape, "units", 0)
+        set_required(cmds, shape, "units", units_value)
         set_required(cmds, shape, "uSize", 1.0)
         set_required(cmds, shape, "vSize", 1.0)
         set_required(cmds, shape, "intensityMult", 30.0)
@@ -684,6 +701,16 @@ def animate_cases(cmds, renderer, cases, transform, shape):
         for attr, value in zip(("scaleX", "scaleY", "scaleZ"), (sx, sy, sz)):
             cmds.setAttr("%s.%s" % (transform, attr), value)
             cmds.setKeyframe(transform, attribute=attr, time=frame, value=value)
+        if "light_position" in case:
+            pos = [float(v) for v in case["light_position"]]
+            target = [float(v) for v in case.get("light_target", (0.0, 0.0, 0.0))]
+            rotation = aim_transform(cmds, transform, tuple(pos), tuple(target))
+            for attr, value in zip(("translateX", "translateY", "translateZ"), pos):
+                cmds.setAttr("%s.%s" % (transform, attr), value)
+                cmds.setKeyframe(transform, attribute=attr, time=frame, value=value)
+            for attr, value in zip(("rotateX", "rotateY", "rotateZ"), rotation):
+                cmds.setAttr("%s.%s" % (transform, attr), float(value))
+                cmds.setKeyframe(transform, attribute=attr, time=frame, value=float(value))
         if renderer == "arnold":
             cmds.setAttr(shape + ".intensity", float(case["intensity"]))
             cmds.setKeyframe(shape, attribute="intensity", time=frame, value=float(case["intensity"]))
@@ -730,6 +757,14 @@ def animate_cases(cmds, renderer, cases, transform, shape):
             actual = rec["readback"]["intensity"]
             if abs(float(rec["readback"]["exposure"]) - float(case.get("exposure", 0.0))) > 1e-6:
                 raise RuntimeError("Redshift exposure keyframe readback mismatch at frame %d" % frame)
+        if "light_position" in case:
+            rec["readback"]["translation"] = [get_attr(cmds, transform + "." + a) for a in ("translateX", "translateY", "translateZ")]
+            rec["readback"]["rotation"] = [get_attr(cmds, transform + "." + a) for a in ("rotateX", "rotateY", "rotateZ")]
+            want = [float(v) for v in case["light_position"]]
+            got = rec["readback"]["translation"]
+            if any(abs(float(g) - w) > 1e-5 * max(1.0, abs(w)) for g, w in zip(got, want)):
+                raise RuntimeError("light position readback mismatch at frame %d: got=%r want=%r" % (
+                    frame, got, want))
         if abs(float(actual) - expected) > 1e-6 * max(1.0, abs(expected)):
             raise RuntimeError("intensity keyframe readback mismatch at frame %d: %r" % (frame, rec["readback"]))
         if renderer in ("arnold", "redshift"):
@@ -782,10 +817,16 @@ def main():
         transform, shape, light_fresh = create_light(cmds, renderer, profile=args.scene_profile)
         report["light"] = {"fresh": light_fresh, "transform": transform, "shape": shape}
         report["options"] = {"redshift_normalize": args.redshift_normalize == "true",
+                             "arnold_normalize": args.arnold_normalize == "true",
+                             "redshift_units": args.redshift_units,
+                             "vray_units": args.vray_units,
                              "scene_profile": args.scene_profile}
         report["light"]["configured"] = configure_light(
             cmds, renderer, transform, shape,
-            redshift_normalize=(args.redshift_normalize == "true"))
+            redshift_normalize=(args.redshift_normalize == "true"),
+            arnold_normalize=(args.arnold_normalize == "true"),
+            redshift_units=args.redshift_units,
+            vray_units=args.vray_units)
         if renderer == "arnold":
             report["renderer_settings"] = configure_arnold(cmds, args.width, args.height, len(cases))
         elif renderer == "redshift":
