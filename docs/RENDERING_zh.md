@@ -1,23 +1,26 @@
-# 渲染实验与复现（无头 Maya 2024）
+# 渲染实验与复现（无头 Maya 2024 / 2027）
 
 [English](RENDERING.md)
 
-本实验全程使用 **无头 `mayapy` + 无头批处理 `Render.exe`** 运行，不启动、不读取、不操作用户正在使用的 Maya 前台客户端，也不修改用户已有场景、用户偏好或任何产品仓库。所有中间产物只写入用户指定的实验运行目录。
+本实验全程使用 **无头 `mayapy` + 无头批处理 `Render.exe`** 运行，不启动、不读取、不操作用户正在使用的 Maya 前台客户端，也不修改用户已有场景、用户偏好或任何产品仓库。所有中间产物只写入用户指定的实验运行目录。`--maya-version 2024|2027` 选择目标 Maya 年份（默认 `2024`）。
 
 ## 1. 执行流程
 
 `python scripts/run_experiment.py --phase <pilot|calibration|validation> --out-dir <run-dir>` 依次执行（渲染器校验、场景节点/属性/强度模型和每帧/批渲染策略由 `config/renderers.json`、各渲染器配置及 `light_lab/registry.py` 决定，实际 Maya 操作在 `light_lab/adapters/`；接入新渲染器见 [渲染器配置与接入说明](RENDERERS_zh.md)）：
 
-1. **准备隔离 profile**：在本次 run 目录下建立 `app_build/2024/Maya.env`、`app_render/2024/Maya.env`，复制本机 `~/Documents/maya/2024/Maya.env`（用于提供 Redshift 插件路径等环境变量）；把 `MAYA_APP_DIR`、`TEMP`、`TMP`、`TMPDIR` 指向本次 run 的隔离目录。
+在创建或覆盖任何运行目录前，`scripts/run_experiment.py`、`scripts/run_dome_experiment.py` 与 `scripts/run_lookdev_test.py` 均先完成全部前置检查：参数有效性；目标版本选择与通过 `light_lab/maya_tools.py` 进行的严格按版本 Windows 工具解析（`--maya-version 2024|2027`，默认 `2024`，解析 `Maya<version>` 下的 `mayapy.exe`/`Render.exe`、`~/Documents/maya/<version>/Maya.env` 与 Arnold `maya<version>/bin/oiiotool.exe`，可用显式 `--mayapy`、`--render-exe`、`--maya-env`、`--oiio` 覆盖，不做跨版本回退）；完整 case 列表的读取与校验（安全且按渲染器唯一的 case ID、已在 registry 登记且具备相应能力、数值字段有限）；渲染器选择与 case 匹配；`mayapy`、`Render.exe`、`oiiotool` 与构建脚本存在性（显式提供但缺失的 `Maya.env` 会失败；自动解析但缺失的 `Maya.env` 可容忍且不复制）；在覆盖前在隔离临时 profile 中启动 `mayapy` 校验实际 Maya 版本（要求 `cmds.about(version=True)` 与目标年份一致）；Dome HDRI 存在性与 `oiiotool --info` 检查；以及覆盖策略。HDRI 缺失或不可读，或 `oiiotool --info` 返回非零、超时或执行异常，都会在覆盖任何运行目录前的前置检查中明确失败。默认 `--renderers` 只选择已登记、具备对应 Area/Dome 实验能力且在所选 case 中至少有一个 case 的渲染器；例如 `probe_redshift_default` 与 `calibration_redshift_normalized` 默认仅 `redshift`，Dome case 列表默认仅选取列表内出现的渲染器，而显式选择没有匹配 case 的渲染器会立即失败。`--overwrite` 要求存在 `.light_lab_run` 标记后才删除旧运行目录；它会拒绝非运行目录，也会拒绝 case JSON、HDR 输入（或 lookDev 源场景）位于待删除目录内的情况。任何前置检查失败都不会触碰已有运行产物或哨兵文件。`run_experiment.py --extract-only` 原地读取已有运行目录，绕过渲染前置检查、Maya 版本探测与删除。独立 `light_lab.extract` 与 `--extract-only` 在未指定 `--maya-version` 时均沿用 `<run-dir>/json/render_manifest.json` 记录的 Maya 版本；无版本记录的旧 manifest 默认 2024。显式 `--maya-version` 若与 manifest 记录版本冲突，会在写入任何 PFM 或 `measurements_raw.json` 前失败。在未请求冲突版本时，显式 `--oiio`（`--oiiotool` 别名）仍可覆盖工具路径。新建运行仍保持默认 `--maya-version 2024`。manifest 记录 `maya_version`（目标）、`maya_version_actual`、`maya_api_version_actual`、`tools`（解析路径及 `version-default`/`override` 来源）与带版本的 `app_dirs`；场景构建后还会用构建报告复核目标年份。
+
+1. **准备隔离 profile**：在本次 run 目录下建立 `app_build/<version>/Maya.env`、`app_render/<version>/Maya.env`，复制 `~/Documents/maya/<version>/Maya.env` 或显式 `--maya-env` 文件（用于提供 Redshift 插件路径等环境变量）；把 `MAYA_APP_DIR`、`TEMP`、`TMP`、`TMPDIR` 指向本次 run 的隔离目录。
 2. **构建场景**：对每个渲染器调用
-   `mayapy -B light_lab/maya_build.py --renderer <r> --cases <cases_r.json> --scene-out scenes/<r>.ma --report-out json/build_report_<r>.json`。
-   构建报告包含 Maya/插件/OCIO 版本、灯光节点新建时的原生默认值与枚举、实验写入后的回读、每个关键帧的参数回读、颜色管理与渲染器设置回读。
+   `mayapy -B light_lab/maya_build.py --renderer <r> --cases <cases_r.json> --scene-out scenes/<r>.ma --report-out json/build_report_<r>.json`，
+   其中 `mayapy` 为解析出的目标版本解释器。
+   构建报告包含 Maya/插件/OCIO 版本、灯光节点新建时的原生默认值与枚举、实验写入后的回读、每个关键帧的参数回读、颜色管理与渲染器设置回读；其 `environment.maya_version` 必须与目标年份一致。
 3. **无头批渲染**：在确认没有其它 `Render.exe`/`mayabatch.exe` 在运行后调用
    `Render.exe -r <r> -cam <camShape> -s 1 -e <N> -im renders/<r>/raw scenes/<r>.ma`。
    Maya 动画帧输出为 `raw.0001.exr` … `raw.NNNN.exr`，第 k 帧严格对应第 k 个 case。
    **Redshift 例外**：本机实测 Redshift 2027.1.0 在 11 帧连续批处理到第 9 帧时出现 OptiX RT reset，随后帧的灯光状态错误；因此 Redshift 逐帧单独启动 `Render.exe -s k -e k`（每帧独立进程、独立日志），输出重命名后仍为 `raw.0001.exr` … `raw.NNNN.exr`。这样也保证每帧不受其它帧的 GPU 缓存状态影响。
 4. **验证日志**：扫描渲染日志中的 watermark / license 失败标记（本次全部为空）；要求返回码为 0 且所有帧 EXR 齐全。
-5. **提取统计**：`light_lab/extract.py` 调用 `oiiotool <frame>.exr -o <frame>.pfm` 转成 32 位浮点 PFM，然后用纯标准库读取并计算全画面、中心三分之一和 5×5 分区的线性亮度统计；写出 `json/measurements_raw.json`。
+5. **提取统计**：`light_lab/extract.py` 按目标版本解析默认 oiiotool（`Arnold/maya<version>/bin/oiiotool.exe`，可用 `--oiio` 覆盖并保留 `--oiiotool` 作为别名；不做跨版本回退）。未指定 `--maya-version` 时沿用运行目录 `json/render_manifest.json` 记录的版本（`maya_version`，缺失时回退 `maya_version_actual`）；无版本记录的旧 manifest 默认 2024。显式 `--maya-version` 若与记录版本冲突，会在写入任何输出前失败。随后调用 `oiiotool <frame>.exr -o <frame>.pfm` 转成 32 位浮点 PFM，用纯标准库读取并计算全画面、中心三分之一和 5×5 分区的线性亮度统计；写出 `json/measurements_raw.json`。直接 CLI 用法：`python -m light_lab.extract --run-dir <run-dir> [--maya-version 2027] [--oiio <oiiotool.exe>]`。
 
 ## 2. 测试场景（三个渲染器完全同一套几何与相机）
 
@@ -96,11 +99,25 @@ python scripts/generate_area_geometry_cases.py --out-dir <area-geometry-case-dir
 python scripts/analyze_area_geometry.py --run-root <area-geometry-run-root> --out-dir data
 ```
 
-`run_experiment.py` 现已支持 `--phase custom --cases-json`、`--arnold-normalize true/false`、`--redshift-units 0..4`、`--vray-units 0..4` 与 `--scene-profile geometry`。上述原始 run 位于用户指定的运行目录（不提交，由 `.gitignore` 忽略）；完整结果和方法见 [Dome、面光模式与几何标定](dome-area-calibration/README_zh.md)。
+`run_experiment.py` 现已支持 `--phase custom --cases-json`、`--arnold-normalize true/false`、`--redshift-units 0..4`、`--vray-units 0..4` 与 `--scene-profile geometry`。默认渲染器选择跟随实际 phase 的 case：`probe_redshift_default` 与 `calibration_redshift_normalized` 默认仅 `redshift`（次要对照命令中的显式 `--renderers redshift` 等价），混合 phase 默认选取其 case 列表中出现的 Area 实验渲染器。上述原始 run 位于用户指定的运行目录（不提交，由 `.gitignore` 忽略）；完整结果和方法见 [Dome、面光模式与几何标定](dome-area-calibration/README_zh.md)。
+
+所有无头运行器默认仍为 Maya 2024；可用 `--maya-version` 选择 Maya 2027，或用显式参数覆盖单个工具：
+
+```powershell
+# 目标 Maya 2027，使用按版本解析的工具（不做跨版本回退）
+python scripts/run_experiment.py --phase pilot --renderers arnold --maya-version 2027 --out-dir <maya2027-run-dir> --overwrite
+# 可选显式工具覆盖（各运行器通用）
+python scripts/run_experiment.py --phase custom --cases-json <cases.json> --renderers arnold --maya-version 2027 --mayapy <mayapy.exe> --render-exe <Render.exe> --maya-env <Maya.env> --oiio <oiiotool.exe> --out-dir <maya2027-run-dir> --overwrite
+python scripts/run_dome_experiment.py --cases <cases.json> --hdr <path-to-hdr> --maya-version 2027 --out-dir <dome-run-dir> --overwrite
+python scripts/run_lookdev_test.py --source-scene <path-to-lookdev-scene> --run-dir <lookdev-run-dir> --maya-version 2027
+# 省略 --maya-version 时沿用 manifest 版本（无版本旧数据默认 2024）；显式冲突会在写入前失败
+python -m light_lab.extract --run-dir <run-dir> --maya-version 2027 --oiio <oiiotool.exe>
+python scripts/run_experiment.py --phase pilot --extract-only --maya-version 2027 --out-dir <existing-run-dir>
+```
 
 ### lookDev 场景派生测试说明
 
-`scripts/run_lookdev_test.py` 只读打开 `--source-scene` 指定的 `lookDev_v01_1_ARN.mb`，在 `<lookdev-run-dir>/scenes/` 下生成三个派生 `.mb`（不写回源场景）：
+`scripts/run_lookdev_test.py` 只读打开 `--source-scene` 指定的 `lookDev_v01_1_ARN.mb`，在 `<lookdev-run-dir>/scenes/` 下生成三个派生 `.mb`（不写回源场景）。在覆盖带标记的运行目录前，它执行相同的版本/工具前置检查（含 `mayapy` 版本探测），并拒绝覆盖包含源场景的运行目录；其 manifest 记录相同的版本字段，隔离 profile 使用 `app_build/<version>` / `app_render/<version>`。
 
 - 断开 3 盏面光的颜色贴图连接，设为纯白 `(1,1,1)`；删除 dome 灯及缺失的 dome HDR/贴图节点；将 3 个 mesh 的材质统一替换为纯漫反射灰（albedo 0.5，各渲染器原生材质）。
 - 保留原 3 盏面光（`lgt_fill / lgt_key / lgt_rim`）的实际 transform：世界位置、旋转与 `50×50 cm` 缩放（`area_cm2=2500`）。
@@ -108,5 +125,9 @@ python scripts/analyze_area_geometry.py --run-root <area-geometry-run-root> --ou
 - 渲染分辨率 `500×400`，原始 32-bit float 线性 EXR，仅直接光，无降噪/色调映射/钳制；同一相机 `cameraShape1`。比较三渲染器全画面 mean luma 与 5×5 分区均值。
 
 - 用户指定的运行目录已在 `.gitignore` 中忽略；生成结果只写运行目录，`data/` 仅由 `build_curated_data.py` 显式写入。
-- 本机路径（`mayapy.exe`、`Render.exe`、`oiiotool.exe`）在 `scripts/run_experiment.py` 与 `light_lab/extract.py` 顶部定义；它们不存在时脚本直接报错，不会自动查找或安装。
-- 实际测量的运行环境：Maya 2024（API 20240200），Windows 10.0.26300，Arnold 7.4.5.2 / MtoA 5.5.6.2，Redshift 2027.1.0，V-Ray 7（日志 7.40.02 / core 7.40.01）。
+- Windows 安装路径由 `light_lab/maya_tools.py` 按 `--maya-version` 解析（`mayapy.exe`、`Render.exe`、`~/Documents/maya/<version>/Maya.env`、Arnold `maya<version>/bin/oiiotool.exe`），可用显式 `--mayapy`、`--render-exe`、`--maya-env`、`--oiio` 覆盖；`light_lab/extract.py` 使用相同的按版本 oiiotool 解析（`--oiio`，保留旧别名 `--oiiotool`），未指定 `--maya-version` 时沿用 manifest 记录版本（旧数据默认 2024；显式冲突在写入前失败）。工具不会自动搜索或安装，缺失时绝不回退到其它 Maya 版本。实际 Maya 版本在覆盖前通过 `mayapy` 探测，并在构建后由构建报告复核；`Render.exe` 与 `oiiotool.exe` 不做独立版本探测，其默认路径依赖版本选择，显式覆盖路径由用户提供。
+- 实测运行环境（历史数据）：Maya 2024（API 20240200），Windows 10.0.26300，Arnold 7.4.5.2 / MtoA 5.5.6.2，Redshift 2027.1.0，V-Ray 7（日志 7.40.02 / core 7.40.01）。
+
+### Maya 2027 支持与冒烟验证
+
+Area、Dome、lookDev 与提取入口均支持 `--maya-version 2027` 及显式工具覆盖。历史常数与实测记录仍为 Maya 2024 数据，未进行 Maya 2027 重新标定。在本机 Maya 2027（实际版本 `2027`、API `20270300`、MtoA `5.6.4`）与 Arnold `maya2027` oiiotool 上，于全新隔离临时目录（复制 2027 `Maya.env`）完成一帧合成 Area 冒烟（单个 Arnold case，`intensity=100`、`exposure=0`、64×64）：场景构建、`Render.exe` 批渲染与 EXR→PFM 提取全部完成，请求/实际 Maya 均为 `2027`/`2027`，得到 1 条测量，全画面平均亮度 `0.3612221816`，无水印/许可命中，且用户 `Documents/maya/2027/Maya.env` 的 SHA-256 未变。不带 `--maya-version` 的匹配运行（默认 Maya 2024，API `20240200`，MtoA `5.5.6.2`）同样完成，请求/实际为 `2024`/`2024`，平均亮度同为 `0.3612221816`，`Documents/maya/2024/Maya.env` 的 SHA-256 未变。这些冒烟仅覆盖合成 Area/Arnold 路径；Dome 照明/方向、lookDev 派生场景、Redshift 与 V-Ray 未做冒烟。提取版本继承、冲突拒绝与显式 `--oiio` 覆盖已由离线测试套件覆盖。

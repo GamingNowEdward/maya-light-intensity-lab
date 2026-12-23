@@ -31,7 +31,7 @@ This is a standalone research repository. It does not modify the supplied lookDe
 - [Key findings — English (FINDINGS.md)](FINDINGS.md) / [中文 (FINDINGS_zh.md)](FINDINGS_zh.md): conclusions, six-direction formulas, area-aware validation, split rules, limits
 - [Methods — English (METHOD.md)](METHOD.md) / [中文 (METHOD_zh.md)](METHOD_zh.md): hypotheses, fitting, error definition, size probes, real-size/lookDev tests, calibration/validation split
 - [Native light attributes — English (NATIVE_ATTRIBUTES.md)](NATIVE_ATTRIBUTES.md) / [中文 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md): attribute names, defaults, enums and experiment configuration for the three light nodes
-- [Rendering and reproduction — English (RENDERING.md)](RENDERING.md) / [中文 (RENDERING_zh.md)](RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow, scene settings, QC gates, reproduction commands
+- [Rendering and reproduction — English (RENDERING.md)](RENDERING.md) / [中文 (RENDERING_zh.md)](RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow for Maya 2024 (default) or Maya 2027, versioned tool resolution and overrides, extraction version inheritance, Maya version verification, scene settings, QC gates, reproduction commands
 - [Data reference — English (DATA.md)](DATA.md) / [中文 (DATA_zh.md)](DATA_zh.md): `data/` files and fields, raw vs curated data, regeneration
 - [Real-scene validation (bilingual)](real-scene-validation/README.md) / [中文](real-scene-validation/README_zh.md): follow-up validation in read-only copies of `light_conversion_reference.ma` (three lights, Lambert/PBR, GI 0/1/4 bounces, V-Ray occlusion, regional/pixel metrics, geometry controls); curated data `data/real_scene_validation.json`
 - [Dome, area-mode and geometry calibration (bilingual)](dome-area-calibration/README.md) / [中文](dome-area-calibration/README_zh.md): 2026-12-23 dome constants/HDRI/orientation, Arnold `normalize=false`, V-Ray `units=1..4`, and area/distance/incidence applicability; curated data `data/dome_calibration.json`, `data/area_modes.json`, `data/area_geometry.json`
@@ -78,7 +78,7 @@ Replace angle-bracket placeholders with user-chosen directories/files; the selec
 ## Minimal tree
 
 ```text
-light_lab/        offline model/CLI, registry, experiments, dispatch, PFM stats, fitting, headless builders/extractor, Maya adapters
+light_lab/        offline model/CLI, registry, experiments, dispatch, versioned Maya tool resolution, PFM stats, fitting, headless builders/extractor, Maya adapters
 config/           renderer manifest and per-renderer configuration (nodes, attributes, plugins, models, modes, experiments, capabilities)
 scripts/          run_experiment.py, run_lookdev_test.py, analyze_real_size.py, data builders
 data/             curated mapping constants/variants, native defaults, cases, measurements, validation, real-size/lookDev and real-scene validation data, provenance

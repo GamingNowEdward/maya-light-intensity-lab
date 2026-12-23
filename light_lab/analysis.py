@@ -177,7 +177,14 @@ def group_by_renderer(records):
 
 def calibration_report(records, renderers=None):
     """Fit per-renderer law + cross constants from calibration records."""
+    records = list(records)
+    if not records:
+        raise ValueError("calibration_report requires a non-empty measurement list")
     cal = [r for r in records if r.get("role") == "calibration" and float(r.get("light_scale", 1.0)) == 1.0]
+    if not cal:
+        raise ValueError(
+            "calibration_report found no valid calibration records "
+            "(role='calibration' and light_scale=1.0)")
     groups = group_by_renderer(cal)
     if renderers is None:
         registered = registry.renderer_ids("area")
@@ -190,11 +197,18 @@ def calibration_report(records, renderers=None):
     else:
         if isinstance(renderers, str):
             renderers = [item.strip() for item in renderers.split(",") if item.strip()]
-        selected = list(renderers)
+        try:
+            selected = list(renderers)
+        except TypeError as exc:
+            raise ValueError("calibration_report renderers selection must be a string or iterable") from exc
+        if not selected:
+            raise ValueError("calibration_report renderers selection must not be empty")
     out = {"per_renderer": {}, "constants": {}}
     g = {}
     for renderer in selected:
         recs = groups.get(renderer, [])
+        if not recs:
+            raise ValueError("no valid calibration records for %s" % renderer)
         if len(recs) < 3:
             raise ValueError("not enough calibration records for %s" % renderer)
         free = fit_free_law(recs)

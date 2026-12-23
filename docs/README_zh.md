@@ -31,7 +31,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [主要发现 (FINDINGS_zh.md)](FINDINGS_zh.md) / [English](FINDINGS.md)：结论、六方向换算公式、面积验证、两参数拆分规则、边界
 - [实验方法 (METHOD_zh.md)](METHOD_zh.md) / [English](METHOD.md)：假设、拟合、误差口径、尺寸探针、真实尺寸/lookDev 场景测试、标定/验证划分
 - [原生灯光属性 (NATIVE_ATTRIBUTES_zh.md)](NATIVE_ATTRIBUTES_zh.md) / [English](NATIVE_ATTRIBUTES.md)：三个灯光节点的属性名、默认值、枚举与实验配置
-- [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md) / [English](RENDERING.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
+- [渲染与复现 (RENDERING_zh.md)](RENDERING_zh.md) / [English](RENDERING.md)：Maya 2024（默认）/Maya 2027 无头 `mayapy` + `Render.exe` 流程、按版本工具解析与覆盖、提取版本继承、Maya 版本校验、场景设置、质量门禁、复现命令
 - [数据说明 (DATA_zh.md)](DATA_zh.md) / [English](DATA.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
 - [实景验证（中英）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)：`light_conversion_reference.ma` 只读副本后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据 `data/real_scene_validation.json`
 - [Dome、面光模式与几何标定（中英）](dome-area-calibration/README_zh.md) / [English](dome-area-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
@@ -78,7 +78,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ## 最小目录结构
 
 ```text
-light_lab/        离线模型/CLI、registry、experiments、dispatch、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
+light_lab/        离线模型/CLI、registry、experiments、dispatch、按版本 Maya 工具解析、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
 config/           渲染器 manifest 与各渲染器配置（节点、属性、插件、强度模型、模式、实验参数、能力）
 scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
 data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 数据、provenance

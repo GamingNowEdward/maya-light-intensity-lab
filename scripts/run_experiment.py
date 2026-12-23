@@ -22,6 +22,7 @@ import argparse
 import datetime
 import glob
 import json
+import math
 import os
 import re
 import shutil
@@ -34,13 +35,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from light_lab import dispatch, registry  # noqa: E402
-from light_lab.cases import cases_for_phase, cases_for_renderer  # noqa: E402
-from light_lab.extract import DEFAULT_OIIOTOOL, extract_run  # noqa: E402
+from light_lab import dispatch, maya_tools as mt, registry  # noqa: E402
+from light_lab.cases import (  # noqa: E402
+    cases_for_phase, cases_for_renderer, validate_area_cases,
+)
+from light_lab.extract import extract_run  # noqa: E402
 
-MAYAPY = r"C:\Program Files\Autodesk\Maya2024\bin\mayapy.exe"
-RENDER_EXE = r"C:\Program Files\Autodesk\Maya2024\bin\Render.exe"
-LOCAL_MAYA_ENV = os.path.join(os.path.expanduser("~"), "Documents", "maya", "2024", "Maya.env")
 BUILD_SCRIPT = os.path.join(ROOT, "light_lab", "maya_build.py")
 
 
@@ -52,8 +52,15 @@ def _area_experiment_renderers(config=None):
     )
 
 
-def default_area_renderers():
-    return _area_experiment_renderers()
+def default_area_renderers(cases=None, config=None):
+    """Renderers with Area experiment capability, optionally restricted to case renderers."""
+    capable = _area_experiment_renderers(config)
+    if cases is None:
+        return capable
+    present = {
+        case.get("renderer") for case in cases if isinstance(case, dict)
+    }
+    return tuple(renderer for renderer in capable if renderer in present)
 
 
 RENDERERS = default_area_renderers()
@@ -92,17 +99,40 @@ def tail_file(path, limit=4000):
     return text if len(text) <= limit else text[-limit:]
 
 
-def prepare_app_dir(app_dir):
-    os.makedirs(app_dir, exist_ok=True)
-    version_dir = os.path.join(app_dir, "2024")
-    os.makedirs(version_dir, exist_ok=True)
-    info = {"app_dir": app_dir, "maya_env_copied": False}
-    if os.path.isfile(LOCAL_MAYA_ENV):
-        target = os.path.join(version_dir, "Maya.env")
-        shutil.copyfile(LOCAL_MAYA_ENV, target)
-        info["maya_env_copied"] = True
-        info["maya_env_target"] = target
-    return info
+def path_is_within(path, root):
+    path = os.path.normcase(os.path.realpath(os.path.abspath(path)))
+    root = os.path.normcase(os.path.realpath(os.path.abspath(root)))
+    try:
+        return os.path.commonpath([path, root]) == root
+    except ValueError:
+        return False
+
+
+class _ExplicitStoreAction(argparse.Action):
+    """Store a string option and record that the user supplied it explicitly."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        setattr(namespace, self.dest, values)
+        setattr(namespace, self.dest + "_explicit", True)
+
+
+class _AreaArgumentParser(argparse.ArgumentParser):
+    """Reflect fixed single-renderer Area phases in the displayed --renderers default."""
+
+    def parse_args(self, args=None, namespace=None):
+        parsed = super().parse_args(args, namespace)
+        if (not getattr(parsed, "renderers_explicit", False)
+                and not getattr(parsed, "extract_only", False)
+                and parsed.phase in ("probe_redshift_default",
+                                     "calibration_redshift_normalized")):
+            parsed.renderers = "redshift"
+        return parsed
+
+
+def prepare_app_dir(app_dir, maya_version=mt.DEFAULT_MAYA_VERSION, maya_env=None):
+    if maya_env is None:
+        maya_env = mt.default_maya_env_path(maya_version)
+    return mt.prepare_profile_dir(app_dir, maya_version, maya_env)
 
 
 def process_env(app_dir, temp_dir):
@@ -193,7 +223,7 @@ def map_render_files(files, frame_count):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _AreaArgumentParser(description=__doc__)
     parser.add_argument("--phase", default="pilot",
                         choices=("pilot", "calibration", "validation", "probe_redshift_default",
                                  "calibration_redshift_normalized", "real_size", "custom"))
@@ -211,20 +241,31 @@ def build_parser():
                         help="auto: real_cm for phase real_size, lab otherwise")
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--renderers", default=",".join(default_area_renderers()),
-                        help="comma separated registered Area experiment renderer subset (default: %(default)s)")
+                        action=_ExplicitStoreAction,
+                        help="comma separated registered Area experiment renderer subset "
+                             "(default: Area experiment renderers with matching cases; capability default: %(default)s)")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=256)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--extract-only", action="store_true")
     parser.add_argument("--build-timeout", type=float, default=600.0)
     parser.add_argument("--render-timeout", type=float, default=2400.0)
+    mt.add_tool_arguments(parser)
+    parser.set_defaults(renderers_explicit=False)
     return parser
 
 
-def resolve_area_renderers(parser, raw_renderers):
+def resolve_area_renderers(parser, raw_renderers, cases=None):
+    if raw_renderers is None:
+        parser.error("--renderers must select at least one Area-capable renderer")
     renderers = [r.strip().lower() for r in raw_renderers.split(",") if r.strip()]
     if not renderers:
         parser.error("--renderers must select at least one Area-capable renderer")
+    seen = set()
+    for renderer in renderers:
+        if renderer in seen:
+            parser.error("duplicate renderer in --renderers: %s" % renderer)
+        seen.add(renderer)
     reg = registry.get_registry()
     registered = reg.renderer_ids()
     for renderer in renderers:
@@ -232,64 +273,171 @@ def resolve_area_renderers(parser, raw_renderers):
             parser.error("unknown renderer: %s" % renderer)
         if not reg.supports(renderer, "experiment", "area"):
             parser.error("renderer does not support Area experiments: %s" % renderer)
+    if cases is not None:
+        present = {
+            case.get("renderer") for case in cases if isinstance(case, dict)
+        }
+        for renderer in renderers:
+            if renderer not in present:
+                parser.error("renderer has no matching Area cases in this run: %s" % renderer)
     return renderers
+
+
+def _validate_run_arguments(parser, args):
+    if args.width <= 0:
+        parser.error("--width must be a positive integer")
+    if args.height <= 0:
+        parser.error("--height must be a positive integer")
+    for name in ("build_timeout", "render_timeout"):
+        value = getattr(args, name)
+        if not math.isfinite(value) or value <= 0:
+            parser.error("--%s must be a finite positive number" % name.replace("_", "-"))
+    if args.out_dir is not None and not args.out_dir.strip():
+        parser.error("--out-dir must not be empty")
+
+
+def _load_area_cases(parser, args):
+    if args.phase == "custom":
+        if not args.cases_json:
+            parser.error("--cases-json is required with --phase custom")
+        cases_path = os.path.abspath(args.cases_json)
+        try:
+            cases = read_json(cases_path)
+        except (OSError, ValueError) as exc:
+            parser.error("--cases-json cannot be read: %s (%s)" % (cases_path, exc))
+    else:
+        if args.cases_json:
+            parser.error("--cases-json is only supported with --phase custom")
+        try:
+            cases = cases_for_phase(args.phase)
+        except (OSError, ValueError) as exc:
+            parser.error("cannot load cases for phase %s: %s" % (args.phase, exc))
+    try:
+        validate_area_cases(cases)
+    except ValueError as exc:
+        parser.error("invalid cases: %s" % exc)
+    return cases
+
+
+def _resolve_toolchain(parser, args):
+    try:
+        return mt.resolve_toolchain(
+            args.maya_version, mayapy=args.mayapy, render_exe=args.render_exe,
+            maya_env=args.maya_env, oiio=args.oiio)
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+def _check_area_tools(toolchain):
+    missing = mt.missing_tool_paths(
+        toolchain, require_maya_env=toolchain["explicit_maya_env"])
+    if missing:
+        label, path = missing[0]
+        raise SystemExit("%s missing: %s" % (label, path))
+    if not os.path.isfile(BUILD_SCRIPT):
+        raise SystemExit("area scene build script missing: %s" % BUILD_SCRIPT)
+
+
+def _probe_area_maya_version(toolchain):
+    try:
+        return mt.probe_verified_version(toolchain)
+    except mt.MayaToolError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
+def validate_run_dir_target(run_dir, overwrite, input_paths=()):
+    """Validate overwrite policy and inputs without touching the directory."""
+    marker = os.path.join(run_dir, ".light_lab_run")
+    if os.path.exists(run_dir) and not os.path.isdir(run_dir):
+        raise SystemExit("run dir path is not a directory: %s" % run_dir)
+    if not (os.path.exists(run_dir) and os.listdir(run_dir)):
+        return False
+    if not overwrite:
+        raise SystemExit("run dir already exists (use --out-dir or --overwrite): %s" % run_dir)
+    if not os.path.isfile(marker):
+        raise SystemExit("refusing to overwrite non-run directory without marker: %s" % run_dir)
+    for label, path in input_paths:
+        if path and path_is_within(path, run_dir):
+            raise SystemExit(
+                "refusing to overwrite run dir containing input %s: %s "
+                "(move it outside or choose another --out-dir)" % (label, path))
+    return True
+
+
+def prepare_run_dir(run_dir, overwrite, input_paths=()):
+    """Apply overwrite policy and create run dir only after all preflight checks pass."""
+    marker = os.path.join(run_dir, ".light_lab_run")
+    if validate_run_dir_target(run_dir, overwrite, input_paths=input_paths):
+        shutil.rmtree(run_dir)
+    os.makedirs(run_dir, exist_ok=True)
+    with open(marker, "w", encoding="utf-8") as handle:
+        handle.write("maya light-intensity-lab run dir\n")
+    return marker
 
 
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
-    renderers = resolve_area_renderers(parser, args.renderers)
     run_dir = os.path.abspath(args.out_dir or os.path.join(ROOT, "outputs", args.phase))
     if args.extract_only:
+        # Extraction-only reads an existing run directory in place; never delete or rewrite it.
+        try:
+            oiio_override = mt.normalize_override(args.oiio, "oiio")
+        except ValueError as exc:
+            parser.error(str(exc))
+        requested_version = (
+            args.maya_version if getattr(args, "maya_version_explicit", False) else None)
+        resolve_area_renderers(parser, args.renderers)
         if not os.path.isdir(run_dir):
             parser.error("--extract-only run dir missing: %s" % run_dir)
         try:
-            out_path, payload = extract_run(run_dir, oiiotool=DEFAULT_OIIOTOOL)
+            out_path, payload = extract_run(
+                run_dir, oiiotool=oiio_override, maya_version=requested_version)
             print("EXTRACT_OK %d measurements -> %s" % (payload["case_count"], out_path))
             return 0
         except Exception:
             traceback.print_exc()
             return 1
 
-    marker = os.path.join(run_dir, ".light_lab_run")
-    if os.path.exists(run_dir) and os.listdir(run_dir):
-        if not args.overwrite:
-            raise SystemExit("run dir already exists (use --out-dir or --overwrite): %s" % run_dir)
-        if not os.path.isfile(marker):
-            raise SystemExit("refusing to overwrite non-run directory without marker: %s" % run_dir)
-        shutil.rmtree(run_dir)
-    os.makedirs(run_dir, exist_ok=True)
-    with open(marker, "w", encoding="utf-8") as handle:
-        handle.write("maya light-intensity-lab run dir\n")
+    _validate_run_arguments(parser, args)
+    toolchain = _resolve_toolchain(parser, args)
+    explicit_renderers = bool(getattr(args, "renderers_explicit", False))
+    if explicit_renderers:
+        resolve_area_renderers(parser, args.renderers)
+    cases = _load_area_cases(parser, args)
+    if explicit_renderers:
+        renderers = resolve_area_renderers(parser, args.renderers, cases=cases)
+    else:
+        renderers = list(default_area_renderers(cases))
+        if not renderers:
+            parser.error("no registered Area experiment renderer matches the selected cases")
+    selected_set = set(renderers)
+    run_cases = [case for case in cases if case["renderer"] in selected_set]
 
-    for required, label in ((MAYAPY, "mayapy"), (RENDER_EXE, "Render.exe"), (DEFAULT_OIIOTOOL, "oiiotool")):
-        if not os.path.isfile(required):
-            raise SystemExit("%s missing: %s" % (label, required))
+    input_paths = []
+    if args.phase == "custom":
+        input_paths.append(("--cases-json", os.path.abspath(args.cases_json)))
+    validate_run_dir_target(run_dir, args.overwrite, input_paths=input_paths)
+    _check_area_tools(toolchain)
+    probe_info = _probe_area_maya_version(toolchain)
+    prepare_run_dir(run_dir, args.overwrite, input_paths=input_paths)
 
     started_utc = now_utc()
     overall = time.perf_counter()
-    if args.phase == "custom":
-        if not args.cases_json:
-            parser.error("--cases-json is required with --phase custom")
-        cases = read_json(os.path.abspath(args.cases_json))
-        if not isinstance(cases, list) or not cases:
-            parser.error("--cases-json must contain a non-empty case list")
-    else:
-        if args.cases_json:
-            parser.error("--cases-json is only supported with --phase custom")
-        cases = cases_for_phase(args.phase)
-    write_json(os.path.join(run_dir, "cases.json"), cases)
+    write_json(os.path.join(run_dir, "cases.json"), run_cases)
     subdirs = ("input", "scenes", "renders", "json", "logs", "pfm", "app_build", "app_render",
                "tmp_build", "tmp_render", "tmp_extract")
     for sub in subdirs:
         os.makedirs(os.path.join(run_dir, sub), exist_ok=True)
     for renderer in renderers:
-        renderer_cases = cases_for_renderer(cases, renderer)
+        renderer_cases = cases_for_renderer(run_cases, renderer)
         write_json(os.path.join(run_dir, "input", "cases_%s.json" % renderer), renderer_cases)
         log("%s: %d cases" % (renderer, len(renderer_cases)))
 
-    app_build = prepare_app_dir(os.path.join(run_dir, "app_build"))
-    app_render = prepare_app_dir(os.path.join(run_dir, "app_render"))
+    app_build = prepare_app_dir(
+        os.path.join(run_dir, "app_build"), toolchain["maya_version"], toolchain["maya_env"])
+    app_render = prepare_app_dir(
+        os.path.join(run_dir, "app_render"), toolchain["maya_version"], toolchain["maya_env"])
     build_env = process_env(os.path.join(run_dir, "app_build"), os.path.join(run_dir, "tmp_build"))
     render_env = process_env(os.path.join(run_dir, "app_render"), os.path.join(run_dir, "tmp_render"))
     manifest = {
@@ -307,11 +455,12 @@ def main(argv=None):
         "processes": {},
         "renderers": {},
     }
+    manifest.update(mt.manifest_environment(toolchain, probe_info))
     manifest_path = os.path.join(run_dir, "json", "render_manifest.json")
 
     try:
         for renderer in renderers:
-            renderer_cases = cases_for_renderer(cases, renderer)
+            renderer_cases = cases_for_renderer(run_cases, renderer)
             scene_path = os.path.join(run_dir, "scenes", "%s.ma" % renderer)
             build_report_path = os.path.join(run_dir, "json", "build_report_%s.json" % renderer)
             cases_path = os.path.join(run_dir, "input", "cases_%s.json" % renderer)
@@ -319,7 +468,7 @@ def main(argv=None):
             if scene_profile == "auto":
                 scene_profile = "real_cm" if args.phase == "real_size" else "lab"
             build_cmd = dispatch.build_scene_command(
-                MAYAPY, BUILD_SCRIPT, renderer, cases_path, scene_path,
+                toolchain["mayapy"], BUILD_SCRIPT, renderer, cases_path, scene_path,
                 build_report_path, args.width, args.height,
                 extra_args=[
                     "--redshift-normalize", args.redshift_normalize,
@@ -345,13 +494,18 @@ def main(argv=None):
             if build_report.get("status") != "ok":
                 raise RuntimeError("build report status not ok for %s: %r" % (
                     renderer, build_report.get("error")))
+            try:
+                build_maya_version = mt.verify_build_report_version(
+                    build_report, toolchain["maya_version"], renderer=renderer)
+            except mt.MayaToolError as exc:
+                raise RuntimeError(str(exc)) from exc
             cam_shape = build_report["camera"]["shape"]
             frame_count = len(renderer_cases)
             frames_dir = os.path.join(run_dir, "renders", renderer)
             os.makedirs(frames_dir, exist_ok=True)
             wait_renderer_idle()
             plan = dispatch.plan_render(
-                RENDER_EXE, renderer, scene_path, cam_shape, frames_dir,
+                toolchain["render_exe"], renderer, scene_path, cam_shape, frames_dir,
                 frame_count, os.path.join(run_dir, "logs"), log_tag=renderer)
             log_path = plan["summary_log"]
             if plan["mode"] == "per_frame":
@@ -451,6 +605,7 @@ def main(argv=None):
                 "resolution": [args.width, args.height],
                 "scene": scene_path,
                 "build_report": build_report_path,
+                "build_maya_version": build_maya_version,
                 "frame_count": frame_count,
                 "frames_dir": frames_dir,
                 "files": files_by_case,
@@ -460,7 +615,7 @@ def main(argv=None):
             write_json(manifest_path, manifest)
             log("rendered %s: %d EXR files" % (renderer, len(exr_files)))
 
-        out_path, payload = extract_run(run_dir, oiiotool=DEFAULT_OIIOTOOL)
+        out_path, payload = extract_run(run_dir, oiiotool=toolchain["oiio"])
         manifest["finished_utc"] = now_utc()
         manifest["elapsed_sec"] = round(time.perf_counter() - overall, 3)
         manifest["measurements_raw"] = out_path

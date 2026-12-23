@@ -12,13 +12,16 @@ fresh-default diagnostic remains a specialized legacy phase.
 from __future__ import annotations
 
 import json
+import math
 import os
+import re
 
 from . import experiments
 from . import registry
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VALIDATION_CASES_PATH = os.path.join(ROOT, "data", "validation_cases.json")
+CASE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]*$")
 
 # Four independent Arnold-equivalent brightness levels (not on the calibration
 # grid) used to validate all conversion directions and the two-parameter split.
@@ -110,3 +113,95 @@ def cases_for_phase(phase):
 
 def cases_for_renderer(cases, renderer):
     return [case for case in cases if case["renderer"] == renderer]
+
+
+def _finite_number(value):
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
+            and math.isfinite(value))
+
+
+def _vector3(value):
+    return (isinstance(value, (list, tuple)) and len(value) == 3
+            and all(_finite_number(item) for item in value))
+
+
+def _validate_case_identity(case, index, kind, seen, config=None):
+    reg = registry.get_registry(config)
+    if not isinstance(case, dict):
+        raise ValueError("case %d must be an object" % index)
+    case_id = case.get("id")
+    if not isinstance(case_id, str) or not CASE_ID_RE.fullmatch(case_id):
+        raise ValueError(
+            "case %d has invalid id %r (expected a safe identifier)" % (index, case_id))
+    renderer = case.get("renderer")
+    if not isinstance(renderer, str) or renderer not in reg.renderer_ids():
+        raise ValueError("case %s has unknown renderer %r" % (case_id, renderer))
+    if not reg.supports_light(renderer, kind):
+        raise ValueError("case %s renderer %r does not support light kind %r" % (
+            case_id, renderer, kind))
+    if not reg.supports(renderer, "experiment", kind):
+        raise ValueError("case %s renderer %r does not support %s experiments" % (
+            case_id, renderer, kind))
+    key = (renderer, case_id)
+    if key in seen:
+        raise ValueError("duplicate case id %r for renderer %s" % (case_id, renderer))
+    seen.add(key)
+    return case_id
+
+
+def _validate_common_numbers(case, case_id):
+    if "intensity" not in case or not _finite_number(case.get("intensity")):
+        raise ValueError("case %s bad intensity: %r" % (case_id, case.get("intensity")))
+    exposure = case.get("exposure", 0.0)
+    if not _finite_number(exposure):
+        raise ValueError("case %s bad exposure: %r" % (case_id, exposure))
+
+
+def validate_area_cases(cases, config=None):
+    """Validate a non-empty Area case list before any run output is written."""
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("cases JSON must contain a non-empty case list")
+    seen = set()
+    for index, case in enumerate(cases, 1):
+        case_id = _validate_case_identity(case, index, "area", seen, config=config)
+        _validate_common_numbers(case, case_id)
+        scale = case.get("light_scale", 1.0)
+        if not _finite_number(scale) or scale <= 0:
+            raise ValueError("case %s bad light_scale: %r" % (case_id, scale))
+        for key in ("scale_x", "scale_y", "scale_z"):
+            if key in case:
+                value = case[key]
+                if not _finite_number(value) or value <= 0:
+                    raise ValueError("case %s bad %s: %r" % (case_id, key, value))
+        for key in ("light_position", "light_target"):
+            if key in case and not _vector3(case[key]):
+                raise ValueError("case %s bad %s: %r" % (case_id, key, case[key]))
+    return cases
+
+
+def validate_dome_cases(cases, config=None):
+    """Validate a non-empty Dome case list before any run output is written."""
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("cases JSON must contain a non-empty case list")
+    seen = set()
+    for index, case in enumerate(cases, 1):
+        case_id = _validate_case_identity(case, index, "dome", seen, config=config)
+        _validate_common_numbers(case, case_id)
+        scene_kind = case.get("scene_kind", "illumination")
+        if scene_kind not in ("illumination", "orientation"):
+            raise ValueError("case %s bad scene_kind: %r" % (case_id, scene_kind))
+        material = case.get("material")
+        if scene_kind == "orientation":
+            if material != "hdri":
+                raise ValueError("case %s orientation cases require material 'hdri'" % case_id)
+        elif material not in ("white", "color", "hdri"):
+            raise ValueError("case %s bad material: %r" % (case_id, material))
+        color = case.get("color", [1.0, 1.0, 1.0])
+        if not _vector3(color):
+            raise ValueError("case %s bad color: %r" % (case_id, color))
+        if "normalize" in case and not isinstance(case["normalize"], bool):
+            raise ValueError("case %s bad normalize: %r" % (case_id, case["normalize"]))
+        for key in ("yaw_world_degrees", "yaw_degrees"):
+            if key in case and not _finite_number(case[key]):
+                raise ValueError("case %s bad %s: %r" % (case_id, key, case[key]))
+    return cases

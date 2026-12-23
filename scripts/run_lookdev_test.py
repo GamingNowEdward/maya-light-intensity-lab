@@ -27,32 +27,62 @@ SCRIPTS = os.path.join(ROOT, "scripts")
 if SCRIPTS not in sys.path:
     sys.path.insert(0, SCRIPTS)
 
+from light_lab import maya_tools as mt  # noqa: E402
 from light_lab.pfm import image_stats, read_pfm  # noqa: E402
 from run_experiment import (  # noqa: E402
-    MAYAPY, RENDER_EXE, WATERMARK_RE, prepare_app_dir, process_env, read_json,
+    WATERMARK_RE, path_is_within, prepare_app_dir, process_env, read_json,
     run_process, tail_file, wait_renderer_idle, write_json,
 )
 
-OIIOTOOL = r"C:\Program Files\Autodesk\Arnold\maya2024\bin\oiiotool.exe"
 BUILD_SCRIPT = os.path.join(ROOT, "light_lab", "lookdev_build.py")
 DEFAULT_SOURCE = r"F:\iCloudDrive\Work\lookDev\scenes\lookDev_v01_1_ARN.mb"
 RENDERERS = ("arnold", "redshift", "vray")
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-scene", default=DEFAULT_SOURCE)
     parser.add_argument("--run-dir", default=os.path.join(ROOT, "outputs", "lookdev_scene_test"))
     parser.add_argument("--out-dir", default=os.path.join(ROOT, "data"))
     parser.add_argument("--overwrite", action="store_true")
+    mt.add_tool_arguments(parser)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
-    if not os.path.isfile(args.source_scene):
+    source_scene = os.path.abspath(args.source_scene)
+    if not os.path.isfile(source_scene):
         raise SystemExit("source scene not found: %s" % args.source_scene)
+    try:
+        toolchain = mt.resolve_toolchain(
+            args.maya_version, mayapy=args.mayapy, render_exe=args.render_exe,
+            maya_env=args.maya_env, oiio=args.oiio)
+    except ValueError as exc:
+        parser.error(str(exc))
     run_dir = os.path.abspath(args.run_dir)
     marker = os.path.join(run_dir, ".light_lab_run")
+    if os.path.exists(run_dir) and not os.path.isdir(run_dir):
+        raise SystemExit("run dir path is not a directory: %s" % run_dir)
     if os.path.exists(run_dir) and os.listdir(run_dir):
         if not args.overwrite or not os.path.isfile(marker):
             raise SystemExit("run dir exists; pass --overwrite (run marker required): %s" % run_dir)
+        if path_is_within(source_scene, run_dir):
+            raise SystemExit(
+                "refusing to overwrite run dir containing input --source-scene: %s" % source_scene)
+    if not os.path.isfile(BUILD_SCRIPT):
+        raise SystemExit("lookdev scene build script missing: %s" % BUILD_SCRIPT)
+    missing = mt.missing_tool_paths(
+        toolchain, require_maya_env=toolchain["explicit_maya_env"])
+    if missing:
+        label, path = missing[0]
+        raise SystemExit("%s missing: %s" % (label, path))
+    try:
+        probe_info = mt.probe_verified_version(toolchain)
+    except mt.MayaToolError as exc:
+        raise SystemExit(str(exc)) from exc
+    if os.path.exists(run_dir) and os.listdir(run_dir):
         shutil.rmtree(run_dir)
     os.makedirs(run_dir, exist_ok=True)
     with open(marker, "w", encoding="utf-8") as handle:
@@ -60,12 +90,17 @@ def main(argv=None):
     for sub in ("scenes", "renders", "json", "logs", "pfm", "app_build", "app_render",
                 "tmp_build", "tmp_render"):
         os.makedirs(os.path.join(run_dir, sub), exist_ok=True)
-    prepare_app_dir(os.path.join(run_dir, "app_build"))
-    prepare_app_dir(os.path.join(run_dir, "app_render"))
+    app_build_info = prepare_app_dir(
+        os.path.join(run_dir, "app_build"), toolchain["maya_version"], toolchain["maya_env"])
+    app_render_info = prepare_app_dir(
+        os.path.join(run_dir, "app_render"), toolchain["maya_version"], toolchain["maya_env"])
     build_env = process_env(os.path.join(run_dir, "app_build"), os.path.join(run_dir, "tmp_build"))
     render_env = process_env(os.path.join(run_dir, "app_render"), os.path.join(run_dir, "tmp_render"))
     manifest = {"schema": "maya_light_lab_lookdev_manifest_v1", "source_scene": args.source_scene,
-                "run_dir": run_dir, "processes": {}, "renderers": {}}
+                "run_dir": run_dir,
+                "app_dirs": {"build": app_build_info, "render": app_render_info},
+                "processes": {}, "renderers": {}}
+    manifest.update(mt.manifest_environment(toolchain, probe_info))
     manifest_path = os.path.join(run_dir, "json", "manifest.json")
     started = time.perf_counter()
     try:
@@ -73,7 +108,7 @@ def main(argv=None):
             scene_path = os.path.join(run_dir, "scenes", "%s.mb" % renderer)
             report_path = os.path.join(run_dir, "json", "build_%s.json" % renderer)
             build_cmd = [
-                MAYAPY, "-B", BUILD_SCRIPT, "--renderer", renderer,
+                toolchain["mayapy"], "-B", BUILD_SCRIPT, "--renderer", renderer,
                 "--source-scene", args.source_scene,
                 "--out-scene", scene_path, "--report-out", report_path,
             ]
@@ -89,12 +124,17 @@ def main(argv=None):
             if build.get("status") != "ok":
                 raise RuntimeError("lookdev build report not ok for %s: %r" % (
                     renderer, build.get("error")))
+            try:
+                build_maya_version = mt.verify_build_report_version(
+                    build, toolchain["maya_version"], renderer=renderer)
+            except mt.MayaToolError as exc:
+                raise RuntimeError(str(exc)) from exc
             cam_shape = build["camera"]["shape"]
             frames_dir = os.path.join(run_dir, "renders", renderer)
             os.makedirs(frames_dir, exist_ok=True)
             prefix = os.path.join(frames_dir, "raw").replace("\\", "/")
             render_cmd = [
-                RENDER_EXE, "-r", renderer, "-cam", cam_shape,
+                toolchain["render_exe"], "-r", renderer, "-cam", cam_shape,
                 "-s", "1", "-e", "1", "-im", prefix, scene_path.replace("\\", "/"),
             ]
             wait_renderer_idle()
@@ -115,7 +155,7 @@ def main(argv=None):
                 raise RuntimeError("expected one EXR for %s, got %r" % (renderer, exrs))
             exr_path = exrs[0]
             pfm_path = os.path.join(run_dir, "pfm", "%s.pfm" % renderer)
-            proc = run_process([OIIOTOOL, exr_path, "-o", pfm_path], run_dir, render_env,
+            proc = run_process([toolchain["oiio"], exr_path, "-o", pfm_path], run_dir, render_env,
                                os.path.join(run_dir, "logs", "extract_%s.log" % renderer), 120.0)
             if proc["returncode"] != 0 or not os.path.isfile(pfm_path):
                 raise RuntimeError("oiiotool failed for %s: %s" % (renderer, tail_file(proc["log_path"])))
@@ -129,6 +169,7 @@ def main(argv=None):
                 "exr_path": exr_path, "pfm_path": pfm_path,
                 "resolution": [width, height],
                 "camera_shape": cam_shape,
+                "build_maya_version": build_maya_version,
                 "exposure_shift": build.get("exposure_shift"),
                 "lights_converted": build.get("lights_converted"),
                 "gray_material": build.get("gray_material"),

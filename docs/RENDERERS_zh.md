@@ -30,7 +30,7 @@
 
 schema 必须为 `maya_light_lab_renderers_v1`。
 
-- `renderers`：有序 `{renderer_id: 相对配置路径}`；`registry.renderer_ids()` 与历史 case 生成保持该顺序。
+- `renderers`：有序 `{renderer_id: 相对配置路径}`；`registry.renderer_ids()` 与历史 case 生成保持该顺序。渲染器 ID 必须是规范的小写标识符，匹配 `^[a-z][a-z0-9_-]*$`（以小写字母开头；拒绝路径分隔符、点、空白、shell 标点及其它危险字符），且各渲染器配置的 `id` 必须与 manifest 键一致。三款内置 ID 与虚拟测试 ID 保持有效。
 - `tokens`：有序 `{token: {"renderer": id, "mode": mode}}`；原有 `arnold`、`redshift`、`vray`、`redshift_normalized` 保持不变。只有具备换算能力并有标定数据来源的模式才在此注册 token。
 - `scene_profiles`：合成场景共用的几何参数（`receiver_size`、`camera_position`、`orthographic_width`、`light_position`、裁剪面）。
 - `area_experiment.real_size_shapes`：真实尺寸 Area 实验共用的 label/宽/高形状列表。
@@ -47,7 +47,7 @@ schema 必须为 `maya_light_lab_renderer_v1`。
 | `plugin.name` | 加载渲染器时使用的 Maya 插件名 |
 | `plugin.render_command` | 传给 `Render.exe -r` 的 token（默认等于渲染器 id） |
 | `plugin.render_one_frame_per_process` | 是否每帧独立进程渲染（Redshift 使用） |
-| `capabilities` | 按能力列出灯型：`lights`、`experiment`、`analysis`、`conversion` |
+| `capabilities` | 按能力列出灯型：`lights`、`experiment`、`analysis`、`conversion`。`lights` 必须是非空、无重复且与 `lights.<kind>` 键完全一致的列表；`experiment`、`analysis`、`conversion` 中列出的每个灯型都必须属于这些受支持灯型。 |
 | `default_mode` | 未显式指定模式时使用的模式 |
 | `modes.<name>` | `options`、`area_behavior`（`type`：`normalized`/`scaled`/`unknown`；`area_power`：`0`/`1`/`null`）、`capabilities`（`experiment`、`conversion`）及可选 `calibration_key` |
 | `lights.<kind>` | `node_type`、`creation`（`shading_node` 或 `transform_node`）、命名字段、`attributes`、`intensity_model`、`configure` 的静态/选项/必需属性与回读列表；Dome 另有 `yaw_baseline_degrees`、颜色通道与方向回读属性 |
@@ -148,8 +148,8 @@ registry.is_calibrated("new_renderer")
 
 - **实验生成**：[`light_lab/experiments.py`](../light_lab/experiments.py) 提供 `area_pilot_cases`、`area_calibration_cases`、`area_real_size_cases`、`dome_illumination_cases`、`dome_orientation_cases`。`light_lab.cases` 保留旧 phase 名（`pilot`、`calibration`、`real_size` 与固定 `validation_cases.json`），并让通用 Area case 由配置驱动。`scripts/generate_dome_cases.py` 由配置驱动，支持可选 `--renderers` 子集。
 - **场景构建**：[`maya_build.py`](../light_lab/maya_build.py) 与 [`dome_build.py`](../light_lab/dome_build.py) 通过 registry 获取渲染器 id、节点/属性名、强度模型、场景 profile 与模式选项，再调用已加载适配器；新增渲染器无需修改构建器。
-- **渲染调度**：[`light_lab/dispatch.py`](../light_lab/dispatch.py) 按 registry/插件标记（`render_command`、`render_one_frame_per_process`）生成场景构建命令与渲染计划；`scripts/run_experiment.py` 与 `scripts/run_dome_experiment.py` 使用它。两者的默认 `--renderers` 只选取具备对应实验能力（Area 或 Dome）的渲染器；显式列出缺少该能力的渲染器时，会在触碰运行目录或覆盖标记前报错。
-- **提取与基础分析**：[`extract.py`](../light_lab/extract.py) 与 [`analysis.py`](../light_lab/analysis.py) 从配置的强度模型推导原生有效强度与两参数行为；`fit_through_origin`、`fit_free_law`、`calibration_report` 可用于已注册渲染器。
+- **渲染调度**：[`light_lab/dispatch.py`](../light_lab/dispatch.py) 按 registry/插件标记（`render_command`、`render_one_frame_per_process`）生成场景构建命令与渲染计划；`scripts/run_experiment.py` 与 `scripts/run_dome_experiment.py` 使用它。两者的默认 `--renderers` 只选取同时具备对应实验能力（Area 或 Dome）且在所选 case 列表中至少有一个 case 的渲染器：`probe_redshift_default` 与 `calibration_redshift_normalized` 因此默认仅 `redshift`，只含一个渲染器的 Dome case 列表也默认仅该渲染器。显式列出的渲染器若缺少该能力或没有匹配 case，会在写入任何运行输出前报错。[`light_lab/maya_tools.py`](../light_lab/maya_tools.py) 严格按 `--maya-version 2024|2027`（默认 `2024`）解析 Windows 工具，支持显式 `--mayapy`/`--render-exe`/`--maya-env`/`--oiio` 覆盖且不做跨版本回退。三个无头运行器（`run_experiment.py`、`run_dome_experiment.py`、`run_lookdev_test.py`）在创建或覆盖运行目录前完成全部前置检查（参数、按目标版本解析工具、完整 case 读取与有效性（含安全 ID 与有限数值字段）、渲染器匹配、工具与构建脚本存在性、在隔离临时 profile 中探测实际 `mayapy` 版本、Dome HDRI 存在性与检查（缺失/不可读文件及非零、超时或执行失败的 `oiiotool --info` 均在覆盖前失败）及覆盖/输入检查）：`--overwrite` 只删除带标记的 `.light_lab_run` 运行目录，拒绝非运行目录，也拒绝 case JSON、HDR 输入或 lookDev 源场景位于待删除目录内的情况。manifest 记录请求/实际 Maya 版本及解析出的工具；`run_experiment.py --extract-only` 原地读取已有运行目录，不做渲染前置检查、Maya 探测或删除。与独立 `light_lab.extract` 相同，未指定 `--maya-version` 时沿用 manifest 记录版本（无版本旧 manifest 默认 2024），显式版本与 manifest 冲突时在任何输出写入前失败，并仍接受 `--oiio` 覆盖工具路径。
+- **提取与基础分析**：[`extract.py`](../light_lab/extract.py) 与 [`analysis.py`](../light_lab/analysis.py) 从配置的强度模型推导原生有效强度与两参数行为；`fit_through_origin`、`fit_free_law`、`calibration_report` 可用于已注册渲染器。`calibration_report` 在测量列表为空、过滤后无有效记录（要求 `role == "calibration"` 且 `light_scale == 1.0`）、显式 `renderers` 选择为空或所选渲染器无有效记录时抛出 `ValueError`；单一及子集选择保留原有常数与数值。
 - **Area 强度换算**：[`light_lab/model.py`](../light_lab/model.py) 通过 registry 解析 token、校验拆分支持/`area_behavior` 并从标定数据读取系数；保留全部旧接口与精度（`redshift_normalized`、`load_mapping`、`convert`、`split_effective`、`params_for_arnold_equivalent`、`--area-cm2`）。
 
 ## 6. 接入新渲染器
@@ -171,5 +171,5 @@ registry.is_calibrated("new_renderer")
 - `data/mapping.json`、`data/native_defaults.json`、验证/测量文件及全部历史结果数据未改动。
 - 旧 token、CLI 参数、模块常量（`RENDERERS`、`RENDERER_TOKENS`、`TWO_PARAM_TOKENS`、`MAPPING_PATH`、`SPLIT_MODES`）与历史函数签名保持可用。
 - `build_cli` 为原始渲染器保留旧构建参数（`--arnold-normalize`、`--redshift-normalize`、`--redshift-units`、`--vray-units`）；新渲染器默认使用其默认模式选项，除非配置旧参数映射。
-- lookDev 派生构建与专项分析脚本（`lookdev_build.py`、`build_curated_data.py`、`analyze_real_size.py`、`analyze_area_*.py`、`analyze_dome_calibration.py`、`run_lookdev_test.py`）保留原有三渲染器研究与输出格式分支；这是为历史研究可复现性有意保留，不属于通用扩展路径。
+- lookDev 派生构建与专项分析脚本（`lookdev_build.py`、`build_curated_data.py`、`analyze_real_size.py`、`analyze_area_*.py`、`analyze_dome_calibration.py`、`run_lookdev_test.py`）保留原有三渲染器研究与输出格式分支；`run_lookdev_test.py` 另复用共享的按版本工具解析与版本前置检查。这是为历史研究可复现性有意保留，不属于通用扩展路径。
 - `mapping_v2` 兼容键只存在于标定数据提取层；新渲染器应使用 `scales_v1` 数据文件。不引入外部转换器运行时依赖。

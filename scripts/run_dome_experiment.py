@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Build, render and extract a dome-light calibration or orientation run.
 
-Runs only isolated headless Maya 2024 processes (`mayapy` + `Render.exe`).
-The HDRI path is supplied through --hdr and read referenced only; the source
+Runs only isolated headless Maya processes (`mayapy` + `Render.exe`), targeting
+Maya 2024 by default or Maya 2027 through --maya-version. The HDRI path is supplied through --hdr and read referenced only; the source
 asset is never written or committed. All generated files stay under --out-dir.
 
 Example:
@@ -19,6 +19,7 @@ import datetime
 import glob
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -31,12 +32,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from light_lab import dispatch, extract as ex, registry  # noqa: E402
+from light_lab import dispatch, extract as ex, maya_tools as mt, registry  # noqa: E402
+from light_lab.cases import validate_dome_cases  # noqa: E402
 from light_lab.pfm import image_stats, read_pfm  # noqa: E402
 
-MAYAPY = r"C:\Program Files\Autodesk\Maya2024\bin\mayapy.exe"
-RENDER_EXE = r"C:\Program Files\Autodesk\Maya2024\bin\Render.exe"
-LOCAL_MAYA_ENV = os.path.join(os.path.expanduser("~"), "Documents", "maya", "2024", "Maya.env")
 BUILD_SCRIPT = os.path.join(ROOT, "light_lab", "dome_build.py")
 
 
@@ -48,11 +47,35 @@ def _dome_experiment_renderers(config=None):
     )
 
 
-def default_dome_renderers():
-    return _dome_experiment_renderers()
+def default_dome_renderers(cases=None, config=None):
+    """Renderers with Dome experiment capability, optionally restricted to case renderers."""
+    capable = _dome_experiment_renderers(config)
+    if cases is None:
+        return capable
+    present = {
+        case.get("renderer") for case in cases if isinstance(case, dict)
+    }
+    return tuple(renderer for renderer in capable if renderer in present)
 
 
 RENDERERS = default_dome_renderers()
+
+
+class _ExplicitStoreAction(argparse.Action):
+    """Store a string option and record that the user supplied it explicitly."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        setattr(namespace, self.dest, values)
+        setattr(namespace, self.dest + "_explicit", True)
+
+
+def path_is_within(path, root):
+    path = os.path.normcase(os.path.realpath(os.path.abspath(path)))
+    root = os.path.normcase(os.path.realpath(os.path.abspath(root)))
+    try:
+        return os.path.commonpath([path, root]) == root
+    except ValueError:
+        return False
 
 
 def now_utc():
@@ -93,15 +116,163 @@ def tail_file(path, limit=4000):
     return text if len(text) <= limit else text[-limit:]
 
 
-def prepare_app_dir(app_dir):
-    os.makedirs(app_dir, exist_ok=True)
-    version_dir = os.path.join(app_dir, "2024")
-    os.makedirs(version_dir, exist_ok=True)
-    info = {"app_dir": app_dir, "maya_env_copied": False}
-    if os.path.isfile(LOCAL_MAYA_ENV):
-        shutil.copyfile(LOCAL_MAYA_ENV, os.path.join(version_dir, "Maya.env"))
-        info["maya_env_copied"] = True
-    return info
+def _validate_run_arguments(parser, args):
+    if args.width <= 0:
+        parser.error("--width must be a positive integer")
+    if args.height <= 0:
+        parser.error("--height must be a positive integer")
+    for name in ("build_timeout", "render_timeout"):
+        value = getattr(args, name)
+        if not math.isfinite(value) or value <= 0:
+            parser.error("--%s must be a finite positive number" % name.replace("_", "-"))
+    if not args.out_dir.strip():
+        parser.error("--out-dir must not be empty")
+
+
+def resolve_dome_renderers(parser, raw_renderers, cases=None):
+    if raw_renderers is None:
+        parser.error("--renderers must select at least one Dome-capable renderer")
+    renderers = [r.strip().lower() for r in raw_renderers.split(",") if r.strip()]
+    if not renderers:
+        parser.error("--renderers must select at least one Dome-capable renderer")
+    seen = set()
+    for renderer in renderers:
+        if renderer in seen:
+            parser.error("duplicate renderer in --renderers: %s" % renderer)
+        seen.add(renderer)
+    reg = registry.get_registry()
+    registered = reg.renderer_ids()
+    for renderer in renderers:
+        if renderer not in registered:
+            parser.error("unknown renderer: %s" % renderer)
+        if not reg.supports(renderer, "experiment", "dome"):
+            parser.error("renderer does not support Dome experiments: %s" % renderer)
+    if cases is not None:
+        present = {
+            case.get("renderer") for case in cases if isinstance(case, dict)
+        }
+        for renderer in renderers:
+            if renderer not in present:
+                parser.error("renderer has no matching Dome cases in this run: %s" % renderer)
+    return renderers
+
+
+def _load_dome_cases(parser, args):
+    cases_path = os.path.abspath(args.cases)
+    try:
+        cases = read_json(cases_path)
+    except (OSError, ValueError) as exc:
+        parser.error("cases JSON cannot be read: %s (%s)" % (cases_path, exc))
+    try:
+        validate_dome_cases(cases)
+    except ValueError as exc:
+        parser.error("invalid cases: %s" % exc)
+    return cases
+
+
+def _resolve_toolchain(parser, args):
+    try:
+        return mt.resolve_toolchain(
+            args.maya_version, mayapy=args.mayapy, render_exe=args.render_exe,
+            maya_env=args.maya_env, oiio=args.oiio)
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+def _check_dome_tools(toolchain):
+    missing = mt.missing_tool_paths(
+        toolchain, require_maya_env=toolchain["explicit_maya_env"])
+    if missing:
+        label, path = missing[0]
+        raise SystemExit("%s missing: %s" % (label, path))
+    if not os.path.isfile(BUILD_SCRIPT):
+        raise SystemExit("dome scene build script missing: %s" % BUILD_SCRIPT)
+
+
+def _probe_dome_maya_version(toolchain):
+    try:
+        return mt.probe_verified_version(toolchain)
+    except mt.MayaToolError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
+def _inspect_hdr(hdr_path, oiiotool):
+    try:
+        hdr_info = {
+            "basename": os.path.basename(hdr_path),
+            "size_bytes": os.path.getsize(hdr_path),
+            "sha256": sha256_file(hdr_path),
+        }
+    except OSError as exc:
+        raise SystemExit("HDRI file unreadable: %s (%s)" % (hdr_path, exc)) from exc
+    try:
+        proc = subprocess.run([oiiotool, "--info", hdr_path],
+                              capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired as exc:
+        raise SystemExit(
+            "HDRI inspection failed for %s: timed out (%s)" % (hdr_path, exc)) from exc
+    except Exception as exc:
+        raise SystemExit(
+            "HDRI inspection failed for %s: %s" % (hdr_path, exc)) from exc
+    info_text = (proc.stdout or "") + (proc.stderr or "")
+    returncode = getattr(proc, "returncode", None)
+    if returncode != 0:
+        details = info_text.strip()
+        if len(details) > 500:
+            details = details[-500:]
+        raise SystemExit(
+            "HDRI inspection failed for %s: oiiotool --info returned %r%s"
+            % (hdr_path, returncode, ": " + details if details else ""))
+    try:
+        match = re.search(r"(\d+)\s*x\s*(\d+),\s*(\d+)\s*channel,\s*([^\r\n]+)",
+                          info_text, re.I)
+        if match:
+            hdr_info["width"] = int(match.group(1))
+            hdr_info["height"] = int(match.group(2))
+            hdr_info["channels"] = int(match.group(3))
+            hdr_info["format_description"] = match.group(4).strip()
+        else:
+            hdr_info["info_text"] = info_text[:1000]
+    except Exception as exc:
+        raise SystemExit(
+            "HDRI inspection failed for %s: %s" % (hdr_path, exc)) from exc
+    return hdr_info
+
+
+def validate_dome_run_dir_target(run_dir, overwrite, input_paths=()):
+    """Validate overwrite policy and inputs without touching the directory."""
+    marker = os.path.join(run_dir, ".light_lab_run")
+    if os.path.exists(run_dir) and not os.path.isdir(run_dir):
+        raise SystemExit("run dir path is not a directory: %s" % run_dir)
+    if not (os.path.exists(run_dir) and os.listdir(run_dir)):
+        return False
+    if not overwrite:
+        raise SystemExit("run dir already exists (use --overwrite or a new --out-dir): %s" % run_dir)
+    if not os.path.isfile(marker):
+        raise SystemExit("refusing to overwrite non-run directory without marker: %s" % run_dir)
+    for label, path in input_paths:
+        if path and path_is_within(path, run_dir):
+            raise SystemExit(
+                "refusing to overwrite run dir containing input %s: %s "
+                "(move it outside or choose another --out-dir)" % (label, path))
+    return True
+
+
+def prepare_dome_run_dir(run_dir, overwrite, input_paths=()):
+    """Apply overwrite policy and create run dir only after all preflight checks pass."""
+    marker = os.path.join(run_dir, ".light_lab_run")
+    if validate_dome_run_dir_target(run_dir, overwrite, input_paths=input_paths):
+        shutil.rmtree(run_dir)
+    os.makedirs(run_dir, exist_ok=True)
+    with open(marker, "w", encoding="utf-8") as handle:
+        handle.write("maya dome calibration run dir\n")
+    return marker
+
+
+def prepare_app_dir(app_dir, maya_version=mt.DEFAULT_MAYA_VERSION, maya_env=None):
+    if maya_env is None:
+        maya_env = mt.default_maya_env_path(maya_version)
+    return mt.prepare_profile_dir(app_dir, maya_version, maya_env)
 
 
 def process_env(app_dir, temp_dir):
@@ -196,7 +367,8 @@ def native_effective(case, map_source="shader"):
         kind="dome", context=context)
 
 
-def render_group(renderer, group, cases, run_dir, args, build_env, render_env, manifest, manifest_path):
+def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
+                 manifest, manifest_path, toolchain):
     scene_kind = "orientation" if group == "orientation" else "illumination"
     tag = "%s_%s" % (renderer, group)
     input_dir = os.path.join(run_dir, "input")
@@ -211,7 +383,7 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
     scene_path = os.path.join(scenes_dir, "%s.ma" % tag)
     report_path = os.path.join(json_dir, "build_report_%s.json" % tag)
     build_cmd = dispatch.build_scene_command(
-        MAYAPY, BUILD_SCRIPT, renderer, cases_path, scene_path,
+        toolchain["mayapy"], BUILD_SCRIPT, renderer, cases_path, scene_path,
         report_path, args.width, args.height,
         extra_args=[
             "--scene-kind", scene_kind,
@@ -230,11 +402,16 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
     build_report = read_json(report_path)
     if build_report.get("status") != "ok":
         raise RuntimeError("build report not ok for %s: %r" % (tag, build_report.get("error")))
+    try:
+        build_maya_version = mt.verify_build_report_version(
+            build_report, toolchain["maya_version"], renderer=tag)
+    except mt.MayaToolError as exc:
+        raise RuntimeError(str(exc)) from exc
     cam_shape = build_report["camera"]["shape"]
     frame_count = len(cases)
     wait_renderer_idle()
     plan = dispatch.plan_render(
-        RENDER_EXE, renderer, scene_path, cam_shape, renders_dir,
+        toolchain["render_exe"], renderer, scene_path, cam_shape, renders_dir,
         frame_count, logs_dir, log_tag=tag)
     summary_log = plan["summary_log"]
     if plan["mode"] == "per_frame":
@@ -307,8 +484,8 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
         exr_path = frame_map[index + 1]
         pfm_path = os.path.join(run_dir, "pfm", tag, "%s.pfm" % cid)
         if info is None:
-            info = ex.oiiotool_info(ex.DEFAULT_OIIOTOOL, exr_path)
-        cmd = ex.oiiotool_convert(ex.DEFAULT_OIIOTOOL, exr_path, pfm_path)
+            info = ex.oiiotool_info(toolchain["oiio"], exr_path)
+        cmd = ex.oiiotool_convert(toolchain["oiio"], exr_path, pfm_path)
         w, h, rgb = read_pfm(pfm_path)
         if (w, h) != (args.width, args.height):
             raise RuntimeError("resolution mismatch for %s: expected %dx%d got %dx%d" % (
@@ -353,6 +530,7 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
         "files": {cid: frame_map[i + 1] for i, cid in enumerate(c["id"] for c in cases)},
         "render_log": render_res["log_path"],
         "exr_info_first_frame": info,
+        "build_maya_version": build_maya_version,
         "plugin": build_report.get("environment", {}).get("plugin"),
         "color_management": build_report.get("color_management_after"),
         "texture": build_report.get("texture"),
@@ -360,12 +538,14 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env, m
     return records, group_meta
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", required=True)
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--renderers", default=",".join(default_dome_renderers()),
-                        help="comma separated registered Dome experiment renderer subset (default: %(default)s)")
+                        action=_ExplicitStoreAction,
+                        help="comma separated registered Dome experiment renderer subset "
+                             "(default: Dome experiment renderers with matching cases; capability default: %(default)s)")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--height", type=int, default=256)
     parser.add_argument("--hdr", default=None)
@@ -374,66 +554,55 @@ def main(argv=None):
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--build-timeout", type=float, default=600.0)
     parser.add_argument("--render-timeout", type=float, default=2400.0)
+    mt.add_tool_arguments(parser)
+    parser.set_defaults(renderers_explicit=False)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
 
-    renderers = [r.strip().lower() for r in args.renderers.split(",") if r.strip()]
-    if not renderers:
-        parser.error("--renderers must select at least one Dome-capable renderer")
-    registered = registry.renderer_ids()
-    dome_experiment_capable = default_dome_renderers()
-    for renderer in renderers:
-        if renderer not in registered:
-            parser.error("unknown renderer: %s" % renderer)
-        if renderer not in dome_experiment_capable:
-            parser.error("renderer does not support Dome experiments: %s" % renderer)
-    cases = read_json(os.path.abspath(args.cases))
-    if not isinstance(cases, list) or not cases:
-        parser.error("cases JSON must be a non-empty list")
-    run_dir = os.path.abspath(args.out_dir)
-    marker = os.path.join(run_dir, ".light_lab_run")
-    if os.path.exists(run_dir) and os.listdir(run_dir):
-        if not args.overwrite:
-            raise SystemExit("run dir already exists (use --overwrite or a new --out-dir): %s" % run_dir)
-        if not os.path.isfile(marker):
-            raise SystemExit("refusing to overwrite non-run directory without marker: %s" % run_dir)
-        shutil.rmtree(run_dir)
-    os.makedirs(run_dir, exist_ok=True)
-    with open(marker, "w", encoding="utf-8") as handle:
-        handle.write("maya dome calibration run dir\n")
-    for required, label in ((MAYAPY, "mayapy"), (RENDER_EXE, "Render.exe"),
-                            (ex.DEFAULT_OIIOTOOL, "oiiotool")):
-        if not os.path.isfile(required):
-            raise SystemExit("%s missing: %s" % (label, required))
-    hdr_info = None
+    _validate_run_arguments(parser, args)
+    toolchain = _resolve_toolchain(parser, args)
+    explicit_renderers = bool(getattr(args, "renderers_explicit", False))
+    if explicit_renderers:
+        resolve_dome_renderers(parser, args.renderers)
+    cases = _load_dome_cases(parser, args)
+    if explicit_renderers:
+        renderers = resolve_dome_renderers(parser, args.renderers, cases=cases)
+    else:
+        renderers = list(default_dome_renderers(cases))
+        if not renderers:
+            parser.error("no registered Dome experiment renderer matches the selected cases")
+    selected_set = set(renderers)
+    run_cases = [case for case in cases if case["renderer"] in selected_set]
+
+    hdr_path = None
     if args.hdr:
         hdr_path = os.path.abspath(args.hdr)
         if not os.path.isfile(hdr_path):
             raise SystemExit("HDRI file missing: %s" % hdr_path)
-        hdr_info = {
-            "basename": os.path.basename(hdr_path),
-            "size_bytes": os.path.getsize(hdr_path),
-            "sha256": sha256_file(hdr_path),
-        }
-        try:
-            proc = subprocess.run([ex.DEFAULT_OIIOTOOL, "--info", hdr_path],
-                                  capture_output=True, text=True, timeout=60)
-            info_text = (proc.stdout or "") + (proc.stderr or "")
-            match = re.search(r"(\d+)\s*x\s*(\d+),\s*(\d+)\s*channel,\s*([^\r\n]+)",
-                              info_text, re.I)
-            if match:
-                hdr_info["width"] = int(match.group(1))
-                hdr_info["height"] = int(match.group(2))
-                hdr_info["channels"] = int(match.group(3))
-                hdr_info["format_description"] = match.group(4).strip()
-            else:
-                hdr_info["info_text"] = info_text[:1000]
-        except Exception as exc:
-            hdr_info["info_error"] = repr(exc)
+    if any(case.get("material") == "hdri" for case in run_cases) and hdr_path is None:
+        raise SystemExit("HDRI cases require --hdr pointing to an existing readable file")
+
+    run_dir = os.path.abspath(args.out_dir)
+    input_paths = [("--cases", os.path.abspath(args.cases))]
+    if hdr_path:
+        input_paths.append(("--hdr", hdr_path))
+    validate_dome_run_dir_target(run_dir, args.overwrite, input_paths=input_paths)
+    _check_dome_tools(toolchain)
+    probe_info = _probe_dome_maya_version(toolchain)
+    hdr_info = _inspect_hdr(hdr_path, toolchain["oiio"]) if hdr_path else None
+    prepare_dome_run_dir(run_dir, args.overwrite, input_paths=input_paths)
+
     for sub in ("input", "scenes", "renders", "json", "logs", "pfm",
                 "app_build", "app_render", "tmp_build", "tmp_render"):
         os.makedirs(os.path.join(run_dir, sub), exist_ok=True)
-    app_build = prepare_app_dir(os.path.join(run_dir, "app_build"))
-    app_render = prepare_app_dir(os.path.join(run_dir, "app_render"))
+    app_build = prepare_app_dir(
+        os.path.join(run_dir, "app_build"), toolchain["maya_version"], toolchain["maya_env"])
+    app_render = prepare_app_dir(
+        os.path.join(run_dir, "app_render"), toolchain["maya_version"], toolchain["maya_env"])
     build_env = process_env(os.path.join(run_dir, "app_build"), os.path.join(run_dir, "tmp_build"))
     render_env = process_env(os.path.join(run_dir, "app_render"), os.path.join(run_dir, "tmp_render"))
     manifest = {
@@ -449,19 +618,20 @@ def main(argv=None):
         "processes": {},
         "groups": {},
     }
+    manifest.update(mt.manifest_environment(toolchain, probe_info))
     manifest_path = os.path.join(run_dir, "json", "render_manifest.json")
     all_records = []
     try:
         for renderer in renderers:
-            rc = [c for c in cases if c.get("renderer") == renderer]
+            rc = [c for c in run_cases if c.get("renderer") == renderer]
             if not rc:
-                continue
+                raise RuntimeError("no selected Dome cases for %s" % renderer)
             groups = {}
             for case in rc:
                 groups.setdefault(case_group(case, case.get("scene_kind", "illumination")), []).append(case)
             for group, group_cases in groups.items():
                 records, meta = render_group(renderer, group, group_cases, run_dir, args,
-                                             build_env, render_env, manifest, manifest_path)
+                                             build_env, render_env, manifest, manifest_path, toolchain)
                 all_records.extend(records)
                 manifest["groups"]["%s_%s" % (renderer, group)] = meta
         write_json(manifest_path, manifest)

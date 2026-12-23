@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import copy
 import importlib.util
 import io
 import json
@@ -773,16 +774,12 @@ class VirtualRendererExtensionTests(VirtualRendererFixture):
         self.assertTrue(os.path.isfile(os.path.join(protected_sub, ".light_lab_run")))
         # Explicitly allowed Area renderer passes validation and reaches the tool check.
         allowed_dir = os.path.join(self.root, "allowed_area_cli")
-        old_mayapy = run_exp.MAYAPY
-        run_exp.MAYAPY = os.path.join(self.root, "missing_mayapy")
-        try:
-            with self.assertRaises(SystemExit) as caught:
-                run_exp.main([
-                    "--phase", "pilot", "--renderers", "virtual_area",
-                    "--out-dir", allowed_dir, "--overwrite",
-                ])
-        finally:
-            run_exp.MAYAPY = old_mayapy
+        with self.assertRaises(SystemExit) as caught:
+            run_exp.main([
+                "--phase", "pilot", "--renderers", "virtual_area",
+                "--out-dir", allowed_dir, "--overwrite",
+                "--mayapy", os.path.join(self.root, "missing_mayapy"),
+            ])
         self.assertIn("mayapy missing", str(caught.exception))
         # Area scene builder and explicit capability checks use the same filter.
         base_args = ["--cases", "cases.json", "--scene-out", "scene.ma",
@@ -914,6 +911,84 @@ class VirtualRendererExtensionTests(VirtualRendererFixture):
         self.assertEqual(batch["mode"], "batch")
         self.assertEqual(batch["render_command"], "virtualdome")
         self.assertEqual(batch["batch"][2], "virtualdome")
+
+
+class RegistryConfigValidationTests(VirtualRendererFixture):
+    def _manifest_path(self):
+        return os.path.join(self.root, "config", "renderers.json")
+
+    def _area_config_path(self):
+        return os.path.join(self.root, "config", "renderers", "virtual_area.json")
+
+    def test_renderer_ids_must_be_lowercase_safe_identifiers(self):
+        for bad_id in ("Virtual_Area", "bad/name", "bad\\name", "bad name",
+                       "../bad", "bad;name", "bad.name", "bad:id", ""):
+            with self.subTest(bad_id=bad_id):
+                manifest = _virtual_manifest()
+                entries = manifest["renderers"]
+                manifest["renderers"] = {
+                    (bad_id if key == "virtual_area" else key): value
+                    for key, value in entries.items()
+                }
+                _write_json(self._manifest_path(), manifest)
+                registry.clear_cache()
+                with self.assertRaises(ValueError) as caught:
+                    registry.get_registry()
+                message = str(caught.exception).lower()
+                self.assertTrue("identifier" in message or "renderer" in message)
+        # Config ids are checked against the canonical manifest key and format.
+        for config_id in ("Virtual_Area", "other_id"):
+            with self.subTest(config_id=config_id):
+                _write_json(self._manifest_path(), _virtual_manifest())
+                config = _virtual_area_config()
+                config["id"] = config_id
+                _write_json(self._area_config_path(), config)
+                registry.clear_cache()
+                with self.assertRaises(ValueError):
+                    registry.get_registry()
+
+    def test_capability_lists_must_match_supported_light_kinds(self):
+        mutations = {}
+        config = _virtual_area_config()
+        config["capabilities"]["experiment"] = ["area", "dome"]
+        mutations["unsupported experiment kind"] = config
+
+        config = _virtual_area_config()
+        config["lights"]["dome"] = copy.deepcopy(
+            _virtual_dome_config()["lights"]["dome"])
+        mutations["light config not declared"] = config
+
+        config = _virtual_area_config()
+        config["capabilities"]["lights"] = ["area", "dome"]
+        mutations["declared light without config"] = config
+
+        config = _virtual_area_config()
+        config["capabilities"]["lights"] = ["area", "area"]
+        mutations["duplicate supported kind"] = config
+
+        config = _virtual_area_config()
+        config["capabilities"]["analysis"] = ["dome"]
+        mutations["unsupported analysis kind"] = config
+
+        config = _virtual_area_config()
+        config["capabilities"]["conversion"] = ["area", "area"]
+        mutations["duplicate capability kind"] = config
+
+        config = _virtual_area_config()
+        config["capabilities"]["conversion"] = "area"
+        mutations["non-list capability"] = config
+
+        config = _virtual_area_config()
+        config["lights"]["spot"] = {}
+        mutations["unknown light config kind"] = config
+
+        for label, mutated in mutations.items():
+            with self.subTest(label=label):
+                _write_json(self._manifest_path(), _virtual_manifest())
+                _write_json(self._area_config_path(), mutated)
+                registry.clear_cache()
+                with self.assertRaises(ValueError):
+                    registry.get_registry()
 
 
 if __name__ == "__main__":

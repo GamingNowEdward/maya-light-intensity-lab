@@ -63,6 +63,60 @@ class AnalysisTests(unittest.TestCase):
         free = fit_free_law(recs)
         self.assertAlmostEqual(free["intensity_exponent"], 2.0, places=6)
 
+    def _calibration_grid(self):
+        records = []
+        for r, g in (("arnold", 0.01), ("redshift", 0.02), ("vray", 0.005)):
+            for i_mul in (1.0, 2.0, 4.0):
+                for ev in (-1.0, 0.0, 1.0) if r != "vray" else (0.0,):
+                    i = 10.0 * i_mul
+                    j = i * (2.0 ** ev) if r != "vray" else i
+                    records.append(make_record(r, "calibration", i, ev, g * j))
+        return records
+
+    def test_calibration_report_rejects_empty_or_filtered_data(self):
+        valid = self._calibration_grid()
+        cases = [
+            ([], None),
+            ([], ["arnold"]),
+            ([make_record("arnold", "validation", 10.0, 0.0, 0.1)], None),
+            ([make_record("arnold", "calibration", 10.0, 0.0, 0.1, light_scale=0.5)], None),
+            ([make_record("arnold", "calibration", 10.0, 0.0, 0.1, light_scale=2.0)],
+             ["arnold"]),
+            (valid, []),
+            (valid, ()),
+            (valid, ""),
+            (valid, " , "),
+        ]
+        for records, renderers in cases:
+            with self.subTest(renderers=renderers, count=len(records)):
+                with self.assertRaises(ValueError):
+                    calibration_report(records, renderers=renderers)
+        with self.assertRaises(ValueError):
+            calibration_report(valid, renderers=["virtual_missing"])
+        with self.assertRaises(ValueError):
+            calibration_report(valid[:2], renderers=["arnold"])
+
+    def test_calibration_report_preserves_single_subset_and_values(self):
+        valid = self._calibration_grid()
+        full = calibration_report(valid)
+        subset = calibration_report(valid, renderers=["arnold", "redshift"])
+        self.assertEqual(set(subset["per_renderer"]), {"arnold", "redshift"})
+        self.assertNotIn("vray", subset["per_renderer"])
+        self.assertIn("arnold_per_redshift", subset["constants"])
+        self.assertIn("redshift_per_arnold", subset["constants"])
+        self.assertFalse(any("vray" in key for key in subset["constants"]))
+        for renderer in ("arnold", "redshift"):
+            self.assertEqual(
+                subset["per_renderer"][renderer], full["per_renderer"][renderer])
+        for key in ("g_arnold", "g_redshift", "arnold_per_redshift", "redshift_per_arnold"):
+            self.assertEqual(subset["constants"][key], full["constants"][key])
+        single = calibration_report(valid, renderers=["vray"])
+        self.assertEqual(set(single["per_renderer"]), {"vray"})
+        self.assertEqual(single["constants"], {"g_vray": full["constants"]["g_vray"]})
+        self.assertEqual(single["per_renderer"]["vray"], full["per_renderer"]["vray"])
+        comma = calibration_report(valid, renderers="vray")
+        self.assertEqual(comma["constants"], single["constants"])
+
 
 if __name__ == "__main__":
     unittest.main()

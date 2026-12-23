@@ -2,7 +2,10 @@
 
 Reads <run_dir>/cases.json and <run_dir>/json/render_manifest.json, converts
 every rendered EXR to PFM with oiiotool, computes full-frame / patch stats,
-and writes <run_dir>/json/measurements_raw.json.
+and writes <run_dir>/json/measurements_raw.json. When the Maya version is not
+specified, extraction inherits the version recorded in the render manifest;
+legacy manifests without a recorded version default to 2024. An explicit
+version that conflicts with the manifest fails before any output is written.
 """
 
 from __future__ import annotations
@@ -15,10 +18,12 @@ import subprocess
 import sys
 import traceback
 
+from . import maya_tools as mt
 from . import registry
 from .pfm import PfmError, image_stats, read_pfm
 
-DEFAULT_OIIOTOOL = r"C:\Program Files\Autodesk\Arnold\maya2024\bin\oiiotool.exe"
+DEFAULT_MAYA_VERSION = mt.DEFAULT_MAYA_VERSION
+DEFAULT_OIIOTOOL = mt.default_oiio_path(DEFAULT_MAYA_VERSION)
 
 
 def sha256_file(path):
@@ -41,6 +46,48 @@ def write_json(path, payload):
         json.dump(payload, handle, indent=2, ensure_ascii=True)
         handle.write("\n")
     os.replace(tmp, path)
+
+
+def manifest_maya_version(manifest):
+    """Return the Maya target year recorded by a render manifest, or None."""
+    if not isinstance(manifest, dict):
+        return None
+    for key in ("maya_version", "maya_version_actual"):
+        value = manifest.get(key)
+        if value is None or (isinstance(value, str) and not value.strip()):
+            continue
+        year = mt.version_year(value)
+        if year not in mt.SUPPORTED_MAYA_VERSIONS:
+            raise ValueError(
+                "render manifest records unsupported Maya version %r in %s" % (value, key))
+        return year
+    return None
+
+
+def resolve_extract_maya_version(run_dir, requested_version=None, manifest=None):
+    """Resolve extraction target from an explicit version and/or the run manifest.
+
+    Unspecified versions inherit the manifest-recorded version (legacy manifests
+    without one default to Maya 2024). An explicit version conflicting with the
+    recorded manifest version raises ValueError before any extraction output is
+    produced. Returns (effective_version, recorded_version).
+    """
+    run_dir = os.path.abspath(run_dir)
+    if manifest is None:
+        manifest_path = os.path.join(run_dir, "json", "render_manifest.json")
+        if os.path.isfile(manifest_path):
+            manifest = read_json(manifest_path)
+    recorded = manifest_maya_version(manifest)
+    if requested_version is not None:
+        requested = mt.validate_maya_version(requested_version)
+        if recorded is not None and recorded != requested:
+            raise ValueError(
+                "Maya version conflict for %s: render manifest records %s, "
+                "but --maya-version %s was requested" % (run_dir, recorded, requested))
+        return requested, recorded
+    if recorded is not None:
+        return recorded, recorded
+    return mt.DEFAULT_MAYA_VERSION, None
 
 
 def native_effective(case):
@@ -70,10 +117,14 @@ def oiiotool_info(oiiotool, exr_path, timeout=60):
         return {"command": cmd, "error": repr(exc)}
 
 
-def extract_run(run_dir, oiiotool=DEFAULT_OIIOTOOL, timeout=120):
+def extract_run(run_dir, oiiotool=None, timeout=120, maya_version=None):
     run_dir = os.path.abspath(run_dir)
-    cases = read_json(os.path.join(run_dir, "cases.json"))
     manifest = read_json(os.path.join(run_dir, "json", "render_manifest.json"))
+    effective_version, _recorded_version = resolve_extract_maya_version(
+        run_dir, requested_version=maya_version, manifest=manifest)
+    if oiiotool is None:
+        oiiotool = mt.default_oiio_path(effective_version)
+    cases = read_json(os.path.join(run_dir, "cases.json"))
     if not os.path.isfile(oiiotool):
         raise RuntimeError("oiiotool missing: %s" % oiiotool)
     by_renderer = {}
@@ -154,13 +205,30 @@ def extract_run(run_dir, oiiotool=DEFAULT_OIIOTOOL, timeout=120):
     return out_path, payload
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", required=True)
-    parser.add_argument("--oiiotool", default=DEFAULT_OIIOTOOL)
+    parser.add_argument(
+        "--maya-version", choices=mt.SUPPORTED_MAYA_VERSIONS, default=None,
+        help="Target Maya version for the default oiiotool path (default: reuse the "
+             "version recorded in the run manifest; runs without one default to 2024)")
+    parser.add_argument(
+        "--oiio", "--oiiotool", dest="oiio", default=None,
+        help="Explicit oiiotool.exe override (alias: --oiiotool; "
+             "default: version-resolved Arnold maya<version>/bin/oiiotool.exe)")
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        out_path, payload = extract_run(args.run_dir, oiiotool=args.oiiotool)
+        oiio_override = mt.normalize_override(args.oiio, "oiio")
+    except ValueError as exc:
+        parser.error(str(exc))
+    try:
+        out_path, payload = extract_run(
+            args.run_dir, oiiotool=oiio_override, maya_version=args.maya_version)
         print("EXTRACT_OK %d measurements -> %s" % (payload["case_count"], out_path))
         return 0
     except Exception:

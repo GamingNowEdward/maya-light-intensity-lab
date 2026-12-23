@@ -31,7 +31,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [主要发现 — English (docs/FINDINGS.md)](docs/FINDINGS.md) / [中文 (docs/FINDINGS_zh.md)](docs/FINDINGS_zh.md)：结论、六方向换算公式、面积感知验证、拆分规则、边界
 - [实验方法 — English (docs/METHOD.md)](docs/METHOD.md) / [中文 (docs/METHOD_zh.md)](docs/METHOD_zh.md)：假设、拟合、误差口径、尺寸探针、真实尺寸/lookDev 测试、标定/验证划分
 - [原生灯光属性 — English (docs/NATIVE_ATTRIBUTES.md)](docs/NATIVE_ATTRIBUTES.md) / [中文 (docs/NATIVE_ATTRIBUTES_zh.md)](docs/NATIVE_ATTRIBUTES_zh.md)：原生灯光属性名、默认值、枚举与实验配置
-- [渲染与复现 — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md)：无头 `mayapy` + `Render.exe` 流程、场景设置、质量门禁、复现命令
+- [渲染与复现 — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md)：Maya 2024（默认）/Maya 2027 的无头 `mayapy` + `Render.exe` 流程、按版本工具解析与显式覆盖、提取版本继承、Maya 版本校验、场景设置、质量门禁、复现命令
 - [数据说明 — English (docs/DATA.md)](docs/DATA.md) / [中文 (docs/DATA_zh.md)](docs/DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
 - [实景验证 — English (docs/real-scene-validation/README.md)](docs/real-scene-validation/README.md) / [中文 (docs/real-scene-validation/README_zh.md)](docs/real-scene-validation/README_zh.md)：在 `light_conversion_reference.ma` 只读副本上的后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据见 [data/real_scene_validation.json](data/real_scene_validation.json)
 - [Dome、面光模式与几何标定 — English (docs/dome-area-calibration/README.md)](docs/dome-area-calibration/README.md) / [中文 (docs/dome-area-calibration/README_zh.md)](docs/dome-area-calibration/README_zh.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据见 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
@@ -70,6 +70,8 @@ python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arno
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
 python -m light_lab convert --from vray --intensity 30 --to redshift
 python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
+# 目标 Maya 2027（默认仍为 2024）；支持显式 --mayapy/--render-exe/--maya-env/--oiio 覆盖
+python scripts/run_experiment.py --phase pilot --renderers arnold --maya-version 2027 --out-dir <maya2027-run-dir> --overwrite
 python scripts/generate_validation_cases.py
 python scripts/run_experiment.py --phase validation --out-dir <validation-run-dir> --overwrite
 python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
@@ -81,6 +83,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 
 - `unittest` 离线运行，不需要 Maya、渲染器或网络。
 - `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。渲染器/模式/属性/插件知识由 `light_lab/registry.py` 从 `config/renderers.json` 与各渲染器配置查询；实测常数仍保存在 `data/`。
+- 无头运行器默认 Maya 2024，支持 `--maya-version 2027` 以及显式 `--mayapy`、`--render-exe`、`--maya-env`、`--oiio` 覆盖。`light_lab/maya_tools.py` 按版本解析 Windows 工具且不做跨版本回退，覆盖运行目录前会探测 `mayapy` 的实际 Maya 版本，运行 manifest 记录请求/实际版本及解析出的工具路径。`python -m light_lab.extract` 与 `run_experiment.py --extract-only` 在未指定 `--maya-version` 时沿用已有运行 manifest 记录的版本（无版本记录的旧 manifest 默认 2024）；显式冲突版本会在写入提取输出前失败，而 `--oiio`（`--oiiotool` 别名）仍可覆盖工具路径。新建运行仍默认 Maya 2024。路径规则、覆盖优先级与 Maya 2027 冒烟范围见 [docs/RENDERING_zh.md](docs/RENDERING_zh.md)。
 尖括号占位符由用户替换为选定的目录/文件路径；所选运行目录由 `.gitignore` 忽略。`run_lookdev_test.py` 需要显式提供 `--source-scene` 与 `--run-dir`，`build_curated_data.py` 的各个运行目录参数必须指向前述命令生成的对应 run 目录。
 
 - `scripts/run_experiment.py` 负责构建、渲染并提取真实 Maya 场景；渲染只写入指定运行目录。Redshift 采用每帧独立进程渲染，避免多帧 RT 状态异常。`scripts/run_lookdev_test.py` 在指定运行目录下生成给定 lookDev 场景的派生副本；源场景不会被修改。详见 [docs/RENDERING.md](docs/RENDERING.md) / [中文](docs/RENDERING_zh.md)。
@@ -88,7 +91,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ## 最小目录结构
 
 ```text
-light_lab/        离线模型/CLI、registry、experiments、dispatch、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
+light_lab/        离线模型/CLI、registry、experiments、dispatch、按版本 Maya 工具解析、PFM 统计、拟合、无头 Maya 场景构建/提取、light_lab/adapters 适配器
 config/           渲染器 manifest 与各渲染器配置（节点、属性、插件、强度模型、模式、实验参数、能力）
 scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
 data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 与实景验证数据、provenance

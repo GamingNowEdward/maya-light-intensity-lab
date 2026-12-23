@@ -31,7 +31,7 @@ This is a standalone research repository. It does not modify the supplied lookDe
 - [Key findings — English (docs/FINDINGS.md)](docs/FINDINGS.md) / [中文 (docs/FINDINGS_zh.md)](docs/FINDINGS_zh.md): conclusions, six-direction formulas, area-aware validation, split rules, limits
 - [Methods — English (docs/METHOD.md)](docs/METHOD.md) / [中文 (docs/METHOD_zh.md)](docs/METHOD_zh.md): hypotheses, fitting, error definition, size probes, real-size/lookDev tests, calibration/validation split
 - [Native light attributes — English (docs/NATIVE_ATTRIBUTES.md)](docs/NATIVE_ATTRIBUTES.md) / [中文 (docs/NATIVE_ATTRIBUTES_zh.md)](docs/NATIVE_ATTRIBUTES_zh.md): native light attribute names, defaults, enums, experiment configuration
-- [Rendering and reproduction — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow, scene settings, QC gates, reproduction commands
+- [Rendering and reproduction — English (docs/RENDERING.md)](docs/RENDERING.md) / [中文 (docs/RENDERING_zh.md)](docs/RENDERING_zh.md): headless `mayapy` + `Render.exe` workflow for Maya 2024 (default) or Maya 2027, versioned tool resolution and explicit overrides, extraction version inheritance, Maya version verification, scene settings, QC gates, reproduction commands
 - [Data reference — English (docs/DATA.md)](docs/DATA.md) / [中文 (docs/DATA_zh.md)](docs/DATA_zh.md): `data/` files and fields, raw vs curated data, regeneration
 - [Real-scene validation — English (docs/real-scene-validation/README.md)](docs/real-scene-validation/README.md) / [中文 (docs/real-scene-validation/README_zh.md)](docs/real-scene-validation/README_zh.md): follow-up validation in read-only copies of `light_conversion_reference.ma` (three lights, Lambert/PBR, GI 0/1/4 bounces, V-Ray occlusion, regional/pixel metrics, geometry controls); distilled data in [data/real_scene_validation.json](data/real_scene_validation.json)
 - [Dome, area-mode and geometry calibration — English (docs/dome-area-calibration/README.md)](docs/dome-area-calibration/README.md) / [中文 (docs/dome-area-calibration/README_zh.md)](docs/dome-area-calibration/README_zh.md): 2026-12-23 dome constants/HDRI/orientation, Arnold `normalize=false`, V-Ray `units=1..4`, and area/distance/incidence applicability; curated data in `data/dome_calibration.json`, `data/area_modes.json`, `data/area_geometry.json`
@@ -70,6 +70,8 @@ python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arno
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
 python -m light_lab convert --from vray --intensity 30 --to redshift
 python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
+# Maya 2027 target (default remains 2024); supports explicit --mayapy/--render-exe/--maya-env/--oiio overrides
+python scripts/run_experiment.py --phase pilot --renderers arnold --maya-version 2027 --out-dir <maya2027-run-dir> --overwrite
 python scripts/generate_validation_cases.py
 python scripts/run_experiment.py --phase validation --out-dir <validation-run-dir> --overwrite
 python scripts/run_experiment.py --phase calibration_redshift_normalized --renderers redshift --redshift-normalize true --out-dir <redshift-normalized-run-dir> --overwrite
@@ -81,6 +83,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 
 - `unittest` runs offline without Maya, renderers or network.
 - `python -m light_lab convert` is an offline reference calculator using the measured constants in `data/mapping.json`; renderer token `redshift` means fresh default `normalize=False`, `redshift_normalized` means explicit `normalize=True`; `--area-cm2` defaults to `1.0` (the 1×1 cm reference) and should be set to the actual rectangular light area (`width_cm × height_cm`) for real lights. Renderer/mode/attribute/plugin knowledge is resolved from `config/renderers.json` and renderer configs via `light_lab/registry.py`; measured constants stay in `data/`.
+- Headless runners default to Maya 2024 and accept `--maya-version 2027` plus explicit `--mayapy`, `--render-exe`, `--maya-env` and `--oiio` overrides. `light_lab/maya_tools.py` resolves versioned Windows tools without cross-version fallback, probes the actual `mayapy` Maya version before overwriting a run directory, and run manifests record requested/actual versions and resolved tool paths. Both `python -m light_lab.extract` and `run_experiment.py --extract-only` inherit the version recorded in an existing run manifest when `--maya-version` is omitted (legacy manifests without a recorded version default to 2024); an explicit conflicting version fails before writing extraction outputs, while `--oiio` (`--oiiotool` alias) still overrides the tool path. New runs continue to default to Maya 2024. See [docs/RENDERING.md](docs/RENDERING.md) for paths, override rules and the Maya 2027 smoke scope.
 Replace angle-bracket placeholders with user-chosen directories/files; the selected run directories are ignored by git. `run_lookdev_test.py` requires both `--source-scene` and `--run-dir`, and the `build_curated_data.py` arguments must point to the matching run directories produced above.
 
 - `scripts/run_experiment.py` builds, renders and extracts the real Maya scenes; renders are written only under the selected run directory. Redshift is rendered one frame per process to avoid multi-frame RT state glitches. `scripts/run_lookdev_test.py` builds derived copies of the supplied lookDev scene in the selected run directory; the source scene is never modified. See [docs/RENDERING.md](docs/RENDERING.md) / [中文](docs/RENDERING_zh.md).
@@ -88,7 +91,7 @@ Replace angle-bracket placeholders with user-chosen directories/files; the selec
 ## Minimal tree
 
 ```text
-light_lab/        offline model/CLI, registry, experiments, dispatch, PFM stats, fitting, headless builders/extractor, Maya adapters
+light_lab/        offline model/CLI, registry, experiments, dispatch, versioned Maya tool resolution, PFM stats, fitting, headless builders/extractor, Maya adapters
 config/           renderer manifest and per-renderer configuration (nodes, attributes, plugins, models, modes, experiments, capabilities)
 scripts/          run_experiment.py, run_lookdev_test.py, analyze_real_size.py, data builders
 data/             curated mapping constants/variants, native defaults, cases, measurements, validation, real-size/lookDev and real-scene validation data, provenance

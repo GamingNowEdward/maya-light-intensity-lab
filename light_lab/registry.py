@@ -21,6 +21,7 @@ import importlib
 import json
 import math
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MANIFEST_PATH = os.path.join(ROOT, "config", "renderers.json")
@@ -28,6 +29,7 @@ ENV_VAR = "LIGHT_LAB_RENDERERS_CONFIG"
 MANIFEST_SCHEMA = "maya_light_lab_renderers_v1"
 RENDERER_SCHEMA = "maya_light_lab_renderer_v1"
 LIGHT_KINDS = ("area", "dome")
+RENDERER_ID_RE = re.compile(r"^[a-z][a-z0-9_-]*$")
 ADAPTER_FUNCTIONS = (
     "create_light",
     "configure_light",
@@ -58,6 +60,16 @@ def _require_string(value, label):
 def _require_bool(value, label):
     if not isinstance(value, bool):
         raise ValueError("%s must be a boolean" % label)
+    return value
+
+
+def _validate_renderer_id(value, label="renderer id"):
+    if not isinstance(value, str) or not value:
+        raise ValueError("%s must be a non-empty lowercase identifier" % label)
+    if not RENDERER_ID_RE.fullmatch(value):
+        raise ValueError(
+            "%s %r must be a lowercase identifier starting with a letter and containing "
+            "only [a-z0-9_-]" % (label, value))
     return value
 
 
@@ -148,7 +160,8 @@ def _validate_renderer(config, expected_id, path):
     _require_dict(config, "renderer config %s" % expected_id)
     if config.get("schema") != RENDERER_SCHEMA:
         raise ValueError("unsupported renderer config schema in %s" % path)
-    if config.get("id") != expected_id:
+    config_id = _validate_renderer_id(config.get("id"), "renderer config id")
+    if config_id != expected_id:
         raise ValueError("renderer config id %r does not match key %r" % (config.get("id"), expected_id))
     _require_string(config.get("adapter"), "renderer.adapter")
     plugin = _require_dict(config.get("plugin"), "renderer.plugin")
@@ -156,18 +169,32 @@ def _validate_renderer(config, expected_id, path):
     capabilities = _require_dict(config.get("capabilities"), "renderer.capabilities")
     lights = _require_dict(config.get("lights"), "renderer.lights")
     supported_lights = capabilities.get("lights")
-    if not isinstance(supported_lights, list) or any(kind not in LIGHT_KINDS for kind in supported_lights):
-        raise ValueError("renderer.capabilities.lights must list supported light kinds")
+    if (not isinstance(supported_lights, list) or not supported_lights
+            or any(kind not in LIGHT_KINDS for kind in supported_lights)):
+        raise ValueError("renderer.capabilities.lights must be a non-empty list of supported light kinds")
+    if len(set(supported_lights)) != len(supported_lights):
+        raise ValueError("renderer.capabilities.lights must not contain duplicates")
+    for kind in supported_lights:
+        if kind not in lights:
+            raise ValueError("renderer declares light kind %r but has no light config" % kind)
+    for kind in lights:
+        if kind not in LIGHT_KINDS:
+            raise ValueError("unknown light kind %r in renderer.lights" % kind)
+        if kind not in supported_lights:
+            raise ValueError(
+                "renderer.lights.%s is not listed in capabilities.lights" % kind)
     for capability in ("experiment", "analysis", "conversion"):
         values = capabilities.get(capability, [])
         if not isinstance(values, list) or any(kind not in LIGHT_KINDS for kind in values):
             raise ValueError("renderer.capabilities.%s must list light kinds" % capability)
-    for kind in supported_lights:
-        if kind not in lights:
-            raise ValueError("renderer declares light kind %r but has no light config" % kind)
+        if len(set(values)) != len(values):
+            raise ValueError("renderer.capabilities.%s must not contain duplicates" % capability)
+        unsupported = [kind for kind in values if kind not in supported_lights]
+        if unsupported:
+            raise ValueError(
+                "renderer.capabilities.%s lists unsupported light kind(s): %s"
+                % (capability, ", ".join(unsupported)))
     for kind, light_cfg in lights.items():
-        if kind not in LIGHT_KINDS:
-            raise ValueError("unknown light kind %r in renderer.lights" % kind)
         light_label = "renderer.lights.%s" % kind
         _require_dict(light_cfg, light_label)
         _require_string(light_cfg.get("node_type"), "%s.node_type" % light_label)
@@ -279,7 +306,7 @@ class Registry:
         self._manifest = copy.deepcopy(manifest)
         self._renderers = {}
         for renderer_id, relpath in renderer_entries.items():
-            _require_string(renderer_id, "renderer id")
+            _validate_renderer_id(renderer_id, "renderer manifest key")
             _require_string(relpath, "renderer path for %s" % renderer_id)
             cfg_path = os.path.abspath(os.path.join(self._manifest_dir, relpath))
             if not os.path.isfile(cfg_path):
