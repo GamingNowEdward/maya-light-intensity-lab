@@ -337,6 +337,12 @@ def main(argv=None):
                 "connection": _read_connections(
                     cmds, shape, dome_cfg.get("connection_attrs")),
             }
+            texture_readback = {}
+            for attr in dome_cfg.get("texture_readback_attrs", []):
+                if cmds.objExists("%s.%s" % (shape, attr)):
+                    texture_readback[attr] = mu.get_attr(cmds, "%s.%s" % (shape, attr))
+            if texture_readback:
+                texture_info["shape_texture_readback"] = texture_readback
             report["texture"] = texture_info
 
         renderer_cfg = registry.renderer_config(renderer)

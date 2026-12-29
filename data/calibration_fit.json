@@ -77,6 +77,983 @@
         "mean_abs_rel_error": 7.491729514499194e-05,
         "rms_rel_error": 0.00010317947651862612
       }
+    },
+    "renderman": {
+      "schema": "maya_light_lab_renderman_calibration_v1",
+      "scope": {
+        "light": "1x1 cm white PxrRectLight at [-2.8, 2.8, 3.5] cm, aimed at origin",
+        "receiver": "4x4 cm PxrDiffuse plane (diffuseColor 0.5), orthographic width 1.6 cm, 256x256",
+        "lighting": "RIS PxrPathTracer, maxIndirectBounces=0 (direct only), fixed 64 samples/pixel, no tone map/denoise",
+        "output": "un-tone-mapped 32-bit float linear EXR, Rec.709-weighted mean luma over full frame",
+        "historical_reference": "Arnold normalize=True g_arnold from data/mapping.json (unchanged)",
+        "size_convention": "At equal transform scale historical Arnold aiAreaLight has 2x the physical edge length of PxrRectLight; lab 1x1 values were measured at the same transform scale and therefore include the 1x1 vs 2x2 kernel ratio."
+      },
+      "historical_arnold_reference": {
+        "g_arnold": 0.0036123058129980483,
+        "mapping_source": "data/mapping.json"
+      },
+      "renderer_and_settings": {
+        "renderer": "renderman",
+        "maya_version": "2027",
+        "maya_api_version": 20270300,
+        "plugin": {
+          "name": "RenderMan_for_Maya.py",
+          "loaded": true,
+          "version": "28.0 @ 2437931"
+        },
+        "settings": {
+          "render_variant": "ris",
+          "hider_min_samples": null,
+          "hider_max_samples": null,
+          "pixel_variance": 0.0,
+          "integrator": "PxrPathTracer",
+          "integrator_settings": {
+            "maxIndirectBounces": 0,
+            "numLightSamples": 2
+          },
+          "display_driver": {
+            "asrgba": true,
+            "compression": "zips",
+            "exrpixeltype": "float",
+            "storage": "scanline"
+          },
+          "thread_limit": 20,
+          "thread_hook_readback_present": true,
+          "camera_film_aperture": [
+            {
+              "camera": "lab_orthoShape1",
+              "before": {
+                "horizontalFilmAperture": 1.4173200000000001,
+                "verticalFilmAperture": 0.94488,
+                "filmFit": 0
+              },
+              "after": {
+                "horizontalFilmAperture": 2.0,
+                "verticalFilmAperture": 2.0,
+                "filmFit": 0
+              }
+            }
+          ]
+        }
+      },
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "size_alignment": {
+        "status": "normalized_measured_validated; default_measured_validated",
+        "previous_status": "normalized_measured_validated; default_derived_unverified",
+        "derivation": {
+          "rm_avg_kernel_unit1": 0.02351062293957941,
+          "arn_avg_kernel_unit2": 0.022698415121925587,
+          "C_R_abs_per_J": 0.15915494097450655,
+          "C_A_abs_per_J": 0.15914352581862568,
+          "C_R_over_C_A": 1.0000717286852994,
+          "kernel_ratio_rm_same_scale_over_arn_physical": 1.035782578355846,
+          "historical_same_scale_k": 1.0358568736784475,
+          "decomposition_residual_pct": 0.0,
+          "quadrature": {
+            "n_view": 24,
+            "n_light": 32
+          },
+          "formula": "C_R = g_R / K_avg(RenderMan 1x1 physical); C_A = g_A / K_avg(Arnold 2x2 physical); k_legacy = g_R/g_A = (C_R/C_A) * K_avg(1x1)/K_avg(2x2)"
+        },
+        "quadrature_convergence": {
+          "primary": {
+            "n_view": 24,
+            "n_light": 32
+          },
+          "reference": {
+            "n_view": 32,
+            "n_light": 48
+          },
+          "C_R_over_C_A_reference": 1.0000717286853007,
+          "relative_difference": -1.3322676295501878e-15
+        },
+        "lab_scale_probes": {
+          "0.5": {
+            "light_scale_transform": 0.5,
+            "render_man_physical_side_cm": 0.5,
+            "arnold_physical_side_cm": 1.0,
+            "normalized_predicted_ratio_to_unit": 1.0090497763987534,
+            "normalized_observed_ratio_to_unit": 1.0090497078237894,
+            "normalized_residual_pct": -6.7959941674189395e-06,
+            "default_predicted_ratio_to_unit": 0.25226244409968834,
+            "default_observed_ratio_to_unit": 0.25226242695594736,
+            "default_residual_pct": -6.7959941674189395e-06,
+            "arnold_predicted_ratio_to_unit": 1.035782578355846,
+            "arnold_observed_ratio_to_unit": 1.0357587562288704,
+            "arnold_residual_pct": -0.0022999157809233672
+          },
+          "2.0": {
+            "light_scale_transform": 2.0,
+            "render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "normalized_predicted_ratio_to_unit": 0.9654535815685897,
+            "normalized_observed_ratio_to_unit": 0.9654533334629991,
+            "normalized_residual_pct": -2.5698344841007525e-05,
+            "default_predicted_ratio_to_unit": 3.861814326274359,
+            "default_observed_ratio_to_unit": 3.8618133338519964,
+            "default_residual_pct": -2.5698344841007525e-05,
+            "arnold_predicted_ratio_to_unit": 0.8794954092929509,
+            "arnold_observed_ratio_to_unit": 0.8795866988865038,
+            "arnold_residual_pct": 0.010379769193602506
+          }
+        }
+      },
+      "modes": {
+        "default": {
+          "pxr_rect_light_areaNormalize": false,
+          "run_id": "renderman_calibration_default",
+          "through_origin_g": 0.003741831806222641,
+          "legacy_arnold_per_effective_same_scale": 1.0358568736784475,
+          "area_power_measured_from_cases": 1,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "validation_status": "validated_by_size_aligned_default_real_cm_8_shapes_and_geometry_8_conditions",
+          "case_count": 11,
+          "calibration": {
+            "through_origin": {
+              "g": 0.003741831806222641,
+              "n": 9,
+              "max_abs_rel_error": 1.697567643689436e-07,
+              "mean_abs_rel_error": 5.867979762442515e-08,
+              "rms_rel_error": 7.66441526742463e-08,
+              "residuals_rel": [
+                -4.669843588925226e-08,
+                -1.1277788234124444e-07,
+                -4.6879782428672665e-08,
+                -1.697567643689436e-07,
+                -5.369024692169693e-08,
+                -5.205812808677642e-08,
+                -3.6187932157064556e-08,
+                -5.846091010616582e-09,
+                4.2229154155589285e-09
+              ],
+              "native_effective": [
+                8.0,
+                32.0,
+                128.0,
+                32.0,
+                128.0,
+                512.0,
+                128.0,
+                512.0,
+                2048.0
+              ],
+              "measured_mean_luma": [
+                0.029934655847682734,
+                0.11973863130299378,
+                0.4789544936497805,
+                0.11973863812556829,
+                0.47895449691168324,
+                1.9158179845198902,
+                0.47895448852887057,
+                1.915817895986038,
+                7.663271506782621
+              ]
+            },
+            "free_law": {
+              "renderer": "renderman",
+              "n": 9,
+              "c0": -5.588179843643218,
+              "intensity_exponent": 0.9999999797367478,
+              "intensity_exponent_stderr": 1.4210369078664467e-08,
+              "rms_ln_residual": 3.939950904636997e-08,
+              "max_abs_rel_residual": 8.569404941205505e-08,
+              "mean_abs_rel_residual": 2.9617298255877088e-08,
+              "residuals_rel": [
+                -6.545512676314758e-08,
+                2.6945681241841157e-08,
+                -1.2631065637869199e-08,
+                8.569404941205505e-08,
+                -4.051126767379287e-09,
+                2.0638112996351765e-08,
+                -1.978396879653843e-08,
+                -2.3804451965148132e-08,
+                -7.552100722563182e-09
+              ],
+              "exposure_coefficient": 0.6931471673992661,
+              "exposure_coefficient_stderr": 9.849877261592493e-09,
+              "implied_exposure_base": 1.9999999736786418,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            },
+            "cases": [
+              {
+                "case_id": "cal_renderman_i032_e-02",
+                "intensity": 32.0,
+                "exposure": -2.0,
+                "native_effective": 8.0,
+                "measured_mean_luma": 0.029934655847682734,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "0cfa25fb6fb3fd0955fec1060acb853bf4584e61b5d17b98ae960e05ffeebb69",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i032_e+00",
+                "intensity": 32.0,
+                "exposure": 0.0,
+                "native_effective": 32.0,
+                "measured_mean_luma": 0.11973863130299378,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "fc5fa29b2bdec4194c682c20f8a0821be389fd25fa3f1038b7817155144147f3",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i032_e+02",
+                "intensity": 32.0,
+                "exposure": 2.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.4789544936497805,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "93c55dc4c55ad5cb02df122e642cdaebf8c85bd455c1cf1152db39b9c7c21804",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e-02",
+                "intensity": 128.0,
+                "exposure": -2.0,
+                "native_effective": 32.0,
+                "measured_mean_luma": 0.11973863812556829,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "a58368687d4b0bd94d093987eacb249b339a3368cbc7576dd207e51ef8a4c3b6",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e+00",
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.47895449691168324,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "e35a246bfef2a785f7bf02d653c5be6fc7a63722928f0952549006e7b5a2e0ca",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e+02",
+                "intensity": 128.0,
+                "exposure": 2.0,
+                "native_effective": 512.0,
+                "measured_mean_luma": 1.9158179845198902,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "3aed0cf44b7bab8d7aca7deeee72f69a7042dedfbf2f960efcb39b1325a1d428",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e-02",
+                "intensity": 512.0,
+                "exposure": -2.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.47895448852887057,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "f94a791bc7d3a50a4eac99acdbd784fe63e955b96756ebcc64e882561111b0e5",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e+00",
+                "intensity": 512.0,
+                "exposure": 0.0,
+                "native_effective": 512.0,
+                "measured_mean_luma": 1.915817895986038,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "53c2b2d29e4fc31c9aa6bacb3790637fec5dd277d7b493dee3431d062d95dfc1",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e+02",
+                "intensity": 512.0,
+                "exposure": 2.0,
+                "native_effective": 2048.0,
+                "measured_mean_luma": 7.663271506782621,
+                "exr_relpath": "renders/renderman/raw.0009.exr",
+                "exr_sha256": "5a140addcd8d2bb050f6be2d44c407883db0e0a0c6fe085d3bdc238656ea5fcd",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              }
+            ]
+          },
+          "size_probes": {
+            "probes": [
+              {
+                "case_id": "size_renderman_s0.50",
+                "light_scale": 0.5,
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.12082221730543097,
+                "ratio_to_unit_scale_prediction": 0.25226242695594736,
+                "exr_relpath": "renders/renderman/raw.0010.exr",
+                "exr_sha256": "a2ad5f8ffe4721e9a6d7cc4befeae18dca37a680efe3ed490073aa1b9337d0aa"
+              },
+              {
+                "case_id": "size_renderman_s2.00",
+                "light_scale": 2.0,
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 1.849632763174668,
+                "ratio_to_unit_scale_prediction": 3.8618133338519964,
+                "exr_relpath": "renders/renderman/raw.0011.exr",
+                "exr_sha256": "32c4a26f6751677d52185ae43c32b369ab56f6ac13567fa674c8b8c12527d27c"
+              }
+            ],
+            "equivalent_exponent_from_probes": -0.9935013768688084
+          }
+        },
+        "normalized": {
+          "pxr_rect_light_areaNormalize": true,
+          "run_id": "renderman_calibration_normalized",
+          "through_origin_g": 0.003741831806222641,
+          "legacy_arnold_per_effective_same_scale": 1.0358568736784475,
+          "area_power_measured_from_cases": 0,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "case_count": 11,
+          "calibration": {
+            "through_origin": {
+              "g": 0.003741831806222641,
+              "n": 9,
+              "max_abs_rel_error": 1.697567643689436e-07,
+              "mean_abs_rel_error": 5.867979762442515e-08,
+              "rms_rel_error": 7.66441526742463e-08,
+              "residuals_rel": [
+                -4.669843588925226e-08,
+                -1.1277788234124444e-07,
+                -4.6879782428672665e-08,
+                -1.697567643689436e-07,
+                -5.369024692169693e-08,
+                -5.205812808677642e-08,
+                -3.6187932157064556e-08,
+                -5.846091010616582e-09,
+                4.2229154155589285e-09
+              ],
+              "native_effective": [
+                8.0,
+                32.0,
+                128.0,
+                32.0,
+                128.0,
+                512.0,
+                128.0,
+                512.0,
+                2048.0
+              ],
+              "measured_mean_luma": [
+                0.029934655847682734,
+                0.11973863130299378,
+                0.4789544936497805,
+                0.11973863812556829,
+                0.47895449691168324,
+                1.9158179845198902,
+                0.47895448852887057,
+                1.915817895986038,
+                7.663271506782621
+              ]
+            },
+            "free_law": {
+              "renderer": "renderman",
+              "n": 9,
+              "c0": -5.588179843643218,
+              "intensity_exponent": 0.9999999797367478,
+              "intensity_exponent_stderr": 1.4210369078664467e-08,
+              "rms_ln_residual": 3.939950904636997e-08,
+              "max_abs_rel_residual": 8.569404941205505e-08,
+              "mean_abs_rel_residual": 2.9617298255877088e-08,
+              "residuals_rel": [
+                -6.545512676314758e-08,
+                2.6945681241841157e-08,
+                -1.2631065637869199e-08,
+                8.569404941205505e-08,
+                -4.051126767379287e-09,
+                2.0638112996351765e-08,
+                -1.978396879653843e-08,
+                -2.3804451965148132e-08,
+                -7.552100722563182e-09
+              ],
+              "exposure_coefficient": 0.6931471673992661,
+              "exposure_coefficient_stderr": 9.849877261592493e-09,
+              "implied_exposure_base": 1.9999999736786418,
+              "expected_exposure_coefficient_ln2": 0.6931471805599453
+            },
+            "cases": [
+              {
+                "case_id": "cal_renderman_i032_e-02",
+                "intensity": 32.0,
+                "exposure": -2.0,
+                "native_effective": 8.0,
+                "measured_mean_luma": 0.029934655847682734,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "2caed3c60a0a28f708cedeb74e6f8b69f6402d20ec4784a6d8675f41713d4ee5",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i032_e+00",
+                "intensity": 32.0,
+                "exposure": 0.0,
+                "native_effective": 32.0,
+                "measured_mean_luma": 0.11973863130299378,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "71c468ab88c3fb3cb3bbc695faa5b38fac5072c7bed94d40e0450eec76bbb333",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i032_e+02",
+                "intensity": 32.0,
+                "exposure": 2.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.4789544936497805,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "44a87cafd8282148152252e94185dcfba24e2b47b8c86b1bd902e996a9d4e438",
+                "requested": {
+                  "intensity": 32.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 32.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e-02",
+                "intensity": 128.0,
+                "exposure": -2.0,
+                "native_effective": 32.0,
+                "measured_mean_luma": 0.11973863812556829,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "206ae962c23687ee67d6074500ad82727facb7a8e9d4605f0c17455b370d7ee5",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e+00",
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.47895449691168324,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "8e51079786f8fd1044eed2d4479792ca465d673658afea2489c329881814ad2a",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i128_e+02",
+                "intensity": 128.0,
+                "exposure": 2.0,
+                "native_effective": 512.0,
+                "measured_mean_luma": 1.9158179845198902,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "2bbe3448addfd422eb5086d54865c88c8eec1bf2401638e73148f36af4633c86",
+                "requested": {
+                  "intensity": 128.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 128.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e-02",
+                "intensity": 512.0,
+                "exposure": -2.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.47895448852887057,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "ccfe7b9f40f47848461800287e41125347b450c905cd1371f57b63f07e686d59",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": -2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": -2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e+00",
+                "intensity": 512.0,
+                "exposure": 0.0,
+                "native_effective": 512.0,
+                "measured_mean_luma": 1.915817895986038,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "d81027df77948b38c49b944290460d77f651cd9a17863c3ab19ae6e6f40586a8",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": 0.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": 0.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              },
+              {
+                "case_id": "cal_renderman_i512_e+02",
+                "intensity": 512.0,
+                "exposure": 2.0,
+                "native_effective": 2048.0,
+                "measured_mean_luma": 7.663271506782621,
+                "exr_relpath": "renders/renderman/raw.0009.exr",
+                "exr_sha256": "425d1fda3bd1edaba157c21710742133eade4f983eb809210231c5588a347638",
+                "requested": {
+                  "intensity": 512.0,
+                  "exposure": 2.0,
+                  "light_scale": 1.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "keyframe_readback": {
+                  "intensity": 512.0,
+                  "exposure": 2.0,
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                "role": "calibration",
+                "light_scale": 1.0
+              }
+            ]
+          },
+          "size_probes": {
+            "probes": [
+              {
+                "case_id": "size_renderman_s0.50",
+                "light_scale": 0.5,
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.48328886922172387,
+                "ratio_to_unit_scale_prediction": 1.0090497078237894,
+                "exr_relpath": "renders/renderman/raw.0010.exr",
+                "exr_sha256": "600c1600922cbc5aa67370ddc7f712bcdb0f5be75c0b59d7c2fa015a5801bbe0"
+              },
+              {
+                "case_id": "size_renderman_s2.00",
+                "light_scale": 2.0,
+                "intensity": 128.0,
+                "exposure": 0.0,
+                "native_effective": 128.0,
+                "measured_mean_luma": 0.462408190793667,
+                "ratio_to_unit_scale_prediction": 0.9654533334629991,
+                "exr_relpath": "renders/renderman/raw.0011.exr",
+                "exr_sha256": "a23ebd00f1ab373d5c24324c9cbd544446935462ce3c31534de6c88582dcf6f2"
+              }
+            ],
+            "equivalent_exponent_from_probes": -0.025360784354226135
+          }
+        }
+      },
+      "summary": {
+        "g_renderman_1x1_default": 0.003741831806222641,
+        "g_renderman_1x1_normalized": 0.003741831806222641,
+        "legacy_arnold_per_renderman_same_scale": 1.0358568736784475,
+        "legacy_arnold_per_renderman_normalized_same_scale": 1.0358568736784475,
+        "historical_published_arnold_per_renderman_default": 1.0358568736784475,
+        "historical_published_arnold_per_renderman_normalized": 1.0358568736784475,
+        "normalized_constant_measured_derived": 1.0000717286852994,
+        "arnold_per_renderman_normalized_size_aligned": 1.0000717286852994,
+        "arnold_per_renderman_default_size_aligned_derived_reference_area": 4.0002869147411975,
+        "reference_area_to_physical_area_factor": 4.0,
+        "default_vs_normalized_g_relative": 0.0,
+        "fit_max_abs_rel_error_default": 1.697567643689436e-07,
+        "fit_max_abs_rel_error_normalized": 1.697567643689436e-07,
+        "decomposition_check_pct": 0.0
+      },
+      "historical_published_summary": {
+        "g_renderman_1x1_default": 0.003741831806222641,
+        "g_renderman_1x1_normalized": 0.003741831806222641,
+        "arnold_per_renderman_default": 1.0358568736784475,
+        "arnold_per_renderman_normalized": 1.0358568736784475,
+        "historical_note": "Published 1x1 same-transform-scale factors absorbed the 2x Arnold vs RenderMan light-size geometry difference; retained for historical comparison."
+      },
+      "free_law": {
+        "renderer": "renderman",
+        "n": 9,
+        "c0": -5.588179843643218,
+        "intensity_exponent": 0.9999999797367478,
+        "intensity_exponent_stderr": 1.4210369078664467e-08,
+        "rms_ln_residual": 3.939950904636997e-08,
+        "max_abs_rel_residual": 8.569404941205505e-08,
+        "mean_abs_rel_residual": 2.9617298255877088e-08,
+        "residuals_rel": [
+          -6.545512676314758e-08,
+          2.6945681241841157e-08,
+          -1.2631065637869199e-08,
+          8.569404941205505e-08,
+          -4.051126767379287e-09,
+          2.0638112996351765e-08,
+          -1.978396879653843e-08,
+          -2.3804451965148132e-08,
+          -7.552100722563182e-09
+        ],
+        "exposure_coefficient": 0.6931471673992661,
+        "exposure_coefficient_stderr": 9.849877261592493e-09,
+        "implied_exposure_base": 1.9999999736786418,
+        "expected_exposure_coefficient_ln2": 0.6931471805599453
+      },
+      "through_origin": {
+        "g": 0.003741831806222641,
+        "n": 9,
+        "max_abs_rel_error": 1.697567643689436e-07,
+        "mean_abs_rel_error": 5.867979762442515e-08,
+        "rms_rel_error": 7.66441526742463e-08,
+        "residuals_rel": [
+          -4.669843588925226e-08,
+          -1.1277788234124444e-07,
+          -4.6879782428672665e-08,
+          -1.697567643689436e-07,
+          -5.369024692169693e-08,
+          -5.205812808677642e-08,
+          -3.6187932157064556e-08,
+          -5.846091010616582e-09,
+          4.2229154155589285e-09
+        ],
+        "native_effective": [
+          8.0,
+          32.0,
+          128.0,
+          32.0,
+          128.0,
+          512.0,
+          128.0,
+          512.0,
+          2048.0
+        ],
+        "measured_mean_luma": [
+          0.029934655847682734,
+          0.11973863130299378,
+          0.4789544936497805,
+          0.11973863812556829,
+          0.47895449691168324,
+          1.9158179845198902,
+          0.47895448852887057,
+          1.915817895986038,
+          7.663271506782621
+        ]
+      }
     }
   },
   "consistency": {

@@ -16,7 +16,8 @@ def _selected_renderers(renderers, kind, capability="experiment", config=None):
     all_ids = reg.renderer_ids()
     if renderers is None:
         return [r for r in all_ids
-                if reg.supports_light(r, kind) and reg.supports(r, capability, kind)]
+                if reg.supports_light(r, kind) and reg.supports(r, capability, kind)
+                and not reg.experiment_opt_in(r)]
     if isinstance(renderers, str):
         renderers = [item.strip().lower() for item in renderers.split(",") if item.strip()]
     selected = []

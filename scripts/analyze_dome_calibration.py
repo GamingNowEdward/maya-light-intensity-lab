@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from light_lab.curated_store import read_json_or_none  # noqa: E402
 
 from light_lab import analysis  # noqa: E402
 from light_lab.pfm import read_pfm  # noqa: E402
@@ -344,7 +345,7 @@ def main(argv=None):
     scope_asset = dict(illumination.get("hdr_asset") or {})
     for key, value in (orientation.get("hdr_asset") or {}).items():
         scope_asset.setdefault(key, value)
-    write_json(os.path.join(args.out_dir, "dome_calibration.json"), {
+    output_payload = {
         "schema": SCHEMA,
         "scope": {
             "luminance_proxy": "full-frame mean of Rec.709-weighted raw linear EXR RGB (not ACEScg physical luminance)",
@@ -356,7 +357,12 @@ def main(argv=None):
         "illumination": illumination,
         "orientation": orientation,
         "redshift_exposure_mode_probe": redshift_probe,
-    })
+    }
+    dome_path = os.path.join(args.out_dir, "dome_calibration.json")
+    existing_dome = read_json_or_none(dome_path)
+    if isinstance(existing_dome, dict) and "renderers" in existing_dome:
+        output_payload["renderers"] = existing_dome["renderers"]
+    write_json(dome_path, output_payload)
     write_measurements_csv(os.path.join(args.out_dir, "dome_measurements.csv"), rows)
     print("wrote %s/dome_calibration.json and dome_measurements.csv" % args.out_dir)
 

@@ -5389,5 +5389,2196 @@
     "summary_document": {
       "used_for": "Cross-check of conditions, versions and boundary wording; numerical claims are stored from structured reports above."
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_real_scene_validation_v2",
+      "description": "Derived copy of light_conversion_reference.ma (lightConvert sibling reference scene) converted to RenderMan PxrRectLight, neutral Lambert (color 0.5, diffuse 1.0), single lambert geometry group, frame 1 CAM_render, 960x540, direct lighting only (GI off), 32-bit float linear EXR. Before: same-scale legacy conversion. After: xy scale x2 + source exposure controlled measurement and formal normalized constant prediction.",
+      "status": "size_aligned_validated_normalized_both_controlled_and_formal_exposures",
+      "source_scene": {
+        "scene_sha256": "b880ddf464b845c6eab966526099de3025dc7f999a24c1a0718324630f337c6a",
+        "source_scene_unchanged": true,
+        "note": "Source scene is external and read-only; derived copies live in an ignored run directory."
+      },
+      "scene_setup": {
+        "lambert": {
+          "node": "lambert1",
+          "color": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ],
+          "diffuse": 1.0,
+          "incandescence": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "geometry_group": [
+          "|GEO|lambert"
+        ],
+        "camera": {
+          "transform": "|CAMERAS|CAM_render",
+          "shape": "|CAMERAS|CAM_renderShape"
+        }
+      },
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "reference_vs_physical_area": {
+        "reference_area_cm2": "Source transform scale area per light (Key 12.96, Fill 17.64, Rim 3.24 cm^2).",
+        "physical_area_cm2": "Converted RenderMan PxrRectLight area = reference area x 4 (Key 51.84, Fill 70.56, Rim 12.96 cm^2).",
+        "reference_area_to_physical_area_factor": 4.0
+      },
+      "conversion": {
+        "mode": "RenderMan areaNormalize=True (normalized family, size-aligned)",
+        "constant_used": 1.0000717286852994,
+        "legacy_constant_for_comparison": 1.0358568736784475,
+        "size_mapping": {
+          "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+          "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+          "scale_multiplier": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 1.0
+          },
+          "reference_area_to_physical_area_factor": 4.0,
+          "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+          "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+          "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+          "status": "measured"
+        },
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "formula": "target scale xy = 2 x source aiAreaLight scale (z unchanged); PxrRectLight exposure = source aiAreaLight exposure - log2(C_R/C_A) for source intensity 1; areaNormalize=True",
+        "source_exposure_shift_ev": -0.00010347890741225291,
+        "measured_validation_status": "measured_validated_by_formal_real_scene_render",
+        "lights": [
+          {
+            "role": "Key",
+            "reference_scale": [
+              3.6,
+              3.6,
+              1.0
+            ],
+            "applied_scale": [
+              7.2,
+              7.2,
+              1.0
+            ],
+            "reference_area_cm2": 12.96,
+            "physical_area_cm2": 51.84,
+            "source_exposure": 7.800000190734863,
+            "source_intensity": 1.0,
+            "exposure_renderman": 7.799896711827451,
+            "areaNormalize": true,
+            "color": [
+              [
+                1.0,
+                0.8600000143051147,
+                0.7200000286102295
+              ]
+            ],
+            "in_default_light_set": true
+          },
+          {
+            "role": "Fill",
+            "reference_scale": [
+              4.2,
+              4.2,
+              1.0
+            ],
+            "applied_scale": [
+              8.4,
+              8.4,
+              1.0
+            ],
+            "reference_area_cm2": 17.64,
+            "physical_area_cm2": 70.56,
+            "source_exposure": 5.349999904632568,
+            "source_intensity": 1.0,
+            "exposure_renderman": 5.349896425725156,
+            "areaNormalize": true,
+            "color": [
+              [
+                0.7400000095367432,
+                0.8600000143051147,
+                1.0
+              ]
+            ],
+            "in_default_light_set": true
+          },
+          {
+            "role": "Rim",
+            "reference_scale": [
+              1.8,
+              1.8,
+              1.0
+            ],
+            "applied_scale": [
+              3.6,
+              3.6,
+              1.0
+            ],
+            "reference_area_cm2": 3.24,
+            "physical_area_cm2": 12.96,
+            "source_exposure": 8.5,
+            "source_intensity": 1.0,
+            "exposure_renderman": 8.499896521092587,
+            "areaNormalize": true,
+            "color": [
+              [
+                0.7799999713897705,
+                0.8799999952316284,
+                1.0
+              ]
+            ],
+            "in_default_light_set": true
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "condition": "A",
+          "description": {
+            "lights_active": [
+              "Key"
+            ],
+            "gi": false,
+            "diffuse_bounces": 0
+          },
+          "historical_arnold_meanY": 0.14881420057178207,
+          "historical_arnold_meanRGB": [
+            0.16917317737548598,
+            0.14548893182464762,
+            0.12180469557847343
+          ],
+          "runs": {
+            "before_formal_published": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.1657272602863986,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": 11.365218943912758,
+              "renderman_meanRGB": [
+                0.18840008104670533,
+                0.16202406625123492,
+                0.1356480730330449
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "2d40cbac2e76a7414c27e2f3747dac2a27554a4cb7a99ce451036fe626b65f48",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.1657272602863986,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 1.1136521894391276,
+                "relative_pct": 11.365218943912758,
+                "pearson": 0.9956361564099794,
+                "mean_abs_luma_diff": 0.021468203006865652,
+                "max_abs_luma_diff": 0.13504070968627924,
+                "luma_rmse": 0.03557374121734964,
+                "scaled_mean_abs_ratio": 0.14426179036932865,
+                "scaled_rmse_ratio": 0.23904802821683857,
+                "max_abs_ratio": 0.907445050051799
+              }
+            },
+            "only_exposure_scale1_source_exposure": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.17166973163101196,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": 15.358434189353654,
+              "renderman_meanRGB": [
+                0.19515551681353116,
+                0.16783375737880865,
+                0.14051198724558553
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "6c36f95405c9b166680f40b142ece2258c2af462ab86ea3474e5a75bd7a97464",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.17166973163101196,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 1.1535843418935365,
+                "relative_pct": 15.358434189353654,
+                "pearson": 0.9956361564298732,
+                "mean_abs_luma_diff": 0.026481613858623406,
+                "max_abs_luma_diff": 0.1595589326560498,
+                "luma_rmse": 0.04274592191117519,
+                "scaled_mean_abs_ratio": 0.17795085251860573,
+                "scaled_rmse_ratio": 0.28724356779752513,
+                "max_abs_ratio": 1.072202330442819
+              }
+            },
+            "only_size_scale2x_formal_exposure": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.14363558226471537,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": -3.4799221359044563,
+              "renderman_meanRGB": [
+                0.1632860840476883,
+                0.1404260292024167,
+                0.11756599322172323
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "27674a64b408bce80a1dd3760af674e0a33196648a3a5603380e6d4c9867ed83",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.14363558226471537,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 0.9652007786409554,
+                "relative_pct": -3.4799221359044563,
+                "pearson": 0.9999458456427321,
+                "mean_abs_luma_diff": 0.005204613752538607,
+                "max_abs_luma_diff": 0.09341379591673613,
+                "luma_rmse": 0.0065984484372532985,
+                "scaled_mean_abs_ratio": 0.03497390526267759,
+                "scaled_rmse_ratio": 0.04434017998215478,
+                "max_abs_ratio": 0.6277209806444313
+              }
+            },
+            "joint_scale2x_source_exposure": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.14878591387449416,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": -0.019008063195058433,
+              "renderman_meanRGB": [
+                0.1691410106488895,
+                0.14546128042733902,
+                0.1217815408435923
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "bdff9ecdfe31724e4dbd37dea9a1db186724eb0d4e7994494a3160e6e7972983",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.14878591387449416,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 0.9998099193680494,
+                "relative_pct": -0.019008063195058433,
+                "pearson": 0.9999458456449819,
+                "mean_abs_luma_diff": 0.0004129757789797824,
+                "max_abs_luma_diff": 0.08836706451028584,
+                "luma_rmse": 0.0011737813618892434,
+                "scaled_mean_abs_ratio": 0.0027751100190238852,
+                "scaled_rmse_ratio": 0.007887562862813337,
+                "max_abs_ratio": 0.5938080114045371
+              }
+            },
+            "joint_scale2x_source_exposure_hide_others": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.14878591213401035,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": -0.019009232763422812,
+              "renderman_meanRGB": [
+                0.1691410086648229,
+                0.1454612787282802,
+                0.12178153941001375
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "1c09f3649dcdce4ff5ff53560d4c98a02c9d28e686e721628e89b480c672a930",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.14878591213401035,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 0.9998099076723658,
+                "relative_pct": -0.019009232763422812,
+                "pearson": 0.9999458456446435,
+                "mean_abs_luma_diff": 0.00041297576322167395,
+                "max_abs_luma_diff": 0.08836706451028584,
+                "luma_rmse": 0.001173781426075487,
+                "scaled_mean_abs_ratio": 0.0027751099131327244,
+                "scaled_rmse_ratio": 0.007887563294131338,
+                "max_abs_ratio": 0.5938080114045371
+              }
+            },
+            "formal_exposure_scale2x_z_unchanged": {
+              "condition": "A",
+              "description": {
+                "lights_active": [
+                  "Key"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.14877523516351016,
+              "historical_arnold_meanY": 0.14881420057178207,
+              "relative_to_historical_arnold_pct": -0.026183931454260012,
+              "renderman_meanRGB": [
+                0.1691288724610282,
+                0.145450840101417,
+                0.12177279830695466
+              ],
+              "historical_arnold_meanRGB": [
+                0.16917317737548598,
+                0.14548893182464762,
+                0.12180469557847343
+              ],
+              "pfm_sha256": "b5ea5289ed470eee61ba61189460106c824c8289c95894d1aa7af6a30cb20a64",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.14877523516351016,
+                "mean_b": 0.14881420057178207,
+                "ratio_a_over_b": 0.9997381606854574,
+                "relative_pct": -0.026183931454260012,
+                "pearson": 0.9999458456430909,
+                "mean_abs_luma_diff": 0.00041345842041834777,
+                "max_abs_luma_diff": 0.08837750349342824,
+                "luma_rmse": 0.0011742199162546414,
+                "scaled_mean_abs_ratio": 0.0027783532675627405,
+                "scaled_rmse_ratio": 0.007890509855531188,
+                "max_abs_ratio": 0.5938781591666612
+              }
+            }
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_meanY": 0.14877524242195014,
+            "predicted_relative_to_historical_arnold_pct": -0.026179053935881935
+          },
+          "formal_exposure_measured": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "renderman_meanY": 0.14877523516351016,
+            "historical_arnold_meanY": 0.14881420057178207,
+            "relative_to_historical_arnold_pct": -0.026183931454260012,
+            "renderman_meanRGB": [
+              0.1691288724610282,
+              0.145450840101417,
+              0.12177279830695466
+            ],
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.14877523516351016,
+              "mean_b": 0.14881420057178207,
+              "ratio_a_over_b": 0.9997381606854574,
+              "relative_pct": -0.026183931454260012,
+              "pearson": 0.9999458456430909,
+              "mean_abs_luma_diff": 0.00041345842041834777,
+              "max_abs_luma_diff": 0.08837750349342824,
+              "luma_rmse": 0.0011742199162546414,
+              "scaled_mean_abs_ratio": 0.0027783532675627405,
+              "scaled_rmse_ratio": 0.007890509855531188,
+              "max_abs_ratio": 0.5938781591666612
+            },
+            "pfm_sha256": "b5ea5289ed470eee61ba61189460106c824c8289c95894d1aa7af6a30cb20a64"
+          },
+          "factors": {
+            "only_exposure_scale1_source_exposure": 1.0358569334600958,
+            "only_size_scale2x_formal_exposure": 0.8666985866808763,
+            "joint_scale2x_source_exposure": 0.8977757408007135,
+            "formal_exposure_scale2x_z_unchanged": 0.8977113053483592,
+            "multiplicative_residual_joint_vs_product": 6.318527923099282e-10,
+            "before_over_historical_arnold": 11.365218943912758,
+            "joint_over_historical_arnold": -0.019008063195058433,
+            "predicted_formal_over_historical_arnold_pct": -0.026179053935881935,
+            "formal_measured_over_historical_arnold_pct": -0.026183931454260012
+          }
+        },
+        {
+          "condition": "B",
+          "description": {
+            "lights_active": [
+              "Fill"
+            ],
+            "gi": false,
+            "diffuse_bounces": 0
+          },
+          "historical_arnold_meanY": 0.028393843319891497,
+          "historical_arnold_meanRGB": [
+            0.024877507853829268,
+            0.028911699107607644,
+            0.03361825413305277
+          ],
+          "runs": {
+            "before_formal_published": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.04095819657056797,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": 44.25027323396699,
+              "renderman_meanRGB": [
+                0.035885873793139726,
+                0.04170520467865829,
+                0.048494424043906574
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "4e3e2430e32d1665d0264447d0540c987e6113af7cc8d2d11a6035e12e509a0e",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.04095819657056797,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 1.4425027323396702,
+                "relative_pct": 44.25027323396702,
+                "pearson": 0.9871279142418694,
+                "mean_abs_luma_diff": 0.013113561589950064,
+                "max_abs_luma_diff": 0.07948669432401659,
+                "luma_rmse": 0.02154123715022867,
+                "scaled_mean_abs_ratio": 0.46184524730272325,
+                "scaled_rmse_ratio": 0.7586587313151022,
+                "max_abs_ratio": 2.799434138890654
+              }
+            },
+            "only_exposure_scale1_source_exposure": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.04242682917189013,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": 49.42263607606701,
+              "renderman_meanRGB": [
+                0.03717262850331995,
+                0.043200623085548485,
+                0.0502332786883663
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "d301af0699898ec1e8d0b927792400c4623ad3e856cbf60f7ab489167157ba87",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.04242682917189013,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 1.4942263607606703,
+                "relative_pct": 49.42263607606703,
+                "pearson": 0.9871279142922652,
+                "mean_abs_luma_diff": 0.014541831258661214,
+                "max_abs_luma_diff": 0.08504743968546391,
+                "luma_rmse": 0.023511081016053866,
+                "scaled_mean_abs_ratio": 0.5121473375347478,
+                "scaled_rmse_ratio": 0.828034470401653,
+                "max_abs_ratio": 2.9952774877039405
+              }
+            },
+            "only_size_scale2x_formal_exposure": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.027407397077851326,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": -3.4741554037846956,
+              "renderman_meanRGB": [
+                0.024013225063307633,
+                0.027907261563545546,
+                0.03245030414327351
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "7c7a5c5fcd8ec21286acf8eedfcc79e549e72ca67aab698e092e410fef850174",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.027407397077851326,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 0.9652584459621532,
+                "relative_pct": -3.4741554037846845,
+                "pearson": 0.9998998392887642,
+                "mean_abs_luma_diff": 0.0009938549327128889,
+                "max_abs_luma_diff": 0.0157585912823677,
+                "luma_rmse": 0.0012833867130355122,
+                "scaled_mean_abs_ratio": 0.03500247999243686,
+                "scaled_rmse_ratio": 0.045199471539537135,
+                "max_abs_ratio": 0.5550002901976964
+              }
+            },
+            "joint_scale2x_source_exposure": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.02839014043766411,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": -0.013041144820269412,
+              "renderman_meanRGB": [
+                0.02487426386859796,
+                0.028907928785589402,
+                0.03361386802973194
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "d78f175a1ed4b6677a38d7b60821af9a7b25b729391cdb60c8b5b46d4bb8b0b8",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.02839014043766411,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 0.9998695885517975,
+                "relative_pct": -0.013041144820247208,
+                "pearson": 0.999899839294443,
+                "mean_abs_luma_diff": 0.00018609020620472406,
+                "max_abs_luma_diff": 0.014190868745744233,
+                "luma_rmse": 0.0003111653946819161,
+                "scaled_mean_abs_ratio": 0.006553892831913929,
+                "scaled_rmse_ratio": 0.010958903702336313,
+                "max_abs_ratio": 0.4997868230047859
+              }
+            },
+            "joint_scale2x_source_exposure_hide_others": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.02839014043766411,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": -0.013041144820269412,
+              "renderman_meanRGB": [
+                0.02487426386859796,
+                0.028907928785589402,
+                0.03361386802973194
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "d78f175a1ed4b6677a38d7b60821af9a7b25b729391cdb60c8b5b46d4bb8b0b8",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.02839014043766411,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 0.9998695885517975,
+                "relative_pct": -0.013041144820247208,
+                "pearson": 0.999899839294443,
+                "mean_abs_luma_diff": 0.00018609020620472406,
+                "max_abs_luma_diff": 0.014190868745744233,
+                "luma_rmse": 0.0003111653946819161,
+                "scaled_mean_abs_ratio": 0.006553892831913929,
+                "scaled_rmse_ratio": 0.010958903702336313,
+                "max_abs_ratio": 0.4997868230047859
+              }
+            },
+            "formal_exposure_scale2x_z_unchanged": {
+              "condition": "B",
+              "description": {
+                "lights_active": [
+                  "Fill"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.028388103308205244,
+              "historical_arnold_meanY": 0.028393843319891497,
+              "relative_to_historical_arnold_pct": -0.020215691203140373,
+              "renderman_meanRGB": [
+                0.024872478787156142,
+                0.028905854272140454,
+                0.03361145903907198
+              ],
+              "historical_arnold_meanRGB": [
+                0.024877507853829268,
+                0.028911699107607644,
+                0.03361825413305277
+              ],
+              "pfm_sha256": "fd19ee1bf8bf9a2927e163dcc415b47679d88dbcd96ba0ecc5587030c3517fd4",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.028388103308205244,
+                "mean_b": 0.028393843319891494,
+                "ratio_a_over_b": 0.9997978430879687,
+                "relative_pct": -0.02021569120312927,
+                "pearson": 0.9998998392829369,
+                "mean_abs_luma_diff": 0.00018609256885383533,
+                "max_abs_luma_diff": 0.014194119976460931,
+                "luma_rmse": 0.00031119414541068365,
+                "scaled_mean_abs_ratio": 0.006553976041822664,
+                "scaled_rmse_ratio": 0.010959916271450106,
+                "max_abs_ratio": 0.49990132778246144
+              }
+            }
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_meanY": 0.02838810419627197,
+            "predicted_relative_to_historical_arnold_pct": -0.02021256352958689
+          },
+          "formal_exposure_measured": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "renderman_meanY": 0.028388103308205244,
+            "historical_arnold_meanY": 0.028393843319891497,
+            "relative_to_historical_arnold_pct": -0.020215691203140373,
+            "renderman_meanRGB": [
+              0.024872478787156142,
+              0.028905854272140454,
+              0.03361145903907198
+            ],
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.028388103308205244,
+              "mean_b": 0.028393843319891494,
+              "ratio_a_over_b": 0.9997978430879687,
+              "relative_pct": -0.02021569120312927,
+              "pearson": 0.9998998392829369,
+              "mean_abs_luma_diff": 0.00018609256885383533,
+              "max_abs_luma_diff": 0.014194119976460931,
+              "luma_rmse": 0.00031119414541068365,
+              "scaled_mean_abs_ratio": 0.006553976041822664,
+              "scaled_rmse_ratio": 0.010959916271450106,
+              "max_abs_ratio": 0.49990132778246144
+            },
+            "pfm_sha256": "fd19ee1bf8bf9a2927e163dcc415b47679d88dbcd96ba0ecc5587030c3517fd4"
+          },
+          "factors": {
+            "only_exposure_scale1_source_exposure": 1.0358568668616015,
+            "only_size_scale2x_formal_exposure": 0.6691553674886634,
+            "joint_scale2x_source_exposure": 0.6931491817211722,
+            "formal_exposure_scale2x_z_unchanged": 0.6930994449253796,
+            "multiplicative_residual_joint_vs_product": -9.943865730832613e-10,
+            "before_over_historical_arnold": 44.25027323396699,
+            "joint_over_historical_arnold": -0.013041144820269412,
+            "predicted_formal_over_historical_arnold_pct": -0.02021256352958689,
+            "formal_measured_over_historical_arnold_pct": -0.020215691203140373
+          }
+        },
+        {
+          "condition": "C",
+          "description": {
+            "lights_active": [
+              "Rim"
+            ],
+            "gi": false,
+            "diffuse_bounces": 0
+          },
+          "historical_arnold_meanY": 0.12076046110238711,
+          "historical_arnold_meanRGB": [
+            0.10859201954563374,
+            0.12251408580765215,
+            0.13922054816277785
+          ],
+          "runs": {
+            "before_formal_published": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.11423361578595946,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -5.404786680049067,
+              "renderman_meanRGB": [
+                0.10272285567425704,
+                0.1158924598035492,
+                0.13169597532013877
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "74faf56173848ea871d3624410fbd1e981cce8165354f55f6bf737850ee819e0",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.11423361578595946,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.9459521331995093,
+                "relative_pct": -5.404786680049067,
+                "pearson": 0.9861171557882579,
+                "mean_abs_luma_diff": 0.016749303605942838,
+                "max_abs_luma_diff": 0.44046818205714233,
+                "luma_rmse": 0.03989771973901774,
+                "scaled_mean_abs_ratio": 0.13869857280307907,
+                "scaled_rmse_ratio": 0.33038727556025427,
+                "max_abs_ratio": 3.6474536287476584
+              }
+            },
+            "only_exposure_scale1_source_exposure": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.11832971204920566,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -2.012868310531324,
+              "renderman_meanRGB": [
+                0.10640620563596254,
+                0.120048037748746,
+                0.13641822899026146
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "f2e471410c99f518a24dc0330d8b77bc79ac9c1a9fe35d583806a685fefcc749",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.11832971204920566,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.9798713168946868,
+                "relative_pct": -2.012868310531324,
+                "pearson": 0.9861171557723833,
+                "mean_abs_luma_diff": 0.017605334392692542,
+                "max_abs_luma_diff": 0.4733825973689555,
+                "luma_rmse": 0.04160361212334699,
+                "scaled_mean_abs_ratio": 0.14578724055852857,
+                "scaled_rmse_ratio": 0.34451352490343046,
+                "max_abs_ratio": 3.9200131652991677
+              }
+            },
+            "only_size_scale2x_formal_exposure": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.11656959396694608,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -3.470396764954209,
+              "renderman_meanRGB": [
+                0.10482344880938196,
+                0.11826235990233458,
+                0.1343890436000246
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "b9b6c6f5a449ec9e7271da5f6c6427e02b37e743097651dc03f0d672d3aa4897",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.11656959396694608,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.9652960323504579,
+                "relative_pct": -3.470396764954209,
+                "pearson": 0.9999231603995276,
+                "mean_abs_luma_diff": 0.0043655246979940965,
+                "max_abs_luma_diff": 0.37396308118104926,
+                "luma_rmse": 0.00962187048243041,
+                "scaled_mean_abs_ratio": 0.03615028179043448,
+                "scaled_rmse_ratio": 0.07967732480147188,
+                "max_abs_ratio": 3.0967344590046206
+              }
+            },
+            "joint_scale2x_source_exposure": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.1207494518144347,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -0.009116632921002399,
+              "renderman_meanRGB": [
+                0.10858211996703213,
+                0.12250291581569335,
+                0.13920786313102196
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "71a2bbfa200dcc699c96df98f6797719d53cc43fc7e38d040c5d6e9a9b31ebb2",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.1207494518144347,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.99990883367079,
+                "relative_pct": -0.009116632921002399,
+                "pearson": 0.99992316040092,
+                "mean_abs_luma_diff": 0.000907918555800666,
+                "max_abs_luma_diff": 0.3610700590670108,
+                "luma_rmse": 0.0029036274176695957,
+                "scaled_mean_abs_ratio": 0.00751834290389869,
+                "scaled_rmse_ratio": 0.024044520790689486,
+                "max_abs_ratio": 2.989969198286486
+              }
+            },
+            "joint_scale2x_source_exposure_hide_others": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.12074945019958291,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -0.009117970156524713,
+              "renderman_meanRGB": [
+                0.10858211851347907,
+                0.12250291417291666,
+                0.13920786131782936
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "86e984f695afd1f39009cc92ca2aff4c5e1cee983892f4b23ce6e96b784f1bd2",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.12074945019958291,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.9999088202984348,
+                "relative_pct": -0.009117970156524713,
+                "pearson": 0.9999231604423191,
+                "mean_abs_luma_diff": 0.0009079183884798024,
+                "max_abs_luma_diff": 0.36107006540298453,
+                "luma_rmse": 0.0029036267086444576,
+                "scaled_mean_abs_ratio": 0.007518341518338698,
+                "scaled_rmse_ratio": 0.02404451491935435,
+                "max_abs_ratio": 2.9899692507537727
+              }
+            },
+            "formal_exposure_scale2x_z_unchanged": {
+              "condition": "C",
+              "description": {
+                "lights_active": [
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.12074075771245647,
+              "historical_arnold_meanY": 0.12076046110238711,
+              "relative_to_historical_arnold_pct": -0.016316093654145103,
+              "renderman_meanRGB": [
+                0.1085743070592735,
+                0.12249409533044169,
+                0.13919782619561002
+              ],
+              "historical_arnold_meanRGB": [
+                0.10859201954563374,
+                0.12251408580765215,
+                0.13922054816277785
+              ],
+              "pfm_sha256": "63a35f11a0ed29e69016567a215478dd8709f90d174d82814b24ec16b52fdec4",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.12074075771245647,
+                "mean_b": 0.12076046110238711,
+                "ratio_a_over_b": 0.9998368390634585,
+                "relative_pct": -0.016316093654145103,
+                "pearson": 0.9999231603982869,
+                "mean_abs_luma_diff": 0.000907918824534996,
+                "max_abs_luma_diff": 0.3610968616008758,
+                "luma_rmse": 0.0029040491667287126,
+                "scaled_mean_abs_ratio": 0.007518345129249005,
+                "scaled_rmse_ratio": 0.024048013233954994,
+                "max_abs_ratio": 2.9901911462123247
+              }
+            }
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_meanY": 0.12074079123621731,
+            "predicted_relative_to_historical_arnold_pct": -0.016288333110225928
+          },
+          "formal_exposure_measured": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "renderman_meanY": 0.12074075771245647,
+            "historical_arnold_meanY": 0.12076046110238711,
+            "relative_to_historical_arnold_pct": -0.016316093654145103,
+            "renderman_meanRGB": [
+              0.1085743070592735,
+              0.12249409533044169,
+              0.13919782619561002
+            ],
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.12074075771245647,
+              "mean_b": 0.12076046110238711,
+              "ratio_a_over_b": 0.9998368390634585,
+              "relative_pct": -0.016316093654145103,
+              "pearson": 0.9999231603982869,
+              "mean_abs_luma_diff": 0.000907918824534996,
+              "max_abs_luma_diff": 0.3610968616008758,
+              "luma_rmse": 0.0029040491667287126,
+              "scaled_mean_abs_ratio": 0.007518345129249005,
+              "scaled_rmse_ratio": 0.024048013233954994,
+              "max_abs_ratio": 2.9901911462123247
+            },
+            "pfm_sha256": "63a35f11a0ed29e69016567a215478dd8709f90d174d82814b24ec16b52fdec4"
+          },
+          "factors": {
+            "only_exposure_scale1_source_exposure": 1.0358571882283854,
+            "only_size_scale2x_formal_exposure": 1.0204491310628174,
+            "joint_scale2x_source_exposure": 1.057039567413186,
+            "formal_exposure_scale2x_z_unchanged": 1.0569634593261015,
+            "multiplicative_residual_joint_vs_product": -2.0779089560107877e-10,
+            "before_over_historical_arnold": -5.404786680049067,
+            "joint_over_historical_arnold": -0.009116632921002399,
+            "predicted_formal_over_historical_arnold_pct": -0.016288333110225928,
+            "formal_measured_over_historical_arnold_pct": -0.016316093654145103
+          }
+        },
+        {
+          "condition": "D",
+          "description": {
+            "lights_active": [
+              "Key",
+              "Fill",
+              "Rim"
+            ],
+            "gi": false,
+            "diffuse_bounces": 0
+          },
+          "historical_arnold_meanY": 0.2979685050685932,
+          "historical_arnold_meanRGB": [
+            0.3026427048300388,
+            0.2969147168301372,
+            0.294643497850593
+          ],
+          "runs": {
+            "before_formal_published": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.3209193110741766,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": 7.702426805242402,
+              "renderman_meanRGB": [
+                0.32700632180034134,
+                0.3196223920757034,
+                0.3158425518958581
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "c8cfa2beb60f0b4d484d44c7da5795d80795ec5ca67d4a76f784520a30cef972",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.3209193110741766,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 1.077024268052424,
+                "relative_pct": 7.702426805242402,
+                "pearson": 0.9823238057268946,
+                "mean_abs_luma_diff": 0.037034405095673184,
+                "max_abs_luma_diff": 0.42489875437021263,
+                "luma_rmse": 0.054392841993941655,
+                "scaled_mean_abs_ratio": 0.12428966305397868,
+                "scaled_rmse_ratio": 0.18254560823943547,
+                "max_abs_ratio": 1.425985455316493
+              }
+            },
+            "only_exposure_scale1_source_exposure": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.33243750898976054,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": 11.568002434764878,
+              "renderman_meanRGB": [
+                0.3387431932990175,
+                0.3310940134669515,
+                0.3271782224768111
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "20566bef2f9030be4aea8c50888a5d52f17a45874179e4459f0df85f6125c12a",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.33243750898976054,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 1.1156800243476488,
+                "relative_pct": 11.568002434764878,
+                "pearson": 0.982331265271569,
+                "mean_abs_luma_diff": 0.0437489149548365,
+                "max_abs_luma_diff": 0.4631043075919151,
+                "luma_rmse": 0.06357405707224247,
+                "scaled_mean_abs_ratio": 0.14682395693049968,
+                "scaled_rmse_ratio": 0.2133583113343054,
+                "max_abs_ratio": 1.55420556103843
+              }
+            },
+            "only_size_scale2x_formal_exposure": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.28760831237073053,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": -3.476942200813371,
+              "renderman_meanRGB": [
+                0.2921186528581814,
+                0.2865913701364563,
+                0.2844008151175569
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "6e97e344d83c522d65551c833dfdc9260430cd4773e597a59ec7d2b1c83bfc71",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.28760831237073053,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 0.9652305779918663,
+                "relative_pct": -3.476942200813371,
+                "pearson": 0.9997390634729533,
+                "mean_abs_luma_diff": 0.010625278647822976,
+                "max_abs_luma_diff": 0.34935198690593244,
+                "luma_rmse": 0.014492944131997814,
+                "scaled_mean_abs_ratio": 0.03565906620022478,
+                "scaled_rmse_ratio": 0.04863918127407962,
+                "max_abs_ratio": 1.1724460168215116
+              }
+            },
+            "joint_scale2x_source_exposure": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.29792148915945404,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": -0.015778818344680534,
+              "renderman_meanRGB": [
+                0.3025932010699331,
+                0.2968681398924481,
+                0.29459945929234577
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "e70808dbd4134006fdeff66f5cc344eb4d57d455f64b05df1d2bde8337ffe3f0",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.29792148915945404,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 0.9998422118165532,
+                "relative_pct": -0.015778818344680534,
+                "pearson": 0.9997385524067175,
+                "mean_abs_luma_diff": 0.003160858302479016,
+                "max_abs_luma_diff": 0.3438931765198708,
+                "luma_rmse": 0.005602565101291249,
+                "scaled_mean_abs_ratio": 0.010608028193286326,
+                "scaled_rmse_ratio": 0.018802541228313787,
+                "max_abs_ratio": 1.1541259249554097
+              }
+            },
+            "joint_scale2x_source_exposure_hide_others": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.2979133325436321,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": -0.018516227058418266,
+              "renderman_meanRGB": [
+                0.3025851707160082,
+                0.2968599726766307,
+                0.2945910358875693
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "4667f7967e31199822e482da6e42eb34879dcae051da7f56f4ecb20e486fd5d7",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.2979133325436321,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 0.9998148377294158,
+                "relative_pct": -0.018516227058418266,
+                "pearson": 0.9997385564829985,
+                "mean_abs_luma_diff": 0.0031608669066370038,
+                "max_abs_luma_diff": 0.347467310166359,
+                "luma_rmse": 0.005602567260693938,
+                "scaled_mean_abs_ratio": 0.010608057069351553,
+                "scaled_rmse_ratio": 0.018802548475397463,
+                "max_abs_ratio": 1.1661209297485016
+              }
+            },
+            "formal_exposure_scale2x_z_unchanged": {
+              "condition": "D",
+              "description": {
+                "lights_active": [
+                  "Key",
+                  "Fill",
+                  "Rim"
+                ],
+                "gi": false,
+                "diffuse_bounces": 0
+              },
+              "resolution": [
+                960,
+                540
+              ],
+              "pixels": 518400,
+              "renderman_meanY": 0.29789730760546446,
+              "historical_arnold_meanY": 0.2979685050685932,
+              "relative_to_historical_arnold_pct": -0.023894291483028685,
+              "renderman_meanRGB": [
+                0.3025679117457269,
+                0.2968441572671145,
+                0.2945765691257984
+              ],
+              "historical_arnold_meanRGB": [
+                0.3026427048300388,
+                0.2969147168301372,
+                0.294643497850593
+              ],
+              "pfm_sha256": "a8a7b1eb5a27fdfda926088ff59cfc5a33783f796954dbb2e5293c140719c1c0",
+              "spatial_vs_historical_arnold": {
+                "pixel_count": 518400,
+                "mean_a": 0.29789730760546446,
+                "mean_b": 0.2979685050685932,
+                "ratio_a_over_b": 0.9997610570851697,
+                "relative_pct": -0.023894291483028685,
+                "pearson": 0.999738846191342,
+                "mean_abs_luma_diff": 0.0031606298559402873,
+                "max_abs_luma_diff": 0.34500628119111065,
+                "luma_rmse": 0.005599583231768173,
+                "scaled_mean_abs_ratio": 0.010607261513134422,
+                "scaled_rmse_ratio": 0.018792533897094708,
+                "max_abs_ratio": 1.157861570341769
+              }
+            }
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_meanY": 0.2979001211754116,
+            "predicted_relative_to_historical_arnold_pct": -0.02295004069837736
+          },
+          "formal_exposure_measured": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "renderman_meanY": 0.29789730760546446,
+            "historical_arnold_meanY": 0.2979685050685932,
+            "relative_to_historical_arnold_pct": -0.023894291483028685,
+            "renderman_meanRGB": [
+              0.3025679117457269,
+              0.2968441572671145,
+              0.2945765691257984
+            ],
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.29789730760546446,
+              "mean_b": 0.2979685050685932,
+              "ratio_a_over_b": 0.9997610570851697,
+              "relative_pct": -0.023894291483028685,
+              "pearson": 0.999738846191342,
+              "mean_abs_luma_diff": 0.0031606298559402873,
+              "max_abs_luma_diff": 0.34500628119111065,
+              "luma_rmse": 0.005599583231768173,
+              "scaled_mean_abs_ratio": 0.010607261513134422,
+              "scaled_rmse_ratio": 0.018792533897094708,
+              "max_abs_ratio": 1.157861570341769
+            },
+            "pfm_sha256": "a8a7b1eb5a27fdfda926088ff59cfc5a33783f796954dbb2e5293c140719c1c0"
+          },
+          "factors": {
+            "only_exposure_scale1_source_exposure": 1.0358912583883793,
+            "only_size_scale2x_formal_exposure": 0.8962013267698102,
+            "joint_scale2x_source_exposure": 0.9283376814011455,
+            "formal_exposure_scale2x_z_unchanged": 0.928262330516499,
+            "multiplicative_residual_joint_vs_product": -3.1710252473615697e-05,
+            "before_over_historical_arnold": 7.702426805242402,
+            "joint_over_historical_arnold": -0.015778818344680534,
+            "predicted_formal_over_historical_arnold_pct": -0.02295004069837736,
+            "formal_measured_over_historical_arnold_pct": -0.023894291483028685
+          }
+        }
+      ],
+      "additivity": {
+        "before_formal_published": {
+          "formula": "D - (A + B + C) per RGB channel",
+          "max_abs_diff": 0.09868175536394119,
+          "mean_abs_diff": 0.0026138684468136903,
+          "channels_above_1e-6": 1524473,
+          "total_channels": 1555200
+        },
+        "joint_scale2x_source_exposure": {
+          "formula": "D - (A + B + C) per RGB channel",
+          "max_abs_diff": 0.09399509057402611,
+          "mean_abs_diff": 0.0032806508723116556,
+          "channels_above_1e-6": 1553604,
+          "total_channels": 1555200
+        },
+        "joint_scale2x_source_exposure_hide_others": {
+          "formula": "D - (A + B + C) per RGB channel",
+          "max_abs_diff": 0.08917888766154647,
+          "mean_abs_diff": 0.003280983998959337,
+          "channels_above_1e-6": 1553620,
+          "total_channels": 1555200
+        },
+        "formal_exposure_scale2x_z_unchanged": {
+          "formula": "D - (A + B + C) per RGB channel",
+          "max_abs_diff": 0.09568367875181139,
+          "mean_abs_diff": 0.0032814365875846814,
+          "channels_above_1e-6": 1553611,
+          "total_channels": 1555200
+        }
+      },
+      "isolation_intensity_zero_vs_hide_others": {
+        "A": {
+          "intensity_zero_mean": 0.14878591387449416,
+          "hide_others_mean": 0.14878591213401035,
+          "mean_relative_diff_pct": 1.1697907309482503e-06,
+          "spatial": {
+            "pixel_count": 518400,
+            "mean_a": 0.14878591387449416,
+            "mean_b": 0.14878591213401035,
+            "ratio_a_over_b": 1.0000000116979073,
+            "relative_pct": 1.1697907309482503e-06,
+            "pearson": 0.9999999999999984,
+            "mean_abs_luma_diff": 2.3976657810992997e-09,
+            "max_abs_luma_diff": 5.325093865374275e-07,
+            "luma_rmse": 6.571159094456108e-09,
+            "scaled_mean_abs_ratio": 1.611487100297332e-08,
+            "scaled_rmse_ratio": 4.416519682681728e-08,
+            "max_abs_ratio": 3.5790309640189613e-06
+          }
+        },
+        "B": {
+          "intensity_zero_mean": 0.02839014043766411,
+          "hide_others_mean": 0.02839014043766411,
+          "mean_relative_diff_pct": 0.0,
+          "spatial": {
+            "pixel_count": 518400,
+            "mean_a": 0.02839014043766411,
+            "mean_b": 0.02839014043766411,
+            "ratio_a_over_b": 1.0,
+            "relative_pct": 0.0,
+            "pearson": 1.0,
+            "mean_abs_luma_diff": 0.0,
+            "max_abs_luma_diff": 0.0,
+            "luma_rmse": 0.0,
+            "scaled_mean_abs_ratio": 0.0,
+            "scaled_rmse_ratio": 0.0,
+            "max_abs_ratio": 0.0
+          }
+        },
+        "C": {
+          "intensity_zero_mean": 0.1207494518144347,
+          "hide_others_mean": 0.12074945019958291,
+          "mean_relative_diff_pct": 1.3373574692110424e-06,
+          "spatial": {
+            "pixel_count": 518400,
+            "mean_a": 0.1207494518144347,
+            "mean_b": 0.12074945019958291,
+            "ratio_a_over_b": 1.0000000133735747,
+            "relative_pct": 1.3373574692110424e-06,
+            "pearson": 0.9999999999999939,
+            "mean_abs_luma_diff": 2.3106060475269836e-09,
+            "max_abs_luma_diff": 7.934010028742833e-06,
+            "luma_rmse": 2.6404332462086634e-08,
+            "scaled_mean_abs_ratio": 1.913554093793269e-08,
+            "scaled_rmse_ratio": 2.1867041562875654e-07,
+            "max_abs_ratio": 6.570638636970157e-05
+          }
+        },
+        "D": {
+          "intensity_zero_mean": 0.29792148915945404,
+          "hide_others_mean": 0.2979133325436321,
+          "mean_relative_diff_pct": 0.002737915672423874,
+          "spatial": {
+            "pixel_count": 518400,
+            "mean_a": 0.29792148915945404,
+            "mean_b": 0.2979133325436321,
+            "ratio_a_over_b": 1.0000273791567242,
+            "relative_pct": 0.002737915672423874,
+            "pearson": 0.9998870955837633,
+            "mean_abs_luma_diff": 0.0017183409131531773,
+            "max_abs_luma_diff": 0.08382834088802338,
+            "luma_rmse": 0.0036813020582547405,
+            "scaled_mean_abs_ratio": 0.005767922162065407,
+            "scaled_rmse_ratio": 0.01235695639004535,
+            "max_abs_ratio": 0.2813849926496524
+          }
+        }
+      },
+      "summary": {
+        "before_formal_published": {
+          "max_abs_relative_meanY_difference_vs_historical_arnold_pct": 44.25027323396699,
+          "relative_meanY_difference_vs_historical_arnold_pct": {
+            "A": 11.365218943912758,
+            "B": 44.25027323396699,
+            "C": -5.404786680049067,
+            "D": 7.702426805242402
+          }
+        },
+        "after_controlled_scale2x_source_exposure": {
+          "max_abs_relative_meanY_difference_vs_historical_arnold_pct": 0.019008063195058433,
+          "relative_meanY_difference_vs_historical_arnold_pct": {
+            "A": -0.019008063195058433,
+            "B": -0.013041144820269412,
+            "C": -0.009116632921002399,
+            "D": -0.015778818344680534
+          },
+          "spatial_pearson": {
+            "A": 0.9999458456449819,
+            "B": 0.999899839294443,
+            "C": 0.99992316040092,
+            "D": 0.9997385524067175
+          },
+          "spatial_scaled_mean_abs_ratio": {
+            "A": 0.0027751100190238852,
+            "B": 0.006553892831913929,
+            "C": 0.00751834290389869,
+            "D": 0.010608028193286326
+          }
+        },
+        "after_formal_constant_prediction": {
+          "max_abs_relative_meanY_difference_vs_historical_arnold_pct": 0.026179053935881935,
+          "relative_meanY_difference_vs_historical_arnold_pct": {
+            "A": -0.026179053935881935,
+            "B": -0.02021256352958689,
+            "C": -0.016288333110225928,
+            "D": -0.02295004069837736
+          }
+        },
+        "after_formal_exposure_measured": {
+          "max_abs_relative_meanY_difference_vs_historical_arnold_pct": 0.026183931454260012,
+          "mean_abs_relative_meanY_difference_vs_historical_arnold_pct": 0.021652501948643543,
+          "relative_meanY_difference_vs_historical_arnold_pct": {
+            "A": -0.026183931454260012,
+            "B": -0.020215691203140373,
+            "C": -0.016316093654145103,
+            "D": -0.023894291483028685
+          },
+          "spatial_pearson": {
+            "A": 0.9999458456430909,
+            "B": 0.9998998392829369,
+            "C": 0.9999231603982869,
+            "D": 0.999738846191342
+          },
+          "spatial_scaled_mean_abs_ratio": {
+            "A": 0.0027783532675627405,
+            "B": 0.006553976041822664,
+            "C": 0.007518345129249005,
+            "D": 0.010607261513134422
+          }
+        },
+        "mode_status": {
+          "normalized_size_aligned": "measured_validated",
+          "default_size_aligned": "measured_validated_in_real_size_and_geometry; not_rendered_in_real_scene"
+        }
+      },
+      "run_artifacts": {
+        "before_formal_published": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "2d40cbac2e76a7414c27e2f3747dac2a27554a4cb7a99ce451036fe626b65f48",
+              "exr_sha256": "1b8a6aff223233910c6baecc8f1ed7d86a3658d9adeb997dad73dd4e39b13d1b"
+            },
+            "B": {
+              "pfm_sha256": "4e3e2430e32d1665d0264447d0540c987e6113af7cc8d2d11a6035e12e509a0e",
+              "exr_sha256": "3086f910fef672bab48bf6b586e4c89654b72ec68468fed48d6c290d797a9e9b"
+            },
+            "C": {
+              "pfm_sha256": "74faf56173848ea871d3624410fbd1e981cce8165354f55f6bf737850ee819e0",
+              "exr_sha256": "e1baaade963be3109de859452d241a3e4ef89c06fa30f77d79f0403cadd48bbb"
+            },
+            "D": {
+              "pfm_sha256": "c8cfa2beb60f0b4d484d44c7da5795d80795ec5ca67d4a76f784520a30cef972",
+              "exr_sha256": "99adc0d0bffb99a4e7ceac4eca55f50bce8b439cdc52b448086f0829adced9b0"
+            }
+          },
+          "all_logs_20_render_threads": true
+        },
+        "only_exposure_scale1_source_exposure": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "6c36f95405c9b166680f40b142ece2258c2af462ab86ea3474e5a75bd7a97464",
+              "exr_sha256": "4df9fe860fa6425e7c389ce6654cdedaea0a8e9cfda7fee5d72a28a87d1baa15"
+            },
+            "B": {
+              "pfm_sha256": "d301af0699898ec1e8d0b927792400c4623ad3e856cbf60f7ab489167157ba87",
+              "exr_sha256": "fb838ab4143b047340a8374b6d9d2192b94eb4a777c5bcf49e53ced8979740a3"
+            },
+            "C": {
+              "pfm_sha256": "f2e471410c99f518a24dc0330d8b77bc79ac9c1a9fe35d583806a685fefcc749",
+              "exr_sha256": "7091d6a505e6dd3de003b04d13441fc2b0e9b7efd9b5a3d599c6fe7fa1c097a0"
+            },
+            "D": {
+              "pfm_sha256": "20566bef2f9030be4aea8c50888a5d52f17a45874179e4459f0df85f6125c12a",
+              "exr_sha256": "f943b4a325de4254fbf7b8f4610c4e69011fe5527547468bdf4c35029c7ce622"
+            }
+          },
+          "all_logs_20_render_threads": true
+        },
+        "only_size_scale2x_formal_exposure": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "27674a64b408bce80a1dd3760af674e0a33196648a3a5603380e6d4c9867ed83",
+              "exr_sha256": "15af6e2019062b913a062c792bfb461190c445e8b51a66d59cd11413438f7f11"
+            },
+            "B": {
+              "pfm_sha256": "7c7a5c5fcd8ec21286acf8eedfcc79e549e72ca67aab698e092e410fef850174",
+              "exr_sha256": "ada37076eff3f2d099c1cc6a00b10d80f5591de08db3c88a425e750effcf7609"
+            },
+            "C": {
+              "pfm_sha256": "b9b6c6f5a449ec9e7271da5f6c6427e02b37e743097651dc03f0d672d3aa4897",
+              "exr_sha256": "c63a7d8fc86974f57482ae96485f92b56c4cdd3298e4237632705bd26395a440"
+            },
+            "D": {
+              "pfm_sha256": "6e97e344d83c522d65551c833dfdc9260430cd4773e597a59ec7d2b1c83bfc71",
+              "exr_sha256": "1e9e35229b164d248c6dc83b3167b1ad207a1c1b32032c54e9997698f441104c"
+            }
+          },
+          "all_logs_20_render_threads": true
+        },
+        "joint_scale2x_source_exposure": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "bdff9ecdfe31724e4dbd37dea9a1db186724eb0d4e7994494a3160e6e7972983",
+              "exr_sha256": "8f6c7ce813cc5de18ac99b34a15b811c0039386cba9220f621e8e0766fdac70f"
+            },
+            "B": {
+              "pfm_sha256": "d78f175a1ed4b6677a38d7b60821af9a7b25b729391cdb60c8b5b46d4bb8b0b8",
+              "exr_sha256": "d762ee947760087bbb0b9f905870f79d7fa5c2314e1ddca593d07ba50d1c386f"
+            },
+            "C": {
+              "pfm_sha256": "71a2bbfa200dcc699c96df98f6797719d53cc43fc7e38d040c5d6e9a9b31ebb2",
+              "exr_sha256": "e2f602f65c8e924ab384262cd54ac6292f556224137b8c9e836fa4b8aab27c39"
+            },
+            "D": {
+              "pfm_sha256": "e70808dbd4134006fdeff66f5cc344eb4d57d455f64b05df1d2bde8337ffe3f0",
+              "exr_sha256": "78b6d8e062ff558e5d8d48eed3641403864fa9e0970e80a014d2bf0bcfd188b4"
+            }
+          },
+          "all_logs_20_render_threads": true
+        },
+        "joint_scale2x_source_exposure_hide_others": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "1c09f3649dcdce4ff5ff53560d4c98a02c9d28e686e721628e89b480c672a930",
+              "exr_sha256": "4b8236351b33a1c195710b973adcecc59842f8b1683b63824c1f24c75bcbefbf"
+            },
+            "B": {
+              "pfm_sha256": "d78f175a1ed4b6677a38d7b60821af9a7b25b729391cdb60c8b5b46d4bb8b0b8",
+              "exr_sha256": "bd66f7eb49d8cce0d569bfaf759629a16649df36c33ce48c7ca8346b99aa22b9"
+            },
+            "C": {
+              "pfm_sha256": "86e984f695afd1f39009cc92ca2aff4c5e1cee983892f4b23ce6e96b784f1bd2",
+              "exr_sha256": "7ed16ad392506a82a1e33f2fdf869c21b0485f07ccd9c33ef8cb115b2a409480"
+            },
+            "D": {
+              "pfm_sha256": "4667f7967e31199822e482da6e42eb34879dcae051da7f56f4ecb20e486fd5d7",
+              "exr_sha256": "bb9c2080346fa4ab57846fd7c7f92f0ca1b85ae84c6c05ff3a2eb8dfb5333520"
+            }
+          },
+          "all_logs_20_render_threads": true
+        },
+        "formal_exposure_scale2x_z_unchanged": {
+          "conditions": {
+            "A": {
+              "pfm_sha256": "b5ea5289ed470eee61ba61189460106c824c8289c95894d1aa7af6a30cb20a64",
+              "exr_sha256": "a75f27d7f1901475194620735dd3b9817e4a01bdaa9ec0f9d4ed0a6f963fe649"
+            },
+            "B": {
+              "pfm_sha256": "fd19ee1bf8bf9a2927e163dcc415b47679d88dbcd96ba0ecc5587030c3517fd4",
+              "exr_sha256": "9bfafa68e490071fe8489427bcea91a4824b97ed18dcdd7df513595668f77538"
+            },
+            "C": {
+              "pfm_sha256": "63a35f11a0ed29e69016567a215478dd8709f90d174d82814b24ec16b52fdec4",
+              "exr_sha256": "0c3e559c374ac557ff8a84278b05e375c96d67ec8bfcc3dcdedae9d1c19d3526"
+            },
+            "D": {
+              "pfm_sha256": "a8a7b1eb5a27fdfda926088ff59cfc5a33783f796954dbb2e5293c140719c1c0",
+              "exr_sha256": "e919a8d95ec5b29e945d26f0bbbb408cef4fc33002b6a2f1ba82cb4f88e9fe6b"
+            }
+          },
+          "all_logs_20_render_threads": true
+        }
+      },
+      "supplementary_audit": {
+        "label": "formal_exposure_scale2x_z_unchanged_real_scene",
+        "render_count": 4,
+        "observed_render_threads": [
+          20
+        ],
+        "all_logs_20_render_threads": true,
+        "thread_guard_all_conditions_ok": true,
+        "thread_limit_preflight": 20,
+        "pre_render_hook_readback_present": true,
+        "thread_preflight_verified": true,
+        "conversion_factor": 1.0000717286852994,
+        "conversion_factor_matches": true,
+        "conversion_status": "measured_validated",
+        "source_scene_sha256": "b880ddf464b845c6eab966526099de3025dc7f999a24c1a0718324630f337c6a",
+        "source_scene_sha256_after": "b880ddf464b845c6eab966526099de3025dc7f999a24c1a0718324630f337c6a",
+        "source_scene_matches_historical": true,
+        "source_scene_unchanged": true,
+        "all_area_normalize_true": true,
+        "scale_readback_z_values": [
+          1.0
+        ],
+        "max_xy_scale_error": 0.0,
+        "max_z_scale_error": 0.0,
+        "max_exposure_error": 0.0,
+        "max_physical_area_error_cm2": 0.0,
+        "all_lights_xy_2x_z_1": true,
+        "all_exposures_formal_formula": true,
+        "single_mapping_no_double_compensation": true,
+        "lights": [
+          {
+            "role": "Key",
+            "reference_scale": [
+              3.6,
+              3.6,
+              1.0
+            ],
+            "applied_scale": [
+              7.2,
+              7.2,
+              1.0
+            ],
+            "reference_area_cm2": 12.96,
+            "physical_area_cm2": 51.84,
+            "source_exposure": 7.800000190734863,
+            "exposure_renderman": 7.799896711827451,
+            "expected_exposure_renderman": 7.799896711827451,
+            "areaNormalize": true
+          },
+          {
+            "role": "Fill",
+            "reference_scale": [
+              4.2,
+              4.2,
+              1.0
+            ],
+            "applied_scale": [
+              8.4,
+              8.4,
+              1.0
+            ],
+            "reference_area_cm2": 17.64,
+            "physical_area_cm2": 70.56,
+            "source_exposure": 5.349999904632568,
+            "exposure_renderman": 5.349896425725156,
+            "expected_exposure_renderman": 5.349896425725156,
+            "areaNormalize": true
+          },
+          {
+            "role": "Rim",
+            "reference_scale": [
+              1.8,
+              1.8,
+              1.0
+            ],
+            "applied_scale": [
+              3.6,
+              3.6,
+              1.0
+            ],
+            "reference_area_cm2": 3.24,
+            "physical_area_cm2": 12.96,
+            "source_exposure": 8.5,
+            "exposure_renderman": 8.499896521092587,
+            "expected_exposure_renderman": 8.499896521092587,
+            "areaNormalize": true
+          }
+        ],
+        "conditions": {
+          "A": {
+            "guard_ok": true,
+            "observed": [
+              20
+            ],
+            "exposure_sha256": "a75f27d7f1901475194620735dd3b9817e4a01bdaa9ec0f9d4ed0a6f963fe649",
+            "pfm_sha256": "b5ea5289ed470eee61ba61189460106c824c8289c95894d1aa7af6a30cb20a64"
+          },
+          "B": {
+            "guard_ok": true,
+            "observed": [
+              20
+            ],
+            "exposure_sha256": "9bfafa68e490071fe8489427bcea91a4824b97ed18dcdd7df513595668f77538",
+            "pfm_sha256": "fd19ee1bf8bf9a2927e163dcc415b47679d88dbcd96ba0ecc5587030c3517fd4"
+          },
+          "C": {
+            "guard_ok": true,
+            "observed": [
+              20
+            ],
+            "exposure_sha256": "0c3e559c374ac557ff8a84278b05e375c96d67ec8bfcc3dcdedae9d1c19d3526",
+            "pfm_sha256": "63a35f11a0ed29e69016567a215478dd8709f90d174d82814b24ec16b52fdec4"
+          },
+          "D": {
+            "guard_ok": true,
+            "observed": [
+              20
+            ],
+            "exposure_sha256": "e919a8d95ec5b29e945d26f0bbbb408cef4fc33002b6a2f1ba82cb4f88e9fe6b",
+            "pfm_sha256": "a8a7b1eb5a27fdfda926088ff59cfc5a33783f796954dbb2e5293c140719c1c0"
+          }
+        },
+        "manifest_thread_limits": {
+          "renderman_limit": 20,
+          "pre_render_readback_present": true,
+          "verified_before_render": true
+        }
+      },
+      "historical_before_size_correction": {
+        "schema": "maya_light_lab_renderman_real_scene_validation_v1",
+        "description": "Historical published same-scale conversion with legacy factor; preserved for comparison.",
+        "source_scene": {
+          "scene_sha256": "b880ddf464b845c6eab966526099de3025dc7f999a24c1a0718324630f337c6a",
+          "source_scene_unchanged": true,
+          "note": "Source scene is external and read-only; derived copies live in an ignored run directory."
+        },
+        "conversion": {
+          "mode": "RenderMan areaNormalize=True (p=0 normalized family)",
+          "constant_used": 1.0358568736784475,
+          "formula": "J_R = J_A / k_legacy; PxrRectLight exposure = source aiAreaLight exposure - log2(k_legacy)",
+          "lights": [
+            {
+              "role": "Key",
+              "exposure_renderman": 7.749175513867793,
+              "areaNormalize": true,
+              "color": [
+                [
+                  1.0,
+                  0.8600000143051147,
+                  0.7200000286102295
+                ]
+              ],
+              "transform_scale": [
+                3.6,
+                3.6,
+                1.0
+              ],
+              "in_default_light_set": true
+            },
+            {
+              "role": "Fill",
+              "exposure_renderman": 5.299175227765498,
+              "areaNormalize": true,
+              "color": [
+                [
+                  0.7400000095367432,
+                  0.8600000143051147,
+                  1.0
+                ]
+              ],
+              "transform_scale": [
+                4.2,
+                4.2,
+                1.0
+              ],
+              "in_default_light_set": true
+            },
+            {
+              "role": "Rim",
+              "exposure_renderman": 8.44917532313293,
+              "areaNormalize": true,
+              "color": [
+                [
+                  0.7799999713897705,
+                  0.8799999952316284,
+                  1.0
+                ]
+              ],
+              "transform_scale": [
+                1.8,
+                1.8,
+                1.0
+              ],
+              "in_default_light_set": true
+            }
+          ]
+        },
+        "lambert": {
+          "node": "lambert1",
+          "color": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ]
+          ],
+          "diffuse": 1.0,
+          "incandescence": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "geometry_group": [
+          "|GEO|lambert"
+        ],
+        "camera": {
+          "transform": "|CAMERAS|CAM_render",
+          "shape": "|CAMERAS|CAM_renderShape"
+        },
+        "conditions": [
+          {
+            "condition": "A",
+            "description": {
+              "lights_active": [
+                "Key"
+              ],
+              "gi": false,
+              "diffuse_bounces": 0
+            },
+            "resolution": [
+              960,
+              540
+            ],
+            "pixels": 518400,
+            "renderman_meanY": 0.1657272602863986,
+            "historical_arnold_meanY": 0.14881420057178207,
+            "relative_to_historical_arnold_pct": 11.365218943912758,
+            "renderman_meanRGB": [
+              0.18840008104670533,
+              0.16202406625123492,
+              0.1356480730330449
+            ],
+            "historical_arnold_meanRGB": [
+              0.16917317737548598,
+              0.14548893182464762,
+              0.12180469557847343
+            ],
+            "pfm_sha256": "2d40cbac2e76a7414c27e2f3747dac2a27554a4cb7a99ce451036fe626b65f48",
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.1657272602863986,
+              "mean_b": 0.14881420057178207,
+              "ratio_a_over_b": 1.1136521894391276,
+              "relative_pct": 11.365218943912758,
+              "pearson": 0.9956361564099794,
+              "mean_abs_luma_diff": 0.021468203006865652,
+              "max_abs_luma_diff": 0.13504070968627924,
+              "luma_rmse": 0.03557374121734964,
+              "scaled_mean_abs_ratio": 0.14426179036932865,
+              "scaled_rmse_ratio": 0.23904802821683857,
+              "max_abs_ratio": 0.907445050051799
+            }
+          },
+          {
+            "condition": "B",
+            "description": {
+              "lights_active": [
+                "Fill"
+              ],
+              "gi": false,
+              "diffuse_bounces": 0
+            },
+            "resolution": [
+              960,
+              540
+            ],
+            "pixels": 518400,
+            "renderman_meanY": 0.04095819657056797,
+            "historical_arnold_meanY": 0.028393843319891497,
+            "relative_to_historical_arnold_pct": 44.25027323396699,
+            "renderman_meanRGB": [
+              0.035885873793139726,
+              0.04170520467865829,
+              0.048494424043906574
+            ],
+            "historical_arnold_meanRGB": [
+              0.024877507853829268,
+              0.028911699107607644,
+              0.03361825413305277
+            ],
+            "pfm_sha256": "4e3e2430e32d1665d0264447d0540c987e6113af7cc8d2d11a6035e12e509a0e",
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.04095819657056797,
+              "mean_b": 0.028393843319891494,
+              "ratio_a_over_b": 1.4425027323396702,
+              "relative_pct": 44.25027323396702,
+              "pearson": 0.9871279142418694,
+              "mean_abs_luma_diff": 0.013113561589950064,
+              "max_abs_luma_diff": 0.07948669432401659,
+              "luma_rmse": 0.02154123715022867,
+              "scaled_mean_abs_ratio": 0.46184524730272325,
+              "scaled_rmse_ratio": 0.7586587313151022,
+              "max_abs_ratio": 2.799434138890654
+            }
+          },
+          {
+            "condition": "C",
+            "description": {
+              "lights_active": [
+                "Rim"
+              ],
+              "gi": false,
+              "diffuse_bounces": 0
+            },
+            "resolution": [
+              960,
+              540
+            ],
+            "pixels": 518400,
+            "renderman_meanY": 0.11423361578595946,
+            "historical_arnold_meanY": 0.12076046110238711,
+            "relative_to_historical_arnold_pct": -5.404786680049067,
+            "renderman_meanRGB": [
+              0.10272285567425704,
+              0.1158924598035492,
+              0.13169597532013877
+            ],
+            "historical_arnold_meanRGB": [
+              0.10859201954563374,
+              0.12251408580765215,
+              0.13922054816277785
+            ],
+            "pfm_sha256": "74faf56173848ea871d3624410fbd1e981cce8165354f55f6bf737850ee819e0",
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.11423361578595946,
+              "mean_b": 0.12076046110238711,
+              "ratio_a_over_b": 0.9459521331995093,
+              "relative_pct": -5.404786680049067,
+              "pearson": 0.9861171557882579,
+              "mean_abs_luma_diff": 0.016749303605942838,
+              "max_abs_luma_diff": 0.44046818205714233,
+              "luma_rmse": 0.03989771973901774,
+              "scaled_mean_abs_ratio": 0.13869857280307907,
+              "scaled_rmse_ratio": 0.33038727556025427,
+              "max_abs_ratio": 3.6474536287476584
+            }
+          },
+          {
+            "condition": "D",
+            "description": {
+              "lights_active": [
+                "Key",
+                "Fill",
+                "Rim"
+              ],
+              "gi": false,
+              "diffuse_bounces": 0
+            },
+            "resolution": [
+              960,
+              540
+            ],
+            "pixels": 518400,
+            "renderman_meanY": 0.3209193110741766,
+            "historical_arnold_meanY": 0.2979685050685932,
+            "relative_to_historical_arnold_pct": 7.702426805242402,
+            "renderman_meanRGB": [
+              0.32700632180034134,
+              0.3196223920757034,
+              0.3158425518958581
+            ],
+            "historical_arnold_meanRGB": [
+              0.3026427048300388,
+              0.2969147168301372,
+              0.294643497850593
+            ],
+            "pfm_sha256": "c8cfa2beb60f0b4d484d44c7da5795d80795ec5ca67d4a76f784520a30cef972",
+            "spatial_vs_historical_arnold": {
+              "pixel_count": 518400,
+              "mean_a": 0.3209193110741766,
+              "mean_b": 0.2979685050685932,
+              "ratio_a_over_b": 1.077024268052424,
+              "relative_pct": 7.702426805242402,
+              "pearson": 0.9823238057268946,
+              "mean_abs_luma_diff": 0.037034405095673184,
+              "max_abs_luma_diff": 0.42489875437021263,
+              "luma_rmse": 0.054392841993941655,
+              "scaled_mean_abs_ratio": 0.12428966305397868,
+              "scaled_rmse_ratio": 0.18254560823943547,
+              "max_abs_ratio": 1.425985455316493
+            }
+          }
+        ],
+        "additivity": {
+          "formula": "D - (A + B + C) per RGB channel",
+          "max_abs_diff": 0.09868175536394119,
+          "mean_abs_diff": 0.0026138684468136903,
+          "channels_above_1e-6": 1524473,
+          "total_channels": 1555200
+        },
+        "summary": {
+          "max_abs_relative_meanY_difference_vs_historical_arnold_pct": 44.25027323396699,
+          "relative_meanY_difference_vs_historical_arnold_pct": {
+            "A": 11.365218943912758,
+            "B": 44.25027323396699,
+            "C": -5.404786680049067,
+            "D": 7.702426805242402
+          }
+        }
+      },
+      "offline_audit": {
+        "research_render_count": 16,
+        "runs": [
+          "only_exposure_scale1_source_exposure",
+          "only_size_scale2x_formal_exposure",
+          "joint_scale2x_source_exposure",
+          "joint_scale2x_source_exposure_hide_others"
+        ],
+        "all_logs_20_render_threads": true,
+        "thread_limit": 20,
+        "research_scale_multiplier_applied_to_z": 2.0,
+        "research_z_scale_note": "Controlled research runner scaled x, y and z by 2; PxrRectLight emits from its local XY plane so z scale does not change the emitting rectangle. Formal size mapping keeps z unchanged.",
+        "note": "Existing isolated research renders/PFMs were re-analysed offline; no new render was started.",
+        "supplementary_formal_render_count": 4,
+        "total_render_evidence_count": 20
+      }
+    }
   }
 }

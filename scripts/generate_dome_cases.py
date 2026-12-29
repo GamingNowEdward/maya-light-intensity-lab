@@ -24,6 +24,7 @@ if ROOT not in sys.path:
 
 from light_lab import experiments  # noqa: E402
 from light_lab import registry  # noqa: E402
+from light_lab.curated_store import merge_case_list  # noqa: E402
 
 RENDERERS = tuple(
     renderer for renderer in registry.renderer_ids()
@@ -63,8 +64,13 @@ def main(argv=None):
                 parser.error("renderer does not support Dome experiments: %s" % renderer)
     illumination = illumination_cases(selected)
     orientation = orientation_cases(selected)
-    write_json(os.path.join(args.out_dir, "dome_illumination_cases.json"), illumination)
-    write_json(os.path.join(args.out_dir, "dome_orientation_cases.json"), orientation)
+    managed = {case.get("renderer") for case in illumination + orientation}
+    merge_case_list(
+        os.path.join(args.out_dir, "dome_illumination_cases.json"),
+        illumination, managed_renderers=managed)
+    merge_case_list(
+        os.path.join(args.out_dir, "dome_orientation_cases.json"),
+        orientation, managed_renderers=managed)
     print("wrote %d illumination cases and %d orientation cases" % (
         len(illumination), len(orientation)))
     return 0

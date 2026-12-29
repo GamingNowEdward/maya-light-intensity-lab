@@ -148,30 +148,96 @@ def native_effective(renderer, intensity, exposure=0.0):
     return intensity
 
 
-def arnold_scale_for(renderer, mapping=None, area_cm2=1.0):
-    """Arnold-equivalent scale S per native effective unit J_r.
+def _token_renderer(renderer):
+    return _registry.resolve_token(renderer)[0]
 
-    area_cm2 is the rectangular light's emitting area in Maya scene units
-    squared (default unit cm -> cm^2) relative to the 1x1 reference light.
-    Arnold normalize=True and Redshift normalize=True are area-normalized;
-    Redshift fresh default normalize=False and V-Ray units=0 scale with area.
+
+def light_size_mapping(renderer):
+    """Return the renderer's area-light size mapping, or None for legacy tokens."""
+    _check_renderer(renderer)
+    return _registry.area_size_mapping(_token_renderer(renderer))
+
+
+def resolve_light_areas(renderer, area_cm2=None, physical_area_cm2=None):
+    """Resolve reference and physical emitting areas without double compensation.
+
+    ``reference_area_cm2`` is the nominal area expressed in the source light's
+    transform-scale convention (the legacy ``area_cm2`` argument; default 1.0
+    is the 1x1 cm reference light).  ``physical_area_cm2`` is the actual
+    emitting area after applying the renderer's measured size mapping.  For
+    RenderMan the PxrRectLight reference area 1 maps to physical area 4.
+
+    Supply at most one argument.  When ``physical_area_cm2`` is supplied it is
+    converted back to the reference convention using the configured mapping
+    (never multiplied again), which prevents applying the size factor twice.
     """
     _check_renderer(renderer)
-    area_cm2 = _positive(area_cm2, "area_cm2")
+    if area_cm2 is not None and physical_area_cm2 is not None:
+        raise ValueError(
+            "provide only one of reference area_cm2 and physical_area_cm2; "
+            "supplying both risks double-counting the size mapping")
+    size_mapping = light_size_mapping(renderer)
+    factor = None
+    if size_mapping is not None:
+        factor = size_mapping.get("reference_area_to_physical_area_factor")
+        multiplier = size_mapping.get("scale_multiplier", {})
+        expected = float(multiplier.get("x", 1.0)) * float(multiplier.get("y", 1.0))
+        if factor is None:
+            factor = expected
+        factor = float(factor)
+    if physical_area_cm2 is not None:
+        physical = _positive(physical_area_cm2, "physical_area_cm2")
+        reference = physical / factor if factor is not None else physical
+        parameter = "physical_area_cm2"
+    else:
+        reference = _positive(
+            area_cm2 if area_cm2 is not None else 1.0, "area_cm2")
+        physical = reference * factor if factor is not None else reference
+        parameter = "reference_area_cm2" if area_cm2 is not None else "default_reference_area"
+    return {
+        "reference_area_cm2": reference,
+        "physical_area_cm2": physical,
+        "area_parameter": parameter,
+        "reference_area_to_physical_area_factor": factor,
+        "size_mapping": size_mapping,
+    }
+
+
+def arnold_scale_for(renderer, mapping=None, area_cm2=None, physical_area_cm2=None):
+    """Arnold-equivalent scale S per native effective unit J_r.
+
+    ``area_cm2`` is the reference area in cm^2 relative to the 1x1 cm reference
+    light (default 1.0).  For RenderMan, the physical emitting area is
+    ``reference_area_cm2 * 4`` after the xy scale mapping; callers may instead
+    pass ``physical_area_cm2`` directly (the two forms are mutually exclusive).
+    Legacy Arnold/Redshift/V-Ray mapping and precision are unchanged.
+    """
+    _check_renderer(renderer)
     if mapping is not None and _is_legacy_mapping_token(renderer):
-        return _legacy_scale_with_mapping(renderer, mapping, area_cm2)
+        if area_cm2 is not None and physical_area_cm2 is not None:
+            raise ValueError("provide only one of area_cm2 and physical_area_cm2")
+        area = physical_area_cm2 if physical_area_cm2 is not None else (
+            area_cm2 if area_cm2 is not None else 1.0)
+        area = _positive(area, "area_cm2")
+        return _legacy_scale_with_mapping(renderer, mapping, area)
     status = _registry.calibration_factor(renderer)
-    factor = status["factor"]
-    if status["area_power"] == 1:
-        return factor * area_cm2
+    areas = resolve_light_areas(
+        renderer, area_cm2=area_cm2, physical_area_cm2=physical_area_cm2)
+    factor = float(status["factor"])
+    power = status["area_power"]
+    if power == 1:
+        return factor * areas["reference_area_cm2"]
     return factor
 
 
-def to_arnold_equivalent(renderer, intensity, exposure=0.0, mapping=None, area_cm2=1.0):
+def to_arnold_equivalent(renderer, intensity, exposure=0.0, mapping=None,
+                         area_cm2=None, physical_area_cm2=None):
     """Arnold-equivalent effective scale S = J_A (for equal linear brightness)."""
     _check_renderer(renderer)
     j = native_effective(renderer, intensity, exposure)
-    return arnold_scale_for(renderer, mapping=mapping, area_cm2=area_cm2) * j
+    return arnold_scale_for(
+        renderer, mapping=mapping, area_cm2=area_cm2,
+        physical_area_cm2=physical_area_cm2) * j
 
 
 def split_effective(renderer, j_native, mode="exposure", fixed=None):
@@ -204,19 +270,25 @@ def split_effective(renderer, j_native, mode="exposure", fixed=None):
 
 
 def params_for_arnold_equivalent(renderer, arnold_equivalent, mode="exposure", fixed=None,
-                                 mapping=None, area_cm2=1.0):
+                                 mapping=None, area_cm2=None, physical_area_cm2=None):
     """Convert desired Arnold-equivalent brightness S into native target params."""
     _check_renderer(renderer)
     s = _positive(arnold_equivalent, "arnold_equivalent")
-    j_native = s / arnold_scale_for(renderer, mapping=mapping, area_cm2=area_cm2)
+    j_native = s / arnold_scale_for(
+        renderer, mapping=mapping, area_cm2=area_cm2,
+        physical_area_cm2=physical_area_cm2)
     return split_effective(renderer, j_native, mode=mode, fixed=fixed)
 
 
 def convert(from_renderer, intensity, exposure=0.0, to_renderer="arnold",
-            mode="exposure", fixed=None, mapping=None, area_cm2=1.0):
+            mode="exposure", fixed=None, mapping=None, area_cm2=None,
+            physical_area_cm2=None):
     """Convert source light params to target renderer params (equal brightness)."""
     _check_renderer(from_renderer)
     _check_renderer(to_renderer)
-    s = to_arnold_equivalent(from_renderer, intensity, exposure, mapping=mapping, area_cm2=area_cm2)
-    return params_for_arnold_equivalent(to_renderer, s, mode=mode, fixed=fixed,
-                                        mapping=mapping, area_cm2=area_cm2)
+    s = to_arnold_equivalent(
+        from_renderer, intensity, exposure, mapping=mapping, area_cm2=area_cm2,
+        physical_area_cm2=physical_area_cm2)
+    return params_for_arnold_equivalent(
+        to_renderer, s, mode=mode, fixed=fixed, mapping=mapping,
+        area_cm2=area_cm2, physical_area_cm2=physical_area_cm2)

@@ -503,5 +503,4673 @@
         "expected_k_at_1cm2": 4.0069097111599605
       }
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_real_size_validation_v2",
+      "description": "Real-size cm scene (10x10 cm diffuse card, light at ~34.4 cm). Before: published RenderMan same-transform-scale runs with the legacy factor. After: controlled size-aligned runs at xy scale x2 with source exposure, measured formal normalized constant exposure, measured size-aligned default areaNormalize=False multi-area conversion, and geometry-based numeric validation.",
+      "status": "size_aligned_validated_normalized_and_default_multi_area",
+      "reference_vs_physical_area": {
+        "reference_area_cm2": "Nominal light width_cm * height_cm from the source Arnold transform scale convention.",
+        "physical_area_cm2": "Actual emitting rectangle area after size mapping: reference_area_cm2 * 4.",
+        "reference_area_to_physical_area_factor": 4.0,
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        }
+      },
+      "constants_used": {
+        "arnold_per_renderman_normalized": 1.0000717286852994,
+        "historical_legacy_same_scale_k": 1.0358568736784475,
+        "default_size_aligned_per_reference_area_cm2": 4.0002869147411975,
+        "default_derived_per_reference_area_cm2": 4.0002869147411975
+      },
+      "historical_arnold_reference": "data/real_size_validation.json (legacy top-level fields, frozen)",
+      "shapes": [
+        {
+          "shape_label": "sq2p5",
+          "width_cm": 2.5,
+          "height_cm": 2.5,
+          "reference_area_cm2": 6.25,
+          "physical_width_cm": 5.0,
+          "physical_height_cm": 5.0,
+          "physical_area_cm2": 25.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_sq2p5",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.021480797719888756,
+            "per_effective": 0.00010739393876806466
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_sq2p5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.02084186101886587,
+            "exr_relpath": "renders/renderman/raw.0001.exr",
+            "exr_sha256": "6fdea629ffd8101efbed2749d4018be277b8c16cb53bb3b4d3298ee9f97a3ed4",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 2.5,
+              "scale": [
+                2.5,
+                2.5,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                2.5,
+                2.5,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 2.5,
+            "scale_y": 2.5,
+            "shape_label": "sq2p5",
+            "light_width_cm": 2.5,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 6.25,
+            "mode": "normalized",
+            "mean_luma": 0.02084186101886587,
+            "per_effective": 0.00010793582444266471,
+            "pfm_sha256": "8e1d154d716ba6e9bbad04a7b1406f237a3cd875e915e923d6c8e28b2a9dc76f",
+            "relative_to_arnold_pct": -2.9744551825061083,
+            "ratio_to_arnold": 0.9702554481749389
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_sq2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02158918656022024,
+              "exr_relpath": "renders/renderman/raw.0001.exr",
+              "exr_sha256": "46e2ca9c43e618973cadbb3adb6c6781b969e930fd83b1fe6e483a609841ecf2",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 2.5,
+                "scale": [
+                  2.5,
+                  2.5,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  2.5,
+                  2.5,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 2.5,
+              "scale_y": 2.5,
+              "shape_label": "sq2p5",
+              "light_width_cm": 2.5,
+              "light_height_cm": 2.5,
+              "light_area_cm2": 6.25,
+              "mode": "normalized",
+              "mean_luma": 0.02158918656022024,
+              "per_effective": 0.00010793583225980047,
+              "pfm_sha256": "134d66bdd416b1f5602a41bb89f31f1bd38609f2463b4fa3dbbedb74958fb69f",
+              "relative_to_arnold_pct": 0.5045848005501785
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_sq2p5",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.020734256900027503,
+              "exr_relpath": "renders/renderman/raw.0001.exr",
+              "exr_sha256": "4614659eb03c959dc065a2ef52a7a538ae8fdf8294bd98c318c6406fedbbecfb",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 5.0,
+              "shape_label": "sq2p5",
+              "light_width_cm": 5.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 25.0,
+              "mode": "normalized",
+              "mean_luma": 0.020734256900027503,
+              "per_effective": 0.00010737856425991364,
+              "pfm_sha256": "e7bc162e93e30b8db7c2f6121e0a2b6e34ba19967f78311cf42b8bc307effb45",
+              "relative_to_arnold_pct": -3.475386852928841
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_sq2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021477724097195505,
+              "exr_relpath": "renders/renderman/raw.0001.exr",
+              "exr_sha256": "7068cc326abdd803697e41eb24e779f0f60b7e9b835412c1f9ec7e14db645308",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 5.0,
+              "shape_label": "sq2p5",
+              "light_width_cm": 5.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 25.0,
+              "mode": "normalized",
+              "mean_luma": 0.021477724097195505,
+              "per_effective": 0.00010737857209259853,
+              "pfm_sha256": "d4b73f3e12ddf583eb8b078c06fdff630e325f7cfd3876ddc2bdcb9dc2b165f6",
+              "relative_to_arnold_pct": -0.014308699021936544,
+              "ratio_to_arnold": 0.9998569130097806,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.021477724097195505,
+                "mean_b": 0.021480797719888756,
+                "ratio_a_over_b": 0.9998569130097806,
+                "relative_pct": -0.014308699021936544,
+                "pearson": 0.9998701880444864,
+                "mean_abs_luma_diff": 8.414638628551076e-06,
+                "max_abs_luma_diff": 0.0009835977107286419,
+                "luma_rmse": 5.025861006963836e-05,
+                "scaled_mean_abs_ratio": 0.0003917284049819102,
+                "scaled_rmse_ratio": 0.00233969942480789,
+                "max_abs_ratio": 0.045789626789229675
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569486994418,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.9948371156135738,
+            "joint_scale2x_src_exp_over_formal": 1.0305089395689788,
+            "multiplicative_residual_joint_vs_product": 5.206637343491138e-10
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.02147618363877785,
+            "predicted_relative_to_arnold_pct": -0.021480026817788378
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              2.5,
+              2.5
+            ],
+            "arnold_physical_width_height_cm": [
+              5.0,
+              5.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006796746334502668,
+            "arnold_avg_kernel_physical_2x": 0.0006761655712354129,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.0052617502784742,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.0050457752161446,
+            "numeric_model_residual_pct": -0.021484460367637848
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_sq2p5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.021476182917467668,
+            "exr_relpath": "renders/renderman/raw.0001.exr",
+            "exr_sha256": "7dcc218671c48fd64140f054ca1dda21bf278013d128f6f6f2c69771a5de4817",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "shape_label": "sq2p5",
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0,
+            "mode": "normalized",
+            "mean_luma": 0.021476182917467668,
+            "per_effective": 0.00010737856848612639,
+            "pfm_sha256": "9aff96d2e75898b2d75bee0a06cc224a0d448ea930ebec611895ff12cc95f856",
+            "relative_to_arnold_pct": -0.02148338474793343,
+            "ratio_to_arnold": 0.9997851661525207,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.021476182917467668,
+              "mean_b": 0.021480797719888756,
+              "ratio_a_over_b": 0.9997851661525207,
+              "relative_pct": -0.02148338474793343,
+              "pearson": 0.9998701881308807,
+              "mean_abs_luma_diff": 6.914379341083079e-06,
+              "max_abs_luma_diff": 0.000985365360975262,
+              "luma_rmse": 5.0358262078382624e-05,
+              "scaled_mean_abs_ratio": 0.00032188652540967585,
+              "scaled_rmse_ratio": 0.002344338545293253,
+              "max_abs_ratio": 0.04587191657518969
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_sq2p5",
+            "intensity": 1.0,
+            "exposure": 3.000031520923179,
+            "native_effective": 8.000174791021708,
+            "measured_mean_luma": 0.021476182917467668,
+            "exr_relpath": "renders/renderman/raw.0001.exr",
+            "exr_sha256": "162450782e3e4914ca2ecb965579999947dbca395c4abdaac455b237f1f1523b",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 3.000031520923179,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 3.0000314712524414,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "shape_label": "sq2p5",
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0,
+            "mode": "default",
+            "mean_luma": 0.021476182917467668,
+            "per_effective": 0.002684464212153161,
+            "pfm_sha256": "9aff96d2e75898b2d75bee0a06cc224a0d448ea930ebec611895ff12cc95f856",
+            "relative_to_arnold_pct": -0.02148338474793343,
+            "ratio_to_arnold": 0.9997851661525207,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.021476182917467668,
+              "mean_b": 0.021480797719888756,
+              "ratio_a_over_b": 0.9997851661525207,
+              "relative_pct": -0.02148338474793343,
+              "pearson": 0.9998701881308807,
+              "mean_abs_luma_diff": 6.914379341083079e-06,
+              "max_abs_luma_diff": 0.000985365360975262,
+              "luma_rmse": 5.0358262078382624e-05,
+              "scaled_mean_abs_ratio": 0.00032188652540967585,
+              "scaled_rmse_ratio": 0.002344338545293253,
+              "max_abs_ratio": 0.04587191657518969
+            }
+          }
+        },
+        {
+          "shape_label": "sq5",
+          "width_cm": 5.0,
+          "height_cm": 5.0,
+          "reference_area_cm2": 25.0,
+          "physical_width_cm": 10.0,
+          "physical_height_cm": 10.0,
+          "physical_area_cm2": 100.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_sq5",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.02104689544245275,
+            "per_effective": 0.00010522463038287647
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_sq5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.020734287854097033,
+            "exr_relpath": "renders/renderman/raw.0002.exr",
+            "exr_sha256": "350ce64c3f1b35b72a0367d89e6e097a8741b4fa2f88eaead813efc10681aaad",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                5.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "shape_label": "sq5",
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0,
+            "mode": "normalized",
+            "mean_luma": 0.020734287854097033,
+            "per_effective": 0.0001073787245648409,
+            "pfm_sha256": "3e2dfaf3ae235baabed98895b893d4a7df343dc2b165b4de08bb5d15950b2d1d",
+            "relative_to_arnold_pct": -1.4852907366336376,
+            "ratio_to_arnold": 0.9851470926336636
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_sq5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021477756155476868,
+              "exr_relpath": "renders/renderman/raw.0002.exr",
+              "exr_sha256": "8d73406f7a8cdb5a717e05f40d5603d641b9238337cf27c01b9f22f36f5b9df4",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  5.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 5.0,
+              "shape_label": "sq5",
+              "light_width_cm": 5.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 25.0,
+              "mode": "normalized",
+              "mean_luma": 0.021477756155476868,
+              "per_effective": 0.00010737873236900682,
+              "pfm_sha256": "29bc2612b34d9487989eff20fa31409bcd88c0855ca2e5da2dd4863d8e7bf5f9",
+              "relative_to_arnold_pct": 2.0471461655814815
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_sq5",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.020315185727497465,
+              "exr_relpath": "renders/renderman/raw.0002.exr",
+              "exr_sha256": "674516a429d477501be9441cddfe82b35dac4af439440c3986057771048d56d7",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 10.0,
+              "shape_label": "sq5",
+              "light_width_cm": 10.0,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.020315185727497465,
+              "per_effective": 0.00010520827858023082,
+              "pfm_sha256": "35e2ceccbec32cb37ade1008d7170f9198d34b2057f75fe8aa0a0bc83605d915",
+              "relative_to_arnold_pct": -3.476568394402657
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_sq5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021043626306465057,
+              "exr_relpath": "renders/renderman/raw.0002.exr",
+              "exr_sha256": "ff5b997981113d372c6ec8637bfad6de873dad15c9455a2ea4e413d7cc55a5de",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 10.0,
+              "shape_label": "sq5",
+              "light_width_cm": 10.0,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.021043626306465057,
+              "per_effective": 0.00010520828623240938,
+              "pfm_sha256": "d1c8332f8c2465ad27f5b97afd85cc6aa04fff25535ae99b0557d9827d0b9353",
+              "relative_to_arnold_pct": -0.015532628062087106,
+              "ratio_to_arnold": 0.9998446737193791,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.021043626306465057,
+                "mean_b": 0.02104689544245275,
+                "ratio_a_over_b": 0.9998446737193791,
+                "relative_pct": -0.015532628062087106,
+                "pearson": 0.9998997367412213,
+                "mean_abs_luma_diff": 6.6684069963685186e-06,
+                "max_abs_luma_diff": 0.0009178314357995952,
+                "luma_rmse": 4.264563740666456e-05,
+                "scaled_mean_abs_ratio": 0.00031683565942547387,
+                "scaled_rmse_ratio": 0.002026219853814922,
+                "max_abs_ratio": 0.04360887515734404
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569489635463,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.979787001629923,
+            "joint_scale2x_src_exp_over_formal": 1.0149191741980614,
+            "multiplicative_residual_joint_vs_product": 5.473177466797097e-11
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.021042116983077945,
+            "predicted_relative_to_arnold_pct": -0.022703868073425948
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              5.0,
+              5.0
+            ],
+            "arnold_physical_width_height_cm": [
+              10.0,
+              10.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006761655712354129,
+            "arnold_avg_kernel_physical_2x": 0.000662498625179683,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.0207026037517881,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.0204713874890927,
+            "numeric_model_residual_pct": -0.022652657281907462
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_sq5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.02104211625922403,
+            "exr_relpath": "renders/renderman/raw.0002.exr",
+            "exr_sha256": "3852723e12ae8ab9887b7d625d1e3a1cfa62d403ca2a5ded65a0aef998d02c3d",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "shape_label": "sq5",
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.02104211625922403,
+            "per_effective": 0.00010520828261321885,
+            "pfm_sha256": "584585dc8979ea56447764b65dd4988a2e5672ef69a2f53022908db3256c30c8",
+            "relative_to_arnold_pct": -0.022707307316593983,
+            "ratio_to_arnold": 0.9997729269268341,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.02104211625922403,
+              "mean_b": 0.02104689544245275,
+              "ratio_a_over_b": 0.9997729269268341,
+              "relative_pct": -0.022707307316593983,
+              "pearson": 0.9998997367105465,
+              "mean_abs_luma_diff": 6.184549732779497e-06,
+              "max_abs_luma_diff": 0.000919559970498085,
+              "luma_rmse": 4.2761738213341746e-05,
+              "scaled_mean_abs_ratio": 0.0002938461755411641,
+              "scaled_rmse_ratio": 0.0020317361451365865,
+              "max_abs_ratio": 0.04369100293258842
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_sq5",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "native_effective": 2.000043697755427,
+            "measured_mean_luma": 0.02104211625922403,
+            "exr_relpath": "renders/renderman/raw.0002.exr",
+            "exr_sha256": "6b2b55594dff166310c4133256d13e7059df595b0727cef36eaa119d309d45cb",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 1.0000315209231792,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 1.0000314712524414,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "shape_label": "sq5",
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0,
+            "mode": "default",
+            "mean_luma": 0.02104211625922403,
+            "per_effective": 0.010520828261321889,
+            "pfm_sha256": "584585dc8979ea56447764b65dd4988a2e5672ef69a2f53022908db3256c30c8",
+            "relative_to_arnold_pct": -0.022707307316593983,
+            "ratio_to_arnold": 0.9997729269268341,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.02104211625922403,
+              "mean_b": 0.02104689544245275,
+              "ratio_a_over_b": 0.9997729269268341,
+              "relative_pct": -0.022707307316593983,
+              "pearson": 0.9998997367105465,
+              "mean_abs_luma_diff": 6.184549732779497e-06,
+              "max_abs_luma_diff": 0.000919559970498085,
+              "luma_rmse": 4.2761738213341746e-05,
+              "scaled_mean_abs_ratio": 0.0002938461755411641,
+              "scaled_rmse_ratio": 0.0020317361451365865,
+              "max_abs_ratio": 0.04369100293258842
+            }
+          }
+        },
+        {
+          "shape_label": "sq10",
+          "width_cm": 10.0,
+          "height_cm": 10.0,
+          "reference_area_cm2": 100.0,
+          "physical_width_cm": 20.0,
+          "physical_height_cm": 20.0,
+          "physical_area_cm2": 400.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_sq10",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.019479167259589758,
+            "per_effective": 9.738672293312327e-05
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_sq10",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.02031510617932497,
+            "exr_relpath": "renders/renderman/raw.0003.exr",
+            "exr_sha256": "9339ee21ad3c37272557b364e8c51a2a83d06fd92263539c5b3d7b55eada507d",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                10.0,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "shape_label": "sq10",
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.02031510617932497,
+            "per_effective": 0.00010520786661617574,
+            "pfm_sha256": "de3f07112d1eddaf6b6973b9085792c2aed660ccd529b9d48a235b8cdc36f35d",
+            "relative_to_arnold_pct": 4.29145100812085,
+            "ratio_to_arnold": 1.0429145100812085
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_sq10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104354389865648,
+              "exr_relpath": "renders/renderman/raw.0003.exr",
+              "exr_sha256": "2169f3945565b1b58b52fe2ca406f5d4b912459bb6830d9761d18eab5eda17b3",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  10.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 10.0,
+              "shape_label": "sq10",
+              "light_width_cm": 10.0,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.02104354389865648,
+              "per_effective": 0.00010520787423192115,
+              "pfm_sha256": "12ab75f0cf9606bd85d5f93fece6dc6fce42e4ecffae1a6dbbcd1872610f4286",
+              "relative_to_arnold_pct": 8.031024212785919
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_sq10",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.01880083636854124,
+              "exr_relpath": "renders/renderman/raw.0003.exr",
+              "exr_sha256": "1b04f7fdf8d89745085ddbb4a748c4d52cb83e5d0daddde181d72e5f250b6587",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 20.0,
+              "shape_label": "sq10",
+              "light_width_cm": 20.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.01880083636854124,
+              "per_effective": 9.736576651256062e-05,
+              "pfm_sha256": "c9b956d5ea87ae4d728fd28f89d49594b7e3b16a1d2e78cebb50e2b237b5115e",
+              "relative_to_arnold_pct": -3.4823402972453565
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_sq10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019474977015022432,
+              "exr_relpath": "renders/renderman/raw.0003.exr",
+              "exr_sha256": "e5620e3138af86d52aaeafc2c25109e622a23b6d250eb259a5e8765ef870e4a8",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 20.0,
+              "shape_label": "sq10",
+              "light_width_cm": 20.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.019474977015022432,
+              "per_effective": 9.73657736707004e-05,
+              "pfm_sha256": "f02199e6dedc33e993a32964771d2aafa9e8a0e5a4f99e11f3f1e18d46b81298",
+              "relative_to_arnold_pct": -0.021511415305819348,
+              "ratio_to_arnold": 0.9997848858469418,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.019474977015022432,
+                "mean_b": 0.019479167259589758,
+                "ratio_a_over_b": 0.9997848858469418,
+                "relative_pct": -0.021511415305819348,
+                "pearson": 0.9998680191708977,
+                "mean_abs_luma_diff": 1.0271669736994227e-05,
+                "max_abs_luma_diff": 0.0008724704384803772,
+                "luma_rmse": 4.196307172359187e-05,
+                "scaled_mean_abs_ratio": 0.0005273156495916116,
+                "scaled_rmse_ratio": 0.0021542538838734545,
+                "max_abs_ratio": 0.04478992489018506
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569486618217,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.9254608960732468,
+            "joint_scale2x_src_exp_over_formal": 0.9586451009959499,
+            "multiplicative_residual_joint_vs_product": 1.130429971851754e-09
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.019473580200716562,
+            "predicted_relative_to_arnold_pct": -0.028682226497367402
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              10.0,
+              10.0
+            ],
+            "arnold_physical_width_height_cm": [
+              20.0,
+              20.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.000662498625179683,
+            "arnold_avg_kernel_physical_2x": 0.0006131179534639499,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.0806177532265595,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.0803101639267947,
+            "numeric_model_residual_pct": -0.028464209369727378
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_sq10",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.019473579518674455,
+            "exr_relpath": "renders/renderman/raw.0003.exr",
+            "exr_sha256": "dcc12edcd5a48e107eb0133d078e718f332bf1d3f996f5111450536cc72a75da",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "shape_label": "sq10",
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0,
+            "mode": "normalized",
+            "mean_luma": 0.019473579518674455,
+            "per_effective": 9.736577026056433e-05,
+            "pfm_sha256": "17eafaa8bb60c15d909c7b3b82b6ab19c76c61dbe0130c05e55029d872eac5e8",
+            "relative_to_arnold_pct": -0.02868572788988777,
+            "ratio_to_arnold": 0.9997131427211011,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.019473579518674455,
+              "mean_b": 0.019479167259589758,
+              "ratio_a_over_b": 0.9997131427211011,
+              "relative_pct": -0.02868572788988777,
+              "pearson": 0.999868019181666,
+              "mean_abs_luma_diff": 1.0334662206901142e-05,
+              "max_abs_luma_diff": 0.0008739922195673024,
+              "luma_rmse": 4.210958615753892e-05,
+              "scaled_mean_abs_ratio": 0.0005305494875204842,
+              "scaled_rmse_ratio": 0.0021617754802535525,
+              "max_abs_ratio": 0.04486804840884708
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_sq10",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "native_effective": 0.5000109244388568,
+            "measured_mean_luma": 0.019473579518674455,
+            "exr_relpath": "renders/renderman/raw.0003.exr",
+            "exr_sha256": "4cc99b235c7406f53486d945b2ee399ab6153ad62450272bd234a5185648001b",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": -0.9999684790768208,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": -0.9999684691429138,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "shape_label": "sq10",
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0,
+            "mode": "default",
+            "mean_luma": 0.019473579518674455,
+            "per_effective": 0.03894630810422575,
+            "pfm_sha256": "17eafaa8bb60c15d909c7b3b82b6ab19c76c61dbe0130c05e55029d872eac5e8",
+            "relative_to_arnold_pct": -0.02868572788988777,
+            "ratio_to_arnold": 0.9997131427211011,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.019473579518674455,
+              "mean_b": 0.019479167259589758,
+              "ratio_a_over_b": 0.9997131427211011,
+              "relative_pct": -0.02868572788988777,
+              "pearson": 0.999868019181666,
+              "mean_abs_luma_diff": 1.0334662206901142e-05,
+              "max_abs_luma_diff": 0.0008739922195673024,
+              "luma_rmse": 4.210958615753892e-05,
+              "scaled_mean_abs_ratio": 0.0005305494875204842,
+              "scaled_rmse_ratio": 0.0021617754802535525,
+              "max_abs_ratio": 0.04486804840884708
+            }
+          }
+        },
+        {
+          "shape_label": "sq20",
+          "width_cm": 20.0,
+          "height_cm": 20.0,
+          "reference_area_cm2": 400.0,
+          "physical_width_cm": 40.0,
+          "physical_height_cm": 40.0,
+          "physical_area_cm2": 1600.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_sq20",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.015042404526028008,
+            "per_effective": 7.52049850130555e-05
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_sq20",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.018800950307195308,
+            "exr_relpath": "renders/renderman/raw.0004.exr",
+            "exr_sha256": "191a4febad94e16add96012225f1cdf7b1b7fcfb441899e58b1afa791dff3afd",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                20.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "shape_label": "sq20",
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0,
+            "mode": "normalized",
+            "mean_luma": 0.018800950307195308,
+            "per_effective": 9.736635657803278e-05,
+            "pfm_sha256": "97edf7422599bb28474c0fe90d8a7876a3fd8f52f214110fa22f640cf64d7b73",
+            "relative_to_arnold_pct": 24.986336291274803,
+            "ratio_to_arnold": 1.249863362912748
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_sq20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019475095017611466,
+              "exr_relpath": "renders/renderman/raw.0004.exr",
+              "exr_sha256": "b58e2bb3eb544123ac1751f610f6c9f037a0e107a78932259f1c0ea709e8665b",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  20.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 20.0,
+              "shape_label": "sq20",
+              "light_width_cm": 20.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.019475095017611466,
+              "per_effective": 9.736636362843783e-05,
+              "pfm_sha256": "9fba86d21926b0ef9d192c4a82cbf78bdd893c8b3ce43024808a271b9b7fd2f4",
+              "relative_to_arnold_pct": 29.467964938142256
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_sq20",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.014517915968994544,
+              "exr_relpath": "renders/renderman/raw.0004.exr",
+              "exr_sha256": "99ee9a455c7ddc77af172fd8247bbbd1988bc782f293437ed60fb1f538ad53b2",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 40.0,
+                "scale": [
+                  40.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  40.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 40.0,
+              "scale_y": 40.0,
+              "shape_label": "sq20",
+              "light_width_cm": 40.0,
+              "light_height_cm": 40.0,
+              "light_area_cm2": 1600.0,
+              "mode": "normalized",
+              "mean_luma": 0.014517915968994544,
+              "per_effective": 7.518537945744461e-05,
+              "pfm_sha256": "3561a15afd92fffbe8ba143d5db6504f210a19f209d42e735d512bd75b3058e5",
+              "relative_to_arnold_pct": -3.486733494807548
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_sq20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015038484150537101,
+              "exr_relpath": "renders/renderman/raw.0004.exr",
+              "exr_sha256": "a0b98cd39f95aef187937c4f49c90f07a7bb761467eb1bf3707cd4e99a54faed",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 40.0,
+                "scale": [
+                  40.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  40.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 40.0,
+              "scale_y": 40.0,
+              "shape_label": "sq20",
+              "light_width_cm": 40.0,
+              "light_height_cm": 40.0,
+              "light_area_cm2": 1600.0,
+              "mode": "normalized",
+              "mean_luma": 0.015038484150537101,
+              "per_effective": 7.518538496975596e-05,
+              "pfm_sha256": "ba541495aaf850b6cc23dc887060eb0e7b5db289f3331ceba55ae9406d978841",
+              "relative_to_arnold_pct": -0.02606215970407666,
+              "ratio_to_arnold": 0.9997393784029592,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.015038484150537101,
+                "mean_b": 0.015042404526028008,
+                "ratio_a_over_b": 0.9997393784029592,
+                "relative_pct": -0.02606215970407666,
+                "pearson": 0.9996883967946771,
+                "mean_abs_luma_diff": 1.8359516616328616e-05,
+                "max_abs_luma_diff": 0.0007618498057127034,
+                "luma_rmse": 3.909375387377634e-05,
+                "scaled_mean_abs_ratio": 0.001220517410269148,
+                "scaled_rmse_ratio": 0.0025989032409101925,
+                "max_abs_ratio": 0.05064681011566122
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569486861606,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.7721905399344838,
+            "joint_scale2x_src_exp_over_formal": 0.7998789372248767,
+            "multiplicative_residual_joint_vs_product": 9.051661642445197e-10
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.015037405537207603,
+            "predicted_relative_to_arnold_pct": -0.0332326445001252
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              20.0,
+              20.0
+            ],
+            "arnold_physical_width_height_cm": [
+              40.0,
+              40.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006131179534639499,
+            "arnold_avg_kernel_physical_2x": 0.0004734436213774809,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.2951107669899424,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.2946795556322508,
+            "numeric_model_residual_pct": -0.03329532644484878
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_sq20",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.015037405024713735,
+            "exr_relpath": "renders/renderman/raw.0004.exr",
+            "exr_sha256": "f15703a99afee1a4235285ba85a2e1ba4ac5b10df84077bbc605b05173c2bf61",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 40.0,
+              "scale": [
+                40.0,
+                40.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                40.0,
+                40.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 40.0,
+            "scale_y": 40.0,
+            "shape_label": "sq20",
+            "light_width_cm": 40.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 1600.0,
+            "mode": "normalized",
+            "mean_luma": 0.015037405024713735,
+            "per_effective": 7.518538240734259e-05,
+            "pfm_sha256": "8db869f6596df0f1a0a3fcc9d13c05c241b518cd67d881da851a1bdc0bdd2364",
+            "relative_to_arnold_pct": -0.033236051494445196,
+            "ratio_to_arnold": 0.9996676394850555,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.015037405024713735,
+              "mean_b": 0.015042404526028008,
+              "ratio_a_over_b": 0.9996676394850555,
+              "relative_pct": -0.033236051494445196,
+              "pearson": 0.9996883968616893,
+              "mean_abs_luma_diff": 1.8409030289490154e-05,
+              "max_abs_luma_diff": 0.0007629711180925369,
+              "luma_rmse": 3.920068944292811e-05,
+              "scaled_mean_abs_ratio": 0.0012238090165463135,
+              "scaled_rmse_ratio": 0.0026060121821015257,
+              "max_abs_ratio": 0.05072135354240481
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_sq20",
+            "intensity": 1.0,
+            "exposure": -2.999968479076821,
+            "native_effective": 0.1250027311097142,
+            "measured_mean_luma": 0.015037405024713735,
+            "exr_relpath": "renders/renderman/raw.0004.exr",
+            "exr_sha256": "4d1a4b2c89da46c7930265265b2c28a06a5d27aab8c73ed18f565a59330e8ef8",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": -2.999968479076821,
+              "light_scale": 40.0,
+              "scale": [
+                40.0,
+                40.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": -2.9999685287475586,
+              "scale": [
+                40.0,
+                40.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 40.0,
+            "scale_y": 40.0,
+            "shape_label": "sq20",
+            "light_width_cm": 40.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 1600.0,
+            "mode": "default",
+            "mean_luma": 0.015037405024713735,
+            "per_effective": 0.12029661185174818,
+            "pfm_sha256": "8db869f6596df0f1a0a3fcc9d13c05c241b518cd67d881da851a1bdc0bdd2364",
+            "relative_to_arnold_pct": -0.033236051494445196,
+            "ratio_to_arnold": 0.9996676394850555,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.015037405024713735,
+              "mean_b": 0.015042404526028008,
+              "ratio_a_over_b": 0.9996676394850555,
+              "relative_pct": -0.033236051494445196,
+              "pearson": 0.9996883968616893,
+              "mean_abs_luma_diff": 1.8409030289490154e-05,
+              "max_abs_luma_diff": 0.0007629711180925369,
+              "luma_rmse": 3.920068944292811e-05,
+              "scaled_mean_abs_ratio": 0.0012238090165463135,
+              "scaled_rmse_ratio": 0.0026060121821015257,
+              "max_abs_ratio": 0.05072135354240481
+            }
+          }
+        },
+        {
+          "shape_label": "rect10x2p5",
+          "width_cm": 10.0,
+          "height_cm": 2.5,
+          "reference_area_cm2": 25.0,
+          "physical_width_cm": 20.0,
+          "physical_height_cm": 5.0,
+          "physical_area_cm2": 100.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.02043612346523105,
+            "per_effective": 0.00010217105624757955
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.02057389789001718,
+            "exr_relpath": "renders/renderman/raw.0005.exr",
+            "exr_sha256": "04cf9a0e06c6310713e6c5084a0136849d1599f4d142db7d9d328e828dea5b8c",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                2.5,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                10.0,
+                2.5,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 10.0,
+            "scale_y": 2.5,
+            "shape_label": "rect10x2p5",
+            "light_width_cm": 10.0,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 25.0,
+            "mode": "normalized",
+            "mean_luma": 0.02057389789001718,
+            "per_effective": 0.00010654809706043435,
+            "pfm_sha256": "012fd4126bc729a4089cb6c635ee7b957d30e3037427bdbddc868b736657ca35",
+            "relative_to_arnold_pct": 0.6741710335648188,
+            "ratio_to_arnold": 1.0067417103356482
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_rect10x2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02131161511032076,
+              "exr_relpath": "renders/renderman/raw.0005.exr",
+              "exr_sha256": "01338f9ae2a4286892adf07e49b9b1d454fb3dddbb7fcda35242883aae98efe8",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  2.5,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  10.0,
+                  2.5,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 2.5,
+              "shape_label": "rect10x2p5",
+              "light_width_cm": 10.0,
+              "light_height_cm": 2.5,
+              "light_area_cm2": 25.0,
+              "mode": "normalized",
+              "mean_luma": 0.02131161511032076,
+              "per_effective": 0.0001065481048726249,
+              "pfm_sha256": "bb1cc13d1caa9db87f47f20a5c84067a4d32fa7a6b2ee19c01aa265fbbfed537",
+              "relative_to_arnold_pct": 4.2840397132030805
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_rect10x2p5",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.01972586300306034,
+              "exr_relpath": "renders/renderman/raw.0005.exr",
+              "exr_sha256": "c63187b68f630f8ec1f8cb7261b338e3e6d7d4462d0d55860bf40d491110bc39",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 5.0,
+              "shape_label": "rect10x2p5",
+              "light_width_cm": 20.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.01972586300306034,
+              "per_effective": 0.00010215629420765776,
+              "pfm_sha256": "80304feea4f82a39d176629bea7978c09db5278a79478f92356d0ce815380dc2",
+              "relative_to_arnold_pct": -3.4755146365165968
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_rect10x2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020433172263167876,
+              "exr_relpath": "renders/renderman/raw.0005.exr",
+              "exr_sha256": "e88ed854602dce255e5a740c1a4776854a14f86747e864e890b5838c924116d9",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 5.0,
+              "shape_label": "rect10x2p5",
+              "light_width_cm": 20.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.020433172263167876,
+              "per_effective": 0.00010215630161798909,
+              "pfm_sha256": "ebb7d855fb51f68d5f9b294a2289091f0dc79b8246b8724da267beff18000daf",
+              "relative_to_arnold_pct": -0.014441105076479221,
+              "ratio_to_arnold": 0.9998555889492352,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.020433172263167876,
+                "mean_b": 0.02043612346523105,
+                "ratio_a_over_b": 0.9998555889492352,
+                "relative_pct": -0.014441105076479221,
+                "pearson": 0.9999112731689848,
+                "mean_abs_luma_diff": 5.732225545784781e-06,
+                "max_abs_luma_diff": 0.0010808855295181274,
+                "luma_rmse": 3.756873886040925e-05,
+                "scaled_mean_abs_ratio": 0.0002804947599547091,
+                "scaled_rmse_ratio": 0.0018383495737010367,
+                "max_abs_ratio": 0.052890927741608605
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569496284675,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.9587810296575682,
+            "joint_scale2x_src_exp_over_formal": 0.9931599919664428,
+            "multiplicative_residual_joint_vs_product": -7.816334246513179e-10
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.020431706723706162,
+            "predicted_relative_to_arnold_pct": -0.021612423375705347
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              10.0,
+              2.5
+            ],
+            "arnold_physical_width_height_cm": [
+              20.0,
+              5.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006709374344013027,
+            "arnold_avg_kernel_physical_2x": 0.0006432824767854216,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.0430651915382576,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.0428403206701555,
+            "numeric_model_residual_pct": -0.0215586590297856
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.020431706051894594,
+            "exr_relpath": "renders/renderman/raw.0005.exr",
+            "exr_sha256": "29cd809bb9f231a432ae8e82008c27596ae7fd7980ba409c0a07b19c564c9e95",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "shape_label": "rect10x2p5",
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.020431706051894594,
+            "per_effective": 0.0001021562982590046,
+            "pfm_sha256": "5e89e9d6bdf083b0dc498800cfdd21c885c3fdc54af2750511af2b3d6dfb509f",
+            "relative_to_arnold_pct": -0.021615710748523753,
+            "ratio_to_arnold": 0.9997838428925148,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.020431706051894594,
+              "mean_b": 0.02043612346523105,
+              "ratio_a_over_b": 0.9997838428925148,
+              "relative_pct": -0.021615710748523753,
+              "pearson": 0.9999112732140562,
+              "mean_abs_luma_diff": 5.5879256564139605e-06,
+              "max_abs_luma_diff": 0.0010823030024766922,
+              "luma_rmse": 3.7693419842868946e-05,
+              "scaled_mean_abs_ratio": 0.0002734337393254139,
+              "scaled_rmse_ratio": 0.0018444505831548023,
+              "max_abs_ratio": 0.05296028888835331
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "native_effective": 2.000043697755427,
+            "measured_mean_luma": 0.020431706051894594,
+            "exr_relpath": "renders/renderman/raw.0005.exr",
+            "exr_sha256": "32effa0c05fd0df80114f14e3c502576fc85d65127a6dcb5d1870f68c961c5bb",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 1.0000315209231792,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 1.0000314712524414,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "shape_label": "rect10x2p5",
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0,
+            "mode": "default",
+            "mean_luma": 0.020431706051894594,
+            "per_effective": 0.010215629825900465,
+            "pfm_sha256": "5e89e9d6bdf083b0dc498800cfdd21c885c3fdc54af2750511af2b3d6dfb509f",
+            "relative_to_arnold_pct": -0.021615710748523753,
+            "ratio_to_arnold": 0.9997838428925148,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.020431706051894594,
+              "mean_b": 0.02043612346523105,
+              "ratio_a_over_b": 0.9997838428925148,
+              "relative_pct": -0.021615710748523753,
+              "pearson": 0.9999112732140562,
+              "mean_abs_luma_diff": 5.5879256564139605e-06,
+              "max_abs_luma_diff": 0.0010823030024766922,
+              "luma_rmse": 3.7693419842868946e-05,
+              "scaled_mean_abs_ratio": 0.0002734337393254139,
+              "scaled_rmse_ratio": 0.0018444505831548023,
+              "max_abs_ratio": 0.05296028888835331
+            }
+          }
+        },
+        {
+          "shape_label": "rect2p5x10",
+          "width_cm": 2.5,
+          "height_cm": 10.0,
+          "reference_area_cm2": 25.0,
+          "physical_width_cm": 5.0,
+          "physical_height_cm": 20.0,
+          "physical_area_cm2": 100.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.020452083931601805,
+            "per_effective": 0.0001022508511122993
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.02057800241119878,
+            "exr_relpath": "renders/renderman/raw.0006.exr",
+            "exr_sha256": "e91519245fb1dec1127470adb9be901954e269d5ed94badb211d986bb38899a6",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 2.5,
+              "scale": [
+                2.5,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                2.5,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 2.5,
+            "scale_y": 10.0,
+            "shape_label": "rect2p5x10",
+            "light_width_cm": 2.5,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 25.0,
+            "mode": "normalized",
+            "mean_luma": 0.02057800241119878,
+            "per_effective": 0.00010656935355366582,
+            "pfm_sha256": "667371f2e936684c3e5cb20f594b8cad098808c1792bf6d350a877b08efb1739",
+            "relative_to_arnold_pct": 0.6156755468933461,
+            "ratio_to_arnold": 1.0061567554689335
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_rect2p5x10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021315866788214066,
+              "exr_relpath": "renders/renderman/raw.0006.exr",
+              "exr_sha256": "93b70b176319aa2047dee547a9ea0e67308f95cdd9540b9015a74ef3e348f2e5",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 2.5,
+                "scale": [
+                  2.5,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  2.5,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 2.5,
+              "scale_y": 10.0,
+              "shape_label": "rect2p5x10",
+              "light_width_cm": 2.5,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 25.0,
+              "mode": "normalized",
+              "mean_luma": 0.021315866788214066,
+              "per_effective": 0.000106569361272936,
+              "pfm_sha256": "9bad7c45b95c67ab594d697ef44a1237c1abe3d5c67618b46717d872c3d394e1",
+              "relative_to_arnold_pct": 4.223446664413366
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_rect2p5x10",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.019740091312243635,
+              "exr_relpath": "renders/renderman/raw.0006.exr",
+              "exr_sha256": "dd49000c38db763d11a99358afb407ca3428309493a3d7bb4fdfcf9728e49747",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 20.0,
+              "shape_label": "rect2p5x10",
+              "light_width_cm": 5.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.019740091312243635,
+              "per_effective": 0.0001022299797715685,
+              "pfm_sha256": "5e53e5da76f4b1f02caec7b0e2a99b56867caf483b198f406d74e2ce0235322c",
+              "relative_to_arnold_pct": -3.4812717458978626
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_rect2p5x10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020447910747833475,
+              "exr_relpath": "renders/renderman/raw.0006.exr",
+              "exr_sha256": "081a54af1746df45ecb24a9bee3d615c470171cb407f68df7f6be8d2d5fec3b8",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 20.0,
+              "shape_label": "rect2p5x10",
+              "light_width_cm": 5.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.020447910747833475,
+              "per_effective": 0.00010222998714588947,
+              "pfm_sha256": "af917bbf568619df41af519543c960603a0295ebc4dc33de707d9bc30476fa3a",
+              "relative_to_arnold_pct": -0.02040468727924072,
+              "ratio_to_arnold": 0.9997959531272076,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.020447910747833475,
+                "mean_b": 0.020452083931601805,
+                "ratio_a_over_b": 0.9997959531272076,
+                "relative_pct": -0.02040468727924072,
+                "pearson": 0.9998429509402057,
+                "mean_abs_luma_diff": 7.763429962892584e-06,
+                "max_abs_luma_diff": 0.0011289082467556034,
+                "luma_rmse": 5.063979921720673e-05,
+                "scaled_mean_abs_ratio": 0.00037959114527673235,
+                "scaled_rmse_ratio": 0.002476021484488433,
+                "max_abs_ratio": 0.055197712396009485
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.03585694871013,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.9592812226273651,
+            "joint_scale2x_src_exp_over_formal": 0.9936781199279815,
+            "multiplicative_residual_joint_vs_product": -2.996178860570353e-10
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.02044644415127546,
+            "predicted_relative_to_arnold_pct": -0.02757557784922593
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              2.5,
+              10.0
+            ],
+            "arnold_physical_width_height_cm": [
+              5.0,
+              20.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006710729427015892,
+            "arnold_avg_kernel_physical_2x": 0.0006437498123155808,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.0425184831782295,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.0422343911506775,
+            "numeric_model_residual_pct": -0.027250550674740026
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.020446443465303332,
+            "exr_relpath": "renders/renderman/raw.0006.exr",
+            "exr_sha256": "2c31f5c20f15d5c69562ca886b325cb8c3f7d722c32ea6fb64564325ed66b9fb",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "shape_label": "rect2p5x10",
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.020446443465303332,
+            "per_effective": 0.00010222998371610375,
+            "pfm_sha256": "e77ae9806d54213eda8028c680453409dfb921e914f7abaf81bf7d636d8570a8",
+            "relative_to_arnold_pct": -0.02757893189435645,
+            "ratio_to_arnold": 0.9997242106810564,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.020446443465303332,
+              "mean_b": 0.020452083931601805,
+              "ratio_a_over_b": 0.9997242106810564,
+              "relative_pct": -0.02757893189435645,
+              "pearson": 0.9998429508175686,
+              "mean_abs_luma_diff": 7.281370301370773e-06,
+              "max_abs_luma_diff": 0.0011305548250675236,
+              "luma_rmse": 5.0763779608955004e-05,
+              "scaled_mean_abs_ratio": 0.0003560209475827482,
+              "scaled_rmse_ratio": 0.0024820834775920652,
+              "max_abs_ratio": 0.05527822146869992
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "native_effective": 2.000043697755427,
+            "measured_mean_luma": 0.020446443465303332,
+            "exr_relpath": "renders/renderman/raw.0006.exr",
+            "exr_sha256": "60d9bf863a05b24f52ff63429425981cee7bd187b3fc2351985c1f929b55adbf",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 1.0000315209231792,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 1.0000314712524414,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "shape_label": "rect2p5x10",
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0,
+            "mode": "default",
+            "mean_luma": 0.020446443465303332,
+            "per_effective": 0.01022299837161038,
+            "pfm_sha256": "e77ae9806d54213eda8028c680453409dfb921e914f7abaf81bf7d636d8570a8",
+            "relative_to_arnold_pct": -0.02757893189435645,
+            "ratio_to_arnold": 0.9997242106810564,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.020446443465303332,
+              "mean_b": 0.020452083931601805,
+              "ratio_a_over_b": 0.9997242106810564,
+              "relative_pct": -0.02757893189435645,
+              "pearson": 0.9998429508175686,
+              "mean_abs_luma_diff": 7.281370301370773e-06,
+              "max_abs_luma_diff": 0.0011305548250675236,
+              "luma_rmse": 5.0763779608955004e-05,
+              "scaled_mean_abs_ratio": 0.0003560209475827482,
+              "scaled_rmse_ratio": 0.0024820834775920652,
+              "max_abs_ratio": 0.05527822146869992
+            }
+          }
+        },
+        {
+          "shape_label": "rect20x5",
+          "width_cm": 20.0,
+          "height_cm": 5.0,
+          "reference_area_cm2": 100.0,
+          "physical_width_cm": 40.0,
+          "physical_height_cm": 10.0,
+          "physical_area_cm2": 400.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_rect20x5",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.017677744032880582,
+            "per_effective": 8.838044959880239e-05
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_rect20x5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.019725844751818045,
+            "exr_relpath": "renders/renderman/raw.0007.exr",
+            "exr_sha256": "88f427e5e8cb7ef5938d6ce7217ac0a38db2ff53cf4116590260a1d533020844",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 20.0,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                20.0,
+                5.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "shape_label": "rect20x5",
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.019725844751818045,
+            "per_effective": 0.0001021561996881289,
+            "pfm_sha256": "5efa3ac788c61988845b8c6f24306fcec5ba761361ce6f90797897c53caf639a",
+            "relative_to_arnold_pct": 11.585758426686098,
+            "ratio_to_arnold": 1.115857584266861
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_rect20x5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020433153377027224,
+              "exr_relpath": "renders/renderman/raw.0007.exr",
+              "exr_sha256": "f55a3e5e6105f48f9c9665081cb9c0f3f94c682db11be103710e767cba5b8186",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 20.0,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  20.0,
+                  5.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 20.0,
+              "scale_y": 5.0,
+              "shape_label": "rect20x5",
+              "light_width_cm": 20.0,
+              "light_height_cm": 5.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.020433153377027224,
+              "per_effective": 0.00010215620719612174,
+              "pfm_sha256": "fad3db409c92c4fc88d3dfbbb1d679ae728dfedb25ee943dd4e4b8112b15f2b9",
+              "relative_to_arnold_pct": 15.586883366008596
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_rect20x5",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.017062006404174213,
+              "exr_relpath": "renders/renderman/raw.0007.exr",
+              "exr_sha256": "f737f97e70e31ed4fa74e120e6d27d3130396c8930f720beee915d990052c2e6",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 40.0,
+                "scale": [
+                  40.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  40.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 40.0,
+              "scale_y": 10.0,
+              "shape_label": "rect20x5",
+              "light_width_cm": 40.0,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.017062006404174213,
+              "per_effective": 8.836071434377031e-05,
+              "pfm_sha256": "16f3ab18f8fedbecfc941417a526c1c083c0dca1aca1bddcda2e8d85c0b9ddf9",
+              "relative_to_arnold_pct": -3.4831233417629504
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_rect20x5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017673797880092934,
+              "exr_relpath": "renders/renderman/raw.0007.exr",
+              "exr_sha256": "554c3cf2723577ea37bf3dede13299aadde4f69a8d46dd32fa7e84badd4101b3",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 40.0,
+                "scale": [
+                  40.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  40.0,
+                  10.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 40.0,
+              "scale_y": 10.0,
+              "shape_label": "rect20x5",
+              "light_width_cm": 40.0,
+              "light_height_cm": 10.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.017673797880092934,
+              "per_effective": 8.836072068107912e-05,
+              "pfm_sha256": "0ecf6d080ee447c63eb26869e45093f933a84e0518531b1432f7991ca655fa75",
+              "relative_to_arnold_pct": -0.022322717086009636,
+              "ratio_to_arnold": 0.9997767728291399,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.017673797880092934,
+                "mean_b": 0.017677744032880582,
+                "ratio_a_over_b": 0.9997767728291399,
+                "relative_pct": -0.022322717086009636,
+                "pearson": 0.9997558764181835,
+                "mean_abs_luma_diff": 1.081423607729447e-05,
+                "max_abs_luma_diff": 0.0010618027299642563,
+                "luma_rmse": 4.657182997795368e-05,
+                "scaled_mean_abs_ratio": 0.000611742994874233,
+                "scaled_rmse_ratio": 0.0026344894400173536,
+                "max_abs_ratio": 0.06006437970757493
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569498091579,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.8649569444979882,
+            "joint_scale2x_src_exp_over_formal": 0.895971660654179,
+            "multiplicative_residual_joint_vs_product": -1.7743374547407598e-09
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.017672530252731994,
+            "predicted_relative_to_arnold_pct": -0.029493470088104434
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              20.0,
+              5.0
+            ],
+            "arnold_physical_width_height_cm": [
+              40.0,
+              10.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006432824767854216,
+            "arnold_avg_kernel_physical_2x": 0.000556413799886313,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.156205361411243,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.1558687487092527,
+            "numeric_model_residual_pct": -0.02911357387060942
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_rect20x5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.017672529680069715,
+            "exr_relpath": "renders/renderman/raw.0007.exr",
+            "exr_sha256": "7c39c5d8dd079335171cf99dba2aa1ebdf95127a2d098ed1f7ff2df0e431ff08",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 40.0,
+              "scale": [
+                40.0,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                40.0,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 40.0,
+            "scale_y": 10.0,
+            "shape_label": "rect20x5",
+            "light_width_cm": 40.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 400.0,
+            "mode": "normalized",
+            "mean_luma": 0.017672529680069715,
+            "per_effective": 8.836071781783026e-05,
+            "pfm_sha256": "f0f4a8f43241e6b7807190d85dc43e091220d558a13b24e60e039d1fd1cf8b9d",
+            "relative_to_arnold_pct": -0.029496709541487753,
+            "ratio_to_arnold": 0.9997050329045851,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.017672529680069715,
+              "mean_b": 0.017677744032880582,
+              "ratio_a_over_b": 0.9997050329045851,
+              "relative_pct": -0.029496709541487753,
+              "pearson": 0.9997558763415559,
+              "mean_abs_luma_diff": 1.0741640537048628e-05,
+              "max_abs_luma_diff": 0.0010631810873746872,
+              "luma_rmse": 4.668368220034635e-05,
+              "scaled_mean_abs_ratio": 0.0006076363882783453,
+              "scaled_rmse_ratio": 0.0026408167305463164,
+              "max_abs_ratio": 0.060142351048706875
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_rect20x5",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "native_effective": 0.5000109244388568,
+            "measured_mean_luma": 0.017672529680069715,
+            "exr_relpath": "renders/renderman/raw.0007.exr",
+            "exr_sha256": "6a0141331bb10daa2ac43e879210fa3c72c2f16fd9828d200d619ee9c591b0d4",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": -0.9999684790768208,
+              "light_scale": 40.0,
+              "scale": [
+                40.0,
+                10.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": -0.9999684691429138,
+              "scale": [
+                40.0,
+                10.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 40.0,
+            "scale_y": 10.0,
+            "shape_label": "rect20x5",
+            "light_width_cm": 40.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 400.0,
+            "mode": "default",
+            "mean_luma": 0.017672529680069715,
+            "per_effective": 0.03534428712713212,
+            "pfm_sha256": "f0f4a8f43241e6b7807190d85dc43e091220d558a13b24e60e039d1fd1cf8b9d",
+            "relative_to_arnold_pct": -0.029496709541487753,
+            "ratio_to_arnold": 0.9997050329045851,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.017672529680069715,
+              "mean_b": 0.017677744032880582,
+              "ratio_a_over_b": 0.9997050329045851,
+              "relative_pct": -0.029496709541487753,
+              "pearson": 0.9997558763415559,
+              "mean_abs_luma_diff": 1.0741640537048628e-05,
+              "max_abs_luma_diff": 0.0010631810873746872,
+              "luma_rmse": 4.668368220034635e-05,
+              "scaled_mean_abs_ratio": 0.0006076363882783453,
+              "scaled_rmse_ratio": 0.0026408167305463164,
+              "max_abs_ratio": 0.060142351048706875
+            }
+          }
+        },
+        {
+          "shape_label": "rect5x20",
+          "width_cm": 5.0,
+          "height_cm": 20.0,
+          "reference_area_cm2": 100.0,
+          "physical_width_cm": 10.0,
+          "physical_height_cm": 40.0,
+          "physical_area_cm2": 400.0,
+          "historical_arnold": {
+            "case_id": "real_arnold_rect5x20",
+            "intensity": 1.0,
+            "exposure": 7.643991189605316,
+            "native_effective": 200.01871582604085,
+            "measured_mean_luma": 0.017713537626661946,
+            "per_effective": 8.855940082160944e-05
+          },
+          "before_formal_normalized": {
+            "case_id": "real_renderman_normalized_rect5x20",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "native_effective": 193.09493512913338,
+            "measured_mean_luma": 0.019740189309075618,
+            "exr_relpath": "renders/renderman/raw.0008.exr",
+            "exr_sha256": "6bc58f3b5a52327ce73f02073eedd4c80fc7ba696de0b111c05946c760f1744e",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "light_scale": 5.0,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.593166351318359,
+              "scale": [
+                5.0,
+                20.0,
+                1.0
+              ]
+            },
+            "role": "real_size",
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "shape_label": "rect5x20",
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0,
+            "mode": "normalized",
+            "mean_luma": 0.019740189309075618,
+            "per_effective": 0.00010223048727753656,
+            "pfm_sha256": "7c01b0b07f7d5f09d3bff7a3cf95b4f1c595196048b865ce0ecbc6510d65843c",
+            "relative_to_arnold_pct": 11.441258799502641,
+            "ratio_to_arnold": 1.1144125879950264
+          },
+          "controls": {
+            "only_exposure_scale1_source_exposure": {
+              "case_id": "exposurefix_1x_src_exp_renderman_rect5x20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020448012280581906,
+              "exr_relpath": "renders/renderman/raw.0008.exr",
+              "exr_sha256": "cd40a85ebc0e58fb053d9b431ac89f7fd1c026df7daac03edb4a8e775655d37b",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 5.0,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  5.0,
+                  20.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 5.0,
+              "scale_y": 20.0,
+              "shape_label": "rect5x20",
+              "light_width_cm": 5.0,
+              "light_height_cm": 20.0,
+              "light_area_cm2": 100.0,
+              "mode": "normalized",
+              "mean_luma": 0.020448012280581906,
+              "per_effective": 0.00010223049476212934,
+              "pfm_sha256": "51a22a3b785bf839d8ed9736a2e8849c09f2502deae132dd4db149b1b6ffb59a",
+              "relative_to_arnold_pct": 15.437202390357662
+            },
+            "only_size_scale2x_formal_exposure": {
+              "case_id": "sizefix_2x_formal_exp_renderman_rect5x20",
+              "intensity": 1.0,
+              "exposure": 7.593166512738,
+              "native_effective": 193.09493512913338,
+              "measured_mean_luma": 0.017096199258631373,
+              "exr_relpath": "renders/renderman/raw.0008.exr",
+              "exr_sha256": "88b0d5cb7dded7b02bd42e75e2f3edb6cfe693481e33836698f0b56076fe092d",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.593166512738,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.593166351318359,
+                "scale": [
+                  10.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 40.0,
+              "shape_label": "rect5x20",
+              "light_width_cm": 10.0,
+              "light_height_cm": 40.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.017096199258631373,
+              "per_effective": 8.853779228957087e-05,
+              "pfm_sha256": "13705cebc9440ee1eba0601a8465c6d2dc2122b6be3dc2d313b4a2ce058aad2e",
+              "relative_to_arnold_pct": -3.4851218375564486
+            },
+            "joint_scale2x_source_exposure": {
+              "case_id": "sizefix_renderman_rect5x20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017709216827512364,
+              "exr_relpath": "renders/renderman/raw.0008.exr",
+              "exr_sha256": "44fd76d94e0363c0505e4cf05c94372a9c3597952f345d77cbb092bb619a184f",
+              "requested": {
+                "intensity": 1.0,
+                "exposure": 7.643991189605316,
+                "light_scale": 10.0,
+                "scale": [
+                  10.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "keyframe_readback": {
+                "intensity": 1.0,
+                "exposure": 7.643990993499756,
+                "scale": [
+                  10.0,
+                  40.0,
+                  1.0
+                ]
+              },
+              "role": "real_size_sizefix",
+              "scale_x": 10.0,
+              "scale_y": 40.0,
+              "shape_label": "rect5x20",
+              "light_width_cm": 10.0,
+              "light_height_cm": 40.0,
+              "light_area_cm2": 400.0,
+              "mode": "normalized",
+              "mean_luma": 0.017709216827512364,
+              "per_effective": 8.853779884735549e-05,
+              "pfm_sha256": "3cd2d3d5b9d5e494596bcf766bed0c8580ba3f5b8d8ec2d3672690eab0d4c80f",
+              "relative_to_arnold_pct": -0.024392638221959473,
+              "ratio_to_arnold": 0.9997560736177804,
+              "spatial_vs_arnold": {
+                "pixel_count": 65536,
+                "mean_a": 0.017709216827512364,
+                "mean_b": 0.017713537626661946,
+                "ratio_a_over_b": 0.9997560736177804,
+                "relative_pct": -0.024392638221959473,
+                "pearson": 0.999792204849517,
+                "mean_abs_luma_diff": 1.0508022114663616e-05,
+                "max_abs_luma_diff": 0.000998072326183319,
+                "luma_rmse": 4.5251673565051016e-05,
+                "scaled_mean_abs_ratio": 0.0005932198489164141,
+                "scaled_rmse_ratio": 0.0025546378435970575,
+                "max_abs_ratio": 0.056345172106166255
+              }
+            }
+          },
+          "factors": {
+            "exposure_factor_src_over_formal_at_scale1": 1.0358569495167336,
+            "size_factor_2x_over_1x_at_formal_exposure": 0.8660605524573839,
+            "joint_scale2x_src_exp_over_formal": 0.8971148427320549,
+            "multiplicative_residual_joint_vs_product": 8.547089702659605e-10
+          },
+          "corrected_formal_mapping_prediction": {
+            "constant_arnold_per_renderman_normalized": 1.0000717286852994,
+            "predicted_mean_luma": 0.017707946659779105,
+            "predicted_relative_to_arnold_pct": -0.03156324276200051
+          },
+          "numeric_geometry": {
+            "legacy_render_man_physical_width_height_cm": [
+              5.0,
+              20.0
+            ],
+            "arnold_physical_width_height_cm": [
+              10.0,
+              40.0
+            ],
+            "render_man_avg_kernel_legacy_same_scale": 0.0006437498123155808,
+            "arnold_avg_kernel_physical_2x": 0.0005575288669384124,
+            "predicted_legacy_per_effective_ratio_to_arnold": 1.154731218095649,
+            "observed_legacy_per_effective_ratio_to_arnold": 1.1543719393886327,
+            "numeric_model_residual_pct": -0.031113622060796597
+          },
+          "normalized_formal_exposure_measured": {
+            "case_id": "real_size_size_aligned_normalized_rect5x20",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "native_effective": 200.00436977554278,
+            "measured_mean_luma": 0.017707946047764267,
+            "exr_relpath": "renders/renderman/raw.0008.exr",
+            "exr_sha256": "076cc7c410d4bb828e9c0bf4b482f547ffa280b281454b55dc882180f6adbf29",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": 7.643887710697904,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                40.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": 7.643887519836426,
+              "scale": [
+                10.0,
+                40.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_normalized",
+            "scale_x": 10.0,
+            "scale_y": 40.0,
+            "shape_label": "rect5x20",
+            "light_width_cm": 10.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 400.0,
+            "mode": "normalized",
+            "mean_luma": 0.017707946047764267,
+            "per_effective": 8.853779578734812e-05,
+            "pfm_sha256": "3dc0e26319b629d913eaebcdc97303b4cb631af3cacf8fcf029a58683e063f4b",
+            "relative_to_arnold_pct": -0.031566697830376356,
+            "ratio_to_arnold": 0.9996843330216962,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.017707946047764267,
+              "mean_b": 0.017713537626661946,
+              "ratio_a_over_b": 0.9996843330216962,
+              "relative_pct": -0.031566697830376356,
+              "pearson": 0.9997922049943345,
+              "mean_abs_luma_diff": 1.0503927384775118e-05,
+              "max_abs_luma_diff": 0.000999433919787407,
+              "luma_rmse": 4.5373937948179026e-05,
+              "scaled_mean_abs_ratio": 0.0005929886850475811,
+              "scaled_rmse_ratio": 0.002561540156715132,
+              "max_abs_ratio": 0.05642203950740396
+            }
+          },
+          "default_size_aligned_measured": {
+            "case_id": "real_size_size_aligned_default_rect5x20",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "native_effective": 0.5000109244388568,
+            "measured_mean_luma": 0.017707946047764267,
+            "exr_relpath": "renders/renderman/raw.0008.exr",
+            "exr_sha256": "7ea2ae76cf7094cc09022046b5ae40759c90e580aa30dd70459dd6f88ad2fd13",
+            "requested": {
+              "intensity": 1.0,
+              "exposure": -0.9999684790768208,
+              "light_scale": 10.0,
+              "scale": [
+                10.0,
+                40.0,
+                1.0
+              ]
+            },
+            "keyframe_readback": {
+              "intensity": 1.0,
+              "exposure": -0.9999684691429138,
+              "scale": [
+                10.0,
+                40.0,
+                1.0
+              ]
+            },
+            "role": "real_size_size_aligned_default",
+            "scale_x": 10.0,
+            "scale_y": 40.0,
+            "shape_label": "rect5x20",
+            "light_width_cm": 10.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 400.0,
+            "mode": "default",
+            "mean_luma": 0.017707946047764267,
+            "per_effective": 0.035415118314939265,
+            "pfm_sha256": "3dc0e26319b629d913eaebcdc97303b4cb631af3cacf8fcf029a58683e063f4b",
+            "relative_to_arnold_pct": -0.031566697830376356,
+            "ratio_to_arnold": 0.9996843330216962,
+            "spatial_vs_arnold": {
+              "pixel_count": 65536,
+              "mean_a": 0.017707946047764267,
+              "mean_b": 0.017713537626661946,
+              "ratio_a_over_b": 0.9996843330216962,
+              "relative_pct": -0.031566697830376356,
+              "pearson": 0.9997922049943345,
+              "mean_abs_luma_diff": 1.0503927384775118e-05,
+              "max_abs_luma_diff": 0.000999433919787407,
+              "luma_rmse": 4.5373937948179026e-05,
+              "scaled_mean_abs_ratio": 0.0005929886850475811,
+              "scaled_rmse_ratio": 0.002561540156715132,
+              "max_abs_ratio": 0.05642203950740396
+            }
+          }
+        }
+      ],
+      "summary": {
+        "shape_count": 8,
+        "reference_area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "physical_area_range_cm2": [
+          25.0,
+          1600.0
+        ],
+        "aspect_ratios": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "before_legacy_same_scale": {
+          "max_abs_relative_error_pct_default": 24.986343968024947,
+          "max_abs_relative_error_pct_normalized": 24.98633629129612,
+          "relative_error_pct_by_shape_normalized": {
+            "sq2p5": -2.974455182489555,
+            "sq5": -1.48529073661684,
+            "sq10": 4.291451008138658,
+            "sq20": 24.98633629129612,
+            "rect10x2p5": 0.6741710335819828,
+            "rect2p5x10": 0.6156755469105324,
+            "rect20x5": 11.585758426705151,
+            "rect5x20": 11.441258799521648
+          }
+        },
+        "after_controlled_scale2x_source_exposure": {
+          "max_abs_relative_error_pct": 0.02606215970407666,
+          "mean_abs_relative_error_pct": 0.01987200621970109,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.014308699021936544,
+            "sq5": -0.015532628062087106,
+            "sq10": -0.021511415305819348,
+            "sq20": -0.02606215970407666,
+            "rect10x2p5": -0.014441105076479221,
+            "rect2p5x10": -0.02040468727924072,
+            "rect20x5": -0.022322717086009636,
+            "rect5x20": -0.024392638221959473
+          },
+          "spatial_pearson_range": [
+            0.9996883967946771,
+            0.9999112731689848
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002804947599547091,
+            0.001220517410269148
+          ],
+          "numeric_model_residual_pct_range": [
+            -0.03329532644484878,
+            -0.021484460367637848
+          ]
+        },
+        "after_formal_constant_prediction": {
+          "max_abs_relative_error_pct": 0.0332326445001252,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.021480026817788378,
+            "sq5": -0.022703868073425948,
+            "sq10": -0.028682226497367402,
+            "sq20": -0.0332326445001252,
+            "rect10x2p5": -0.021612423375705347,
+            "rect2p5x10": -0.02757557784922593,
+            "rect20x5": -0.029493470088104434,
+            "rect5x20": -0.03156324276200051
+          },
+          "normalized_constant": 1.0000717286852994
+        },
+        "after_formal_normalized_measured": {
+          "max_abs_relative_error_pct": 0.033236051494445196,
+          "mean_abs_relative_error_pct": 0.027046315182950587,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.02148338474793343,
+            "sq5": -0.022707307316593983,
+            "sq10": -0.02868572788988777,
+            "sq20": -0.033236051494445196,
+            "rect10x2p5": -0.021615710748523753,
+            "rect2p5x10": -0.02757893189435645,
+            "rect20x5": -0.029496709541487753,
+            "rect5x20": -0.031566697830376356
+          },
+          "spatial_pearson_range": [
+            0.9996883968616893,
+            0.9999112732140562
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002734337393254139,
+            0.0012238090165463135
+          ]
+        },
+        "after_default_size_aligned_measured": {
+          "max_abs_relative_error_pct": 0.033236051494445196,
+          "mean_abs_relative_error_pct": 0.027046315182950587,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.02148338474793343,
+            "sq5": -0.022707307316593983,
+            "sq10": -0.02868572788988777,
+            "sq20": -0.033236051494445196,
+            "rect10x2p5": -0.021615710748523753,
+            "rect2p5x10": -0.02757893189435645,
+            "rect20x5": -0.029496709541487753,
+            "rect5x20": -0.031566697830376356
+          },
+          "spatial_pearson_range": [
+            0.9996883968616893,
+            0.9999112732140562
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002734337393254139,
+            0.0012238090165463135
+          ]
+        },
+        "factorization": {
+          "exposure_factor_range": [
+            1.0358569486618217,
+            1.0358569498091579
+          ],
+          "size_factor_range": [
+            0.7721905399344838,
+            0.9948371156135738
+          ],
+          "max_abs_multiplicative_residual": 1.7743374547407598e-09
+        },
+        "mode_status": {
+          "normalized_size_aligned": "measured_validated",
+          "default_size_aligned": "measured_validated"
+        },
+        "default_vs_normalized_measured_max_abs_relative_difference_pct": 0.0,
+        "default_vs_normalized_measured_relative_difference_pct_by_shape": {
+          "sq2p5": 0.0,
+          "sq5": 0.0,
+          "sq10": 0.0,
+          "sq20": 0.0,
+          "rect10x2p5": 0.0,
+          "rect2p5x10": 0.0,
+          "rect20x5": 0.0,
+          "rect5x20": 0.0
+        }
+      },
+      "derived_size_aligned_cases": [
+        {
+          "id": "real_renderman_size_aligned_sq2p5",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "sq2p5",
+          "source_arnold_case_id": "real_arnold_sq2p5",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 2.5,
+          "reference_height_cm": 2.5,
+          "reference_area_cm2": 6.25,
+          "scale_x": 5.0,
+          "scale_y": 5.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 5.0,
+          "physical_height_cm": 5.0,
+          "physical_area_cm2": 25.0,
+          "light_width_cm": 5.0,
+          "light_height_cm": 5.0,
+          "light_area_cm2": 25.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_sq5",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "sq5",
+          "source_arnold_case_id": "real_arnold_sq5",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 5.0,
+          "reference_height_cm": 5.0,
+          "reference_area_cm2": 25.0,
+          "scale_x": 10.0,
+          "scale_y": 10.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 10.0,
+          "physical_height_cm": 10.0,
+          "physical_area_cm2": 100.0,
+          "light_width_cm": 10.0,
+          "light_height_cm": 10.0,
+          "light_area_cm2": 100.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_sq10",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "sq10",
+          "source_arnold_case_id": "real_arnold_sq10",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 10.0,
+          "reference_height_cm": 10.0,
+          "reference_area_cm2": 100.0,
+          "scale_x": 20.0,
+          "scale_y": 20.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 20.0,
+          "physical_height_cm": 20.0,
+          "physical_area_cm2": 400.0,
+          "light_width_cm": 20.0,
+          "light_height_cm": 20.0,
+          "light_area_cm2": 400.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_sq20",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "sq20",
+          "source_arnold_case_id": "real_arnold_sq20",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 20.0,
+          "reference_height_cm": 20.0,
+          "reference_area_cm2": 400.0,
+          "scale_x": 40.0,
+          "scale_y": 40.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 40.0,
+          "physical_height_cm": 40.0,
+          "physical_area_cm2": 1600.0,
+          "light_width_cm": 40.0,
+          "light_height_cm": 40.0,
+          "light_area_cm2": 1600.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_rect10x2p5",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "rect10x2p5",
+          "source_arnold_case_id": "real_arnold_rect10x2p5",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 10.0,
+          "reference_height_cm": 2.5,
+          "reference_area_cm2": 25.0,
+          "scale_x": 20.0,
+          "scale_y": 5.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 20.0,
+          "physical_height_cm": 5.0,
+          "physical_area_cm2": 100.0,
+          "light_width_cm": 20.0,
+          "light_height_cm": 5.0,
+          "light_area_cm2": 100.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_rect2p5x10",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "rect2p5x10",
+          "source_arnold_case_id": "real_arnold_rect2p5x10",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 2.5,
+          "reference_height_cm": 10.0,
+          "reference_area_cm2": 25.0,
+          "scale_x": 5.0,
+          "scale_y": 20.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 5.0,
+          "physical_height_cm": 20.0,
+          "physical_area_cm2": 100.0,
+          "light_width_cm": 5.0,
+          "light_height_cm": 20.0,
+          "light_area_cm2": 100.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_rect20x5",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "rect20x5",
+          "source_arnold_case_id": "real_arnold_rect20x5",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 20.0,
+          "reference_height_cm": 5.0,
+          "reference_area_cm2": 100.0,
+          "scale_x": 40.0,
+          "scale_y": 10.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 40.0,
+          "physical_height_cm": 10.0,
+          "physical_area_cm2": 400.0,
+          "light_width_cm": 40.0,
+          "light_height_cm": 10.0,
+          "light_area_cm2": 400.0,
+          "status": "derived_not_rendered"
+        },
+        {
+          "id": "real_renderman_size_aligned_rect5x20",
+          "renderer": "renderman",
+          "role": "real_size_size_aligned_derived",
+          "mode": "normalized",
+          "shape_label": "rect5x20",
+          "source_arnold_case_id": "real_arnold_rect5x20",
+          "intensity": 1.0,
+          "exposure": 7.6438877106979035,
+          "source_exposure": 7.643991189605316,
+          "reference_width_cm": 5.0,
+          "reference_height_cm": 20.0,
+          "reference_area_cm2": 100.0,
+          "scale_x": 10.0,
+          "scale_y": 40.0,
+          "scale_z": 1.0,
+          "physical_width_cm": 10.0,
+          "physical_height_cm": 40.0,
+          "physical_area_cm2": 400.0,
+          "light_width_cm": 10.0,
+          "light_height_cm": 40.0,
+          "light_area_cm2": 400.0,
+          "status": "derived_not_rendered"
+        }
+      ],
+      "historical_before_size_correction": {
+        "schema": "maya_light_lab_renderman_real_size_validation_v1",
+        "description": "Historical published real-size comparison at source transform scale (xy scale x1) with the legacy 1x1 same-scale factor; measurements preserved for comparison.",
+        "scene_profile": "real_cm",
+        "constants_used": {
+          "arnold_per_renderman_default": 1.0358568736784475,
+          "arnold_per_renderman_normalized": 1.0358568736784475
+        },
+        "shapes": [
+          {
+            "shape_label": "sq2p5",
+            "width_cm": 2.5,
+            "height_cm": 2.5,
+            "area_cm2": 6.25,
+            "historical_arnold": {
+              "case_id": "real_arnold_sq2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.021480797719888756,
+              "per_effective": 0.00010739393876806466
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_sq2p5",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.005210465574819523,
+                  "exr_relpath": "renders/renderman/raw.0001.exr",
+                  "exr_sha256": "7707d063f35bc7a43b7378aab8dc30c128d966e134e712ede241e9bf74549fde",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 2.5,
+                    "scale": [
+                      2.5,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      2.5,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 2.5,
+                  "scale_y": 2.5,
+                  "shape_label": "sq2p5",
+                  "light_width_cm": 2.5,
+                  "light_height_cm": 2.5,
+                  "light_area_cm2": 6.25,
+                  "mode": "default",
+                  "mean_luma": 0.005210465574819523,
+                  "per_effective": 0.0006745989442100558,
+                  "pfm_sha256": "95507bd210ae83cef14dc92010e99e02b9d0b2bbd4e0dda3ab2d121be25b3c31"
+                },
+                "measured_per_effective_ratio_to_arnold": 6.281536481001653,
+                "expected_ratio_k_area_power": 6.474105460490296,
+                "relative_error_pct": -2.974449221808939,
+                "measured_mean_luma_ratio_to_arnold": 0.24256387694555817
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_sq2p5",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.02084186101886587,
+                  "exr_relpath": "renders/renderman/raw.0001.exr",
+                  "exr_sha256": "6fdea629ffd8101efbed2749d4018be277b8c16cb53bb3b4d3298ee9f97a3ed4",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 2.5,
+                    "scale": [
+                      2.5,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      2.5,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 2.5,
+                  "scale_y": 2.5,
+                  "shape_label": "sq2p5",
+                  "light_width_cm": 2.5,
+                  "light_height_cm": 2.5,
+                  "light_area_cm2": 6.25,
+                  "mode": "normalized",
+                  "mean_luma": 0.02084186101886587,
+                  "per_effective": 0.00010793582444266471,
+                  "pfm_sha256": "8e1d154d716ba6e9bbad04a7b1406f237a3cd875e915e923d6c8e28b2a9dc76f"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.0050457752161446,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": -2.974455182489555,
+                "measured_mean_luma_ratio_to_arnold": 0.9702554481749389
+              }
+            }
+          },
+          {
+            "shape_label": "sq5",
+            "width_cm": 5.0,
+            "height_cm": 5.0,
+            "area_cm2": 25.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_sq5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02104689544245275,
+              "per_effective": 0.00010522463038287647
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_sq5",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.020734289140207807,
+                  "exr_relpath": "renders/renderman/raw.0002.exr",
+                  "exr_sha256": "25ef2ff2e3f16188a1fcb11db15a62d75a59cd65d639bf76f649187682edc2cb",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 5.0,
+                    "scale": [
+                      5.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      5.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 5.0,
+                  "scale_y": 5.0,
+                  "shape_label": "sq5",
+                  "light_width_cm": 5.0,
+                  "light_height_cm": 5.0,
+                  "light_area_cm2": 25.0,
+                  "mode": "default",
+                  "mean_luma": 0.020734289140207807,
+                  "per_effective": 0.0026844682806324268,
+                  "pfm_sha256": "49a5fa30bf79efeafeabd87f4e51511f151eaa951d7df371cdcdd56f5729acb1"
+                },
+                "measured_per_effective_ratio_to_arnold": 25.51178626966485,
+                "expected_ratio_k_area_power": 25.896421841961185,
+                "relative_error_pct": -1.485284625975214,
+                "measured_mean_luma_ratio_to_arnold": 0.9851471537405749
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_sq5",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.020734287854097033,
+                  "exr_relpath": "renders/renderman/raw.0002.exr",
+                  "exr_sha256": "350ce64c3f1b35b72a0367d89e6e097a8741b4fa2f88eaead813efc10681aaad",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 5.0,
+                    "scale": [
+                      5.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      5.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 5.0,
+                  "scale_y": 5.0,
+                  "shape_label": "sq5",
+                  "light_width_cm": 5.0,
+                  "light_height_cm": 5.0,
+                  "light_area_cm2": 25.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.020734287854097033,
+                  "per_effective": 0.0001073787245648409,
+                  "pfm_sha256": "3e2dfaf3ae235baabed98895b893d4a7df343dc2b165b4de08bb5d15950b2d1d"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.0204713874890927,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": -1.48529073661684,
+                "measured_mean_luma_ratio_to_arnold": 0.9851470926336636
+              }
+            }
+          },
+          {
+            "shape_label": "sq10",
+            "width_cm": 10.0,
+            "height_cm": 10.0,
+            "area_cm2": 100.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_sq10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.019479167259589758,
+              "per_effective": 9.738672293312327e-05
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_sq10",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.08126042972293135,
+                  "exr_relpath": "renders/renderman/raw.0003.exr",
+                  "exr_sha256": "bb93889aa39443350849cbb9e1aad7101087968debea745806f3b7c5b87949b2",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 10.0,
+                    "scale": [
+                      10.0,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      10.0,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 10.0,
+                  "scale_y": 10.0,
+                  "shape_label": "sq10",
+                  "light_width_cm": 10.0,
+                  "light_height_cm": 10.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "default",
+                  "mean_luma": 0.08126042972293135,
+                  "per_effective": 0.01052078730969136,
+                  "pfm_sha256": "05417daca6a13bbe02a06ec19064eb6ad4418965bbfa2dc418432e18f98ff41c"
+                },
+                "measured_per_effective_ratio_to_arnold": 108.03102304732157,
+                "expected_ratio_k_area_power": 103.58568736784474,
+                "relative_error_pct": 4.291457432425894,
+                "measured_mean_luma_ratio_to_arnold": 4.17165829729842
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_sq10",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.02031510617932497,
+                  "exr_relpath": "renders/renderman/raw.0003.exr",
+                  "exr_sha256": "9339ee21ad3c37272557b364e8c51a2a83d06fd92263539c5b3d7b55eada507d",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 10.0,
+                    "scale": [
+                      10.0,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      10.0,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 10.0,
+                  "scale_y": 10.0,
+                  "shape_label": "sq10",
+                  "light_width_cm": 10.0,
+                  "light_height_cm": 10.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.02031510617932497,
+                  "per_effective": 0.00010520786661617574,
+                  "pfm_sha256": "de3f07112d1eddaf6b6973b9085792c2aed660ccd529b9d48a235b8cdc36f35d"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.0803101639267947,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 4.291451008138658,
+                "measured_mean_luma_ratio_to_arnold": 1.0429145100812085
+              }
+            }
+          },
+          {
+            "shape_label": "sq20",
+            "width_cm": 20.0,
+            "height_cm": 20.0,
+            "area_cm2": 400.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_sq20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.015042404526028008,
+              "per_effective": 7.52049850130555e-05
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_sq20",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.3008152233915098,
+                  "exr_relpath": "renders/renderman/raw.0004.exr",
+                  "exr_sha256": "00e5e27045c76319554adb836cd4fec7dd1e445071373a15f888867e063b538c",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 20.0,
+                    "scale": [
+                      20.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      20.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 20.0,
+                  "scale_y": 20.0,
+                  "shape_label": "sq20",
+                  "light_width_cm": 20.0,
+                  "light_height_cm": 20.0,
+                  "light_area_cm2": 400.0,
+                  "mode": "default",
+                  "mean_luma": 0.3008152233915098,
+                  "per_effective": 0.03894654502333097,
+                  "pfm_sha256": "115f884861f68e486ac7d8c2fd8bded114b3e1a284feb62160f0cd9e4ecc5fc7"
+                },
+                "measured_per_effective_ratio_to_arnold": 517.8718540608696,
+                "expected_ratio_k_area_power": 414.34274947137897,
+                "relative_error_pct": 24.986343968024947,
+                "measured_mean_luma_ratio_to_arnold": 19.997815034890632
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_sq20",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.018800950307195308,
+                  "exr_relpath": "renders/renderman/raw.0004.exr",
+                  "exr_sha256": "191a4febad94e16add96012225f1cdf7b1b7fcfb441899e58b1afa791dff3afd",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 20.0,
+                    "scale": [
+                      20.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      20.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 20.0,
+                  "scale_y": 20.0,
+                  "shape_label": "sq20",
+                  "light_width_cm": 20.0,
+                  "light_height_cm": 20.0,
+                  "light_area_cm2": 400.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.018800950307195308,
+                  "per_effective": 9.736635657803278e-05,
+                  "pfm_sha256": "97edf7422599bb28474c0fe90d8a7876a3fd8f52f214110fa22f640cf64d7b73"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.2946795556322508,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 24.98633629129612,
+                "measured_mean_luma_ratio_to_arnold": 1.249863362912748
+              }
+            }
+          },
+          {
+            "shape_label": "rect10x2p5",
+            "width_cm": 10.0,
+            "height_cm": 2.5,
+            "area_cm2": 25.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_rect10x2p5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.02043612346523105,
+              "per_effective": 0.00010217105624757955
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_rect10x2p5",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.02057389916747354,
+                  "exr_relpath": "renders/renderman/raw.0005.exr",
+                  "exr_sha256": "7baf9080389cd5b60fd8cb72c73c94d98b8d7751c68d5c1de9041979a2c81481",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 10.0,
+                    "scale": [
+                      10.0,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      10.0,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 10.0,
+                  "scale_y": 2.5,
+                  "shape_label": "rect10x2p5",
+                  "light_width_cm": 10.0,
+                  "light_height_cm": 2.5,
+                  "light_area_cm2": 25.0,
+                  "mode": "default",
+                  "mean_luma": 0.02057389916747354,
+                  "per_effective": 0.002663702591901787,
+                  "pfm_sha256": "3b945214c46cd373b98163dd195ffb95dd578a7c196d298d5f7cea9a52c0f889"
+                },
+                "measured_per_effective_ratio_to_arnold": 26.071009635518873,
+                "expected_ratio_k_area_power": 25.896421841961185,
+                "relative_error_pct": 0.67417728450343,
+                "measured_mean_luma_ratio_to_arnold": 1.0067417728453685
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_rect10x2p5",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.02057389789001718,
+                  "exr_relpath": "renders/renderman/raw.0005.exr",
+                  "exr_sha256": "04cf9a0e06c6310713e6c5084a0136849d1599f4d142db7d9d328e828dea5b8c",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 10.0,
+                    "scale": [
+                      10.0,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      10.0,
+                      2.5,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 10.0,
+                  "scale_y": 2.5,
+                  "shape_label": "rect10x2p5",
+                  "light_width_cm": 10.0,
+                  "light_height_cm": 2.5,
+                  "light_area_cm2": 25.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.02057389789001718,
+                  "per_effective": 0.00010654809706043435,
+                  "pfm_sha256": "012fd4126bc729a4089cb6c635ee7b957d30e3037427bdbddc868b736657ca35"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.0428403206701555,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 0.6741710335819828,
+                "measured_mean_luma_ratio_to_arnold": 1.0067417103356482
+              }
+            }
+          },
+          {
+            "shape_label": "rect2p5x10",
+            "width_cm": 2.5,
+            "height_cm": 10.0,
+            "area_cm2": 25.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_rect2p5x10",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.020452083931601805,
+              "per_effective": 0.0001022508511122993
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_rect2p5x10",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.02057800367678908,
+                  "exr_relpath": "renders/renderman/raw.0006.exr",
+                  "exr_sha256": "044eef5a005157760a02b992c5ff5a10df6b94e22b6ddb8e36d3347c6ecedb1e",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 2.5,
+                    "scale": [
+                      2.5,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      2.5,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 2.5,
+                  "scale_y": 10.0,
+                  "shape_label": "rect2p5x10",
+                  "light_width_cm": 2.5,
+                  "light_height_cm": 10.0,
+                  "light_area_cm2": 25.0,
+                  "mode": "default",
+                  "mean_luma": 0.02057800367678908,
+                  "per_effective": 0.0026642340026962743,
+                  "pfm_sha256": "37cd27a2b8b99a617889ca61297d40a401af7c97e99c5afff85c21053ff1fd3b"
+                },
+                "measured_per_effective_ratio_to_arnold": 26.055861381243854,
+                "expected_ratio_k_area_power": 25.896421841961185,
+                "relative_error_pct": 0.6156817349349808,
+                "measured_mean_luma_ratio_to_arnold": 1.0061568173496838
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_rect2p5x10",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.02057800241119878,
+                  "exr_relpath": "renders/renderman/raw.0006.exr",
+                  "exr_sha256": "e91519245fb1dec1127470adb9be901954e269d5ed94badb211d986bb38899a6",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 2.5,
+                    "scale": [
+                      2.5,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      2.5,
+                      10.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 2.5,
+                  "scale_y": 10.0,
+                  "shape_label": "rect2p5x10",
+                  "light_width_cm": 2.5,
+                  "light_height_cm": 10.0,
+                  "light_area_cm2": 25.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.02057800241119878,
+                  "per_effective": 0.00010656935355366582,
+                  "pfm_sha256": "667371f2e936684c3e5cb20f594b8cad098808c1792bf6d350a877b08efb1739"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.0422343911506775,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 0.6156755469105324,
+                "measured_mean_luma_ratio_to_arnold": 1.0061567554689335
+              }
+            }
+          },
+          {
+            "shape_label": "rect20x5",
+            "width_cm": 20.0,
+            "height_cm": 5.0,
+            "area_cm2": 100.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_rect20x5",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017677744032880582,
+              "per_effective": 8.838044959880239e-05
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_rect20x5",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.07890338389069029,
+                  "exr_relpath": "renders/renderman/raw.0007.exr",
+                  "exr_sha256": "d06edc7b08f596a4e69ac0b33dbecade5d7d0dc504e73398e0b5b16c1dbd9011",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 20.0,
+                    "scale": [
+                      20.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      20.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 20.0,
+                  "scale_y": 5.0,
+                  "shape_label": "rect20x5",
+                  "light_width_cm": 20.0,
+                  "light_height_cm": 5.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "default",
+                  "mean_luma": 0.07890338389069029,
+                  "per_effective": 0.010215620601063867,
+                  "pfm_sha256": "4db22a120a22e497c4ae53ddfb0dd5f669e96d11e57cab03876e8a8e02dd6c4c"
+                },
+                "measured_per_effective_ratio_to_arnold": 115.58688202466776,
+                "expected_ratio_k_area_power": 103.58568736784474,
+                "relative_error_pct": 11.5857653328161,
+                "measured_mean_luma_ratio_to_arnold": 4.4634306133141255
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_rect20x5",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.019725844751818045,
+                  "exr_relpath": "renders/renderman/raw.0007.exr",
+                  "exr_sha256": "88f427e5e8cb7ef5938d6ce7217ac0a38db2ff53cf4116590260a1d533020844",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 20.0,
+                    "scale": [
+                      20.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      20.0,
+                      5.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 20.0,
+                  "scale_y": 5.0,
+                  "shape_label": "rect20x5",
+                  "light_width_cm": 20.0,
+                  "light_height_cm": 5.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.019725844751818045,
+                  "per_effective": 0.0001021561996881289,
+                  "pfm_sha256": "5efa3ac788c61988845b8c6f24306fcec5ba761361ce6f90797897c53caf639a"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.1558687487092527,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 11.585758426705151,
+                "measured_mean_luma_ratio_to_arnold": 1.115857584266861
+              }
+            }
+          },
+          {
+            "shape_label": "rect5x20",
+            "width_cm": 5.0,
+            "height_cm": 20.0,
+            "area_cm2": 100.0,
+            "historical_arnold": {
+              "case_id": "real_arnold_rect5x20",
+              "intensity": 1.0,
+              "exposure": 7.643991189605316,
+              "native_effective": 200.01871582604085,
+              "measured_mean_luma": 0.017713537626661946,
+              "per_effective": 8.855940082160944e-05
+            },
+            "modes": {
+              "default": {
+                "measured": {
+                  "case_id": "real_renderman_default_rect5x20",
+                  "intensity": 1.0,
+                  "exposure": 2.949310322964,
+                  "native_effective": 7.723797405169217,
+                  "measured_mean_luma": 0.07896076210772662,
+                  "exr_relpath": "renders/renderman/raw.0008.exr",
+                  "exr_sha256": "3e3c7dd52f13e1e7be3b7274761363532ffe7205d481704749338caec20f09a4",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310322964,
+                    "light_scale": 5.0,
+                    "scale": [
+                      5.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 2.949310302734375,
+                    "scale": [
+                      5.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 5.0,
+                  "scale_y": 20.0,
+                  "shape_label": "rect5x20",
+                  "light_width_cm": 5.0,
+                  "light_height_cm": 20.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "default",
+                  "mean_luma": 0.07896076210772662,
+                  "per_effective": 0.010223049358451771,
+                  "pfm_sha256": "50675a99aefb6f20a8b1fd46f82274dc95c1770309faf238ab292ed01df14028"
+                },
+                "measured_per_effective_ratio_to_arnold": 115.43720106061555,
+                "expected_ratio_k_area_power": 103.58568736784474,
+                "relative_error_pct": 11.441265674749745,
+                "measured_mean_luma_ratio_to_arnold": 4.45765062699147
+              },
+              "normalized": {
+                "measured": {
+                  "case_id": "real_renderman_normalized_rect5x20",
+                  "intensity": 1.0,
+                  "exposure": 7.593166512738,
+                  "native_effective": 193.09493512913338,
+                  "measured_mean_luma": 0.019740189309075618,
+                  "exr_relpath": "renders/renderman/raw.0008.exr",
+                  "exr_sha256": "6bc58f3b5a52327ce73f02073eedd4c80fc7ba696de0b111c05946c760f1744e",
+                  "requested": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166512738,
+                    "light_scale": 5.0,
+                    "scale": [
+                      5.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "keyframe_readback": {
+                    "intensity": 1.0,
+                    "exposure": 7.593166351318359,
+                    "scale": [
+                      5.0,
+                      20.0,
+                      1.0
+                    ]
+                  },
+                  "role": "real_size",
+                  "scale_x": 5.0,
+                  "scale_y": 20.0,
+                  "shape_label": "rect5x20",
+                  "light_width_cm": 5.0,
+                  "light_height_cm": 20.0,
+                  "light_area_cm2": 100.0,
+                  "mode": "normalized",
+                  "mean_luma": 0.019740189309075618,
+                  "per_effective": 0.00010223048727753656,
+                  "pfm_sha256": "7c01b0b07f7d5f09d3bff7a3cf95b4f1c595196048b865ce0ecbc6510d65843c"
+                },
+                "measured_per_effective_ratio_to_arnold": 1.1543719393886327,
+                "expected_ratio_k_area_power": 1.0358568736784475,
+                "relative_error_pct": 11.441258799521648,
+                "measured_mean_luma_ratio_to_arnold": 1.1144125879950264
+              }
+            }
+          }
+        ],
+        "matched_5x5_cm": {
+          "default": {
+            "shape_label": "sq5",
+            "measured_mean_luma": 0.020734289140207807,
+            "historical_arnold_mean_luma": 0.02104689544245275,
+            "relative_error_pct": -1.4852846259425068
+          },
+          "normalized": {
+            "shape_label": "sq5",
+            "measured_mean_luma": 0.020734287854097033,
+            "historical_arnold_mean_luma": 0.02104689544245275,
+            "relative_error_pct": -1.4852907366336376
+          }
+        },
+        "summary": {
+          "shape_count": 8,
+          "area_range_cm2": [
+            6.25,
+            400.0
+          ],
+          "aspect_ratios": [
+            0.25,
+            1.0,
+            4.0
+          ],
+          "modes": {
+            "default": {
+              "area_power_expected": 1,
+              "max_abs_relative_error_pct": 24.986343968024947,
+              "mean_abs_relative_error_pct": 7.256803159404907,
+              "relative_error_pct_by_shape": {
+                "sq2p5": -2.974449221808939,
+                "sq5": -1.485284625975214,
+                "sq10": 4.291457432425894,
+                "sq20": 24.986343968024947,
+                "rect10x2p5": 0.67417728450343,
+                "rect2p5x10": 0.6156817349349808,
+                "rect20x5": 11.5857653328161,
+                "rect5x20": 11.441265674749745
+              },
+              "log_log_fit_relative_to_arnold": {
+                "implied_k_at_1cm2": 0.8618164975839341,
+                "area_exponent": 1.0614207953084758,
+                "max_abs_log_residual": 0.05689205421489252,
+                "expected_area_exponent": 1,
+                "expected_k_at_1cm2": 1.0358568736784475
+              }
+            },
+            "normalized": {
+              "area_power_expected": 0,
+              "max_abs_relative_error_pct": 24.98633629129612,
+              "mean_abs_relative_error_pct": 7.256799628157561,
+              "relative_error_pct_by_shape": {
+                "sq2p5": -2.974455182489555,
+                "sq5": -1.48529073661684,
+                "sq10": 4.291451008138658,
+                "sq20": 24.98633629129612,
+                "rect10x2p5": 0.6741710335819828,
+                "rect2p5x10": 0.6156755469105324,
+                "rect20x5": 11.585758426705151,
+                "rect5x20": 11.441258799521648
+              },
+              "log_log_fit_relative_to_arnold": {
+                "implied_k_at_1cm2": 0.8618164443069096,
+                "area_exponent": 0.06142079533714805,
+                "max_abs_log_residual": 0.05689205412684181,
+                "expected_area_exponent": 0,
+                "expected_k_at_1cm2": 1.0358568736784475
+              }
+            }
+          },
+          "internal_areaNormalize_consistency": {
+            "description": "default per-effective divided by normalized per-effective equals emitting area",
+            "max_abs_relative_error_pct": 6.209061731432541e-06
+          }
+        }
+      },
+      "offline_audit": {
+        "research_render_count": 24,
+        "runs": [
+          "only_size_scale2x_formal_exp",
+          "only_exposure_scale1_source_exposure",
+          "joint_scale2x_source_exposure"
+        ],
+        "all_logs_20_render_threads": true,
+        "thread_limit": 20,
+        "note": "Existing isolated research renders/PFMs were re-analysed offline; no new render was started."
+      },
+      "supplementary_audit": {
+        "render_count": 16,
+        "runs": [
+          {
+            "label": "normalized_formal_real_size",
+            "render_count": 8,
+            "case_count": 8,
+            "frame_logs_checked": 8,
+            "observed_render_threads": [
+              20
+            ],
+            "all_logs_20_render_threads": true,
+            "thread_limit_preflight": 20,
+            "pre_render_hook_readback_present": true,
+            "thread_preflight_verified": true,
+            "area_normalize_option": true,
+            "area_normalize_readback": true,
+            "area_normalize_configured": true,
+            "area_normalize_matches_expected": true,
+            "scale_readback_z_values": [
+              1.0
+            ],
+            "max_scale_readback_error_cm": 0.0,
+            "max_exposure_readback_error": 1.9086147862168445e-07,
+            "all_scales_match_cases": true,
+            "all_exposures_match_cases": true,
+            "all_cases_xy_2x_z_1_and_physical_4x_reference": true,
+            "max_alignment_error": 0.0,
+            "double_compensation_single_mapping_check": true
+          },
+          {
+            "label": "default_size_aligned_real_size",
+            "render_count": 8,
+            "case_count": 8,
+            "frame_logs_checked": 8,
+            "observed_render_threads": [
+              20
+            ],
+            "all_logs_20_render_threads": true,
+            "thread_limit_preflight": 20,
+            "pre_render_hook_readback_present": true,
+            "thread_preflight_verified": true,
+            "area_normalize_option": false,
+            "area_normalize_readback": false,
+            "area_normalize_configured": false,
+            "area_normalize_matches_expected": true,
+            "scale_readback_z_values": [
+              1.0
+            ],
+            "max_scale_readback_error_cm": 0.0,
+            "max_exposure_readback_error": 4.96707377450889e-08,
+            "all_scales_match_cases": true,
+            "all_exposures_match_cases": true,
+            "all_cases_xy_2x_z_1_and_physical_4x_reference": true,
+            "max_alignment_error": 0.0,
+            "double_compensation_single_mapping_check": true
+          }
+        ],
+        "all_logs_20_render_threads": true,
+        "all_preflight_verified": true,
+        "all_scales_xy_2x_z_1_physical_4x_reference": true,
+        "all_exposures_match_requested": true,
+        "note": "New supplementary isolated Maya 2027 / RenderMan 28 RIS renders; no existing 40 research render was repeated."
+      },
+      "cases": {
+        "default": [
+          {
+            "id": "real_renderman_default_sq2p5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "sq2p5",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 2.5,
+            "scale_y": 2.5,
+            "scale_z": 1.0,
+            "light_width_cm": 2.5,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 6.25
+          },
+          {
+            "id": "real_renderman_default_sq5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "sq5",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_default_sq10",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "sq10",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0
+          },
+          {
+            "id": "real_renderman_default_sq20",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "sq20",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0
+          },
+          {
+            "id": "real_renderman_default_rect10x2p5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 10.0,
+            "scale_y": 2.5,
+            "scale_z": 1.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_default_rect2p5x10",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 2.5,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.5,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_default_rect20x5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "rect20x5",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0
+          },
+          {
+            "id": "real_renderman_default_rect5x20",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "default",
+            "shape_label": "rect5x20",
+            "intensity": 1.0,
+            "exposure": 2.949310322964,
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0
+          }
+        ],
+        "normalized": [
+          {
+            "id": "real_renderman_normalized_sq2p5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "sq2p5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 2.5,
+            "scale_y": 2.5,
+            "scale_z": 1.0,
+            "light_width_cm": 2.5,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 6.25
+          },
+          {
+            "id": "real_renderman_normalized_sq5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "sq5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_normalized_sq10",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "sq10",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0
+          },
+          {
+            "id": "real_renderman_normalized_sq20",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "sq20",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0
+          },
+          {
+            "id": "real_renderman_normalized_rect10x2p5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 10.0,
+            "scale_y": 2.5,
+            "scale_z": 1.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 2.5,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_normalized_rect2p5x10",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 2.5,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.5,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 25.0
+          },
+          {
+            "id": "real_renderman_normalized_rect20x5",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "rect20x5",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0
+          },
+          {
+            "id": "real_renderman_normalized_rect5x20",
+            "renderer": "renderman",
+            "role": "real_size",
+            "mode": "normalized",
+            "shape_label": "rect5x20",
+            "intensity": 1.0,
+            "exposure": 7.593166512738,
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0
+          }
+        ],
+        "size_aligned_normalized_formal": [
+          {
+            "id": "real_size_size_aligned_normalized_sq2p5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "sq2p5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.5,
+            "reference_height_cm": 2.5,
+            "reference_area_cm2": 6.25,
+            "physical_width_cm": 5.0,
+            "physical_height_cm": 5.0,
+            "physical_area_cm2": 25.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_sq5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "sq5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 5.0,
+            "reference_height_cm": 5.0,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 10.0,
+            "physical_height_cm": 10.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_sq10",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "sq10",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 10.0,
+            "reference_height_cm": 10.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 20.0,
+            "physical_height_cm": 20.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_sq20",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "sq20",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 40.0,
+            "scale_y": 40.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 20.0,
+            "reference_height_cm": 20.0,
+            "reference_area_cm2": 400.0,
+            "physical_width_cm": 40.0,
+            "physical_height_cm": 40.0,
+            "physical_area_cm2": 1600.0,
+            "light_width_cm": 40.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 1600.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_rect10x2p5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 10.0,
+            "reference_height_cm": 2.5,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 20.0,
+            "physical_height_cm": 5.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_rect2p5x10",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.5,
+            "reference_height_cm": 10.0,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 5.0,
+            "physical_height_cm": 20.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_rect20x5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "rect20x5",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 40.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 20.0,
+            "reference_height_cm": 5.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 40.0,
+            "physical_height_cm": 10.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 40.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_normalized_rect5x20",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_normalized",
+            "mode": "normalized",
+            "shape_label": "rect5x20",
+            "intensity": 1.0,
+            "exposure": 7.643887710697904,
+            "scale_x": 10.0,
+            "scale_y": 40.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 5.0,
+            "reference_height_cm": 20.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 10.0,
+            "physical_height_cm": 40.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          }
+        ],
+        "size_aligned_default": [
+          {
+            "id": "real_size_size_aligned_default_sq2p5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "sq2p5",
+            "intensity": 1.0,
+            "exposure": 3.000031520923179,
+            "scale_x": 5.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.5,
+            "reference_height_cm": 2.5,
+            "reference_area_cm2": 6.25,
+            "physical_width_cm": 5.0,
+            "physical_height_cm": 5.0,
+            "physical_area_cm2": 25.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 25.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_sq5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "sq5",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "scale_x": 10.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 5.0,
+            "reference_height_cm": 5.0,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 10.0,
+            "physical_height_cm": 10.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_sq10",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "sq10",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "scale_x": 20.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 10.0,
+            "reference_height_cm": 10.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 20.0,
+            "physical_height_cm": 20.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_sq20",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "sq20",
+            "intensity": 1.0,
+            "exposure": -2.999968479076821,
+            "scale_x": 40.0,
+            "scale_y": 40.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 20.0,
+            "reference_height_cm": 20.0,
+            "reference_area_cm2": 400.0,
+            "physical_width_cm": 40.0,
+            "physical_height_cm": 40.0,
+            "physical_area_cm2": 1600.0,
+            "light_width_cm": 40.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 1600.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_rect10x2p5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "rect10x2p5",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "scale_x": 20.0,
+            "scale_y": 5.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 10.0,
+            "reference_height_cm": 2.5,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 20.0,
+            "physical_height_cm": 5.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 20.0,
+            "light_height_cm": 5.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_rect2p5x10",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "rect2p5x10",
+            "intensity": 1.0,
+            "exposure": 1.0000315209231792,
+            "scale_x": 5.0,
+            "scale_y": 20.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.5,
+            "reference_height_cm": 10.0,
+            "reference_area_cm2": 25.0,
+            "physical_width_cm": 5.0,
+            "physical_height_cm": 20.0,
+            "physical_area_cm2": 100.0,
+            "light_width_cm": 5.0,
+            "light_height_cm": 20.0,
+            "light_area_cm2": 100.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_rect20x5",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "rect20x5",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "scale_x": 40.0,
+            "scale_y": 10.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 20.0,
+            "reference_height_cm": 5.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 40.0,
+            "physical_height_cm": 10.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 40.0,
+            "light_height_cm": 10.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "real_size_size_aligned_default_rect5x20",
+            "renderer": "renderman",
+            "role": "real_size_size_aligned_default",
+            "mode": "default",
+            "shape_label": "rect5x20",
+            "intensity": 1.0,
+            "exposure": -0.9999684790768208,
+            "scale_x": 10.0,
+            "scale_y": 40.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 5.0,
+            "reference_height_cm": 20.0,
+            "reference_area_cm2": 100.0,
+            "physical_width_cm": 10.0,
+            "physical_height_cm": 40.0,
+            "physical_area_cm2": 400.0,
+            "light_width_cm": 10.0,
+            "light_height_cm": 40.0,
+            "light_area_cm2": 400.0,
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 7.643991189605316,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          }
+        ]
+      }
+    }
   }
 }

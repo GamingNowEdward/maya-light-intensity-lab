@@ -1937,5 +1937,2284 @@
         }
       }
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_geometry_v1",
+      "description": "Synthetic 40x40 cm gray diffuse card, 3 cm orthographic view, direct lighting only, 256x256 linear EXR. Measured modes use source transform scale (legacy same-scale sweep); numeric size-convention analysis shows the axis variation is explained by the 2x Arnold vs RenderMan physical size convention.",
+      "scene": {
+        "receiver_cm": [
+          40.0,
+          40.0
+        ],
+        "orthographic_width_cm": 3.0,
+        "camera_position_cm": [
+          0.0,
+          0.0,
+          35.0
+        ],
+        "reference_distance_cm": 8.0,
+        "reference_side_cm": 2.0,
+        "reference_area_cm2": 4.0,
+        "reference_incidence_deg": 0.0,
+        "S_ref": 48.0,
+        "axes": {
+          "distance_cm": [
+            4.0,
+            8.0,
+            16.0
+          ],
+          "area_cm2": [
+            1.0,
+            4.0,
+            16.0
+          ],
+          "incidence_angle_deg": [
+            0.0,
+            30.0,
+            60.0,
+            75.0
+          ]
+        }
+      },
+      "historical_arnold_reference": "data/area_geometry.json mode arnold_norm_true (legacy top-level, frozen)",
+      "modes": {
+        "default": {
+          "renderer": "renderman",
+          "measurement_scope": "same_transform_scale_historical_before_size_correction",
+          "reference_condition": "ref_side2_d8_a0",
+          "reference_mean_luma": 0.1080308118260973,
+          "reference_ratio_to_arnold_default_pct": 1.9476206059014567,
+          "conditions": {
+            "reference": [
+              {
+                "condition_label": "ref_side2_d8_a0",
+                "axis": "reference",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.1080308118260973,
+                "arnold_baseline_mean_luma": 0.10596697714379388,
+                "ratio_to_arnold_default": 1.0194762060590146,
+                "response_vs_reference_condition": 1.0,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "4bed5187975ccd6d887bd6b2f8361442be69d598fdbfffd129ff52f5ea33a816",
+                "ratio_change_vs_reference_pct": 0.0
+              }
+            ],
+            "distance": [
+              {
+                "condition_label": "side2_d4_a0",
+                "axis": "distance",
+                "width_cm": 2.0,
+                "distance_cm": 4.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.3666732056321962,
+                "arnold_baseline_mean_luma": 0.323665451076522,
+                "ratio_to_arnold_default": 1.132877186652542,
+                "response_vs_reference_condition": 3.394153940289264,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "cf720889cd27b967fe5c404f7dd9a637ff3122b867cbd79a2a6a4f7b1e05350a",
+                "ratio_change_vs_reference_pct": 11.123455350851309
+              },
+              {
+                "condition_label": "side2_d16_a0",
+                "axis": "distance",
+                "width_cm": 2.0,
+                "distance_cm": 16.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.02833091082013084,
+                "arnold_baseline_mean_luma": 0.028905089304288367,
+                "ratio_to_arnold_default": 0.9801357304897742,
+                "response_vs_reference_condition": 0.2622484302509598,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "81c05f8e9afe8660d32cbdb28f6684624c91eaa6268a0162edc4d19513024bea",
+                "ratio_change_vs_reference_pct": -3.8588910006363664
+              }
+            ],
+            "area": [
+              {
+                "condition_label": "side1_d8_a0",
+                "axis": "area",
+                "width_cm": 1.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 1.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.10956441134408124,
+                "arnold_baseline_mean_luma": 0.11189323380801852,
+                "ratio_to_arnold_default": 0.9791871019839057,
+                "response_vs_reference_condition": 1.0141959455090706,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "339bebf44468db9a9a499689f1b12689b4fb7c94970055714646ee92d023bd1b",
+                "ratio_change_vs_reference_pct": -3.951941578985385
+              },
+              {
+                "condition_label": "side4_d8_a0",
+                "axis": "area",
+                "width_cm": 4.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 16.0,
+                "intensity": 1.0,
+                "exposure": 1.534137823854,
+                "native_effective": 2.8961530074579462,
+                "mean_luma": 0.10230393193262444,
+                "arnold_baseline_mean_luma": 0.08744034770825238,
+                "ratio_to_arnold_default": 1.1699854199341122,
+                "response_vs_reference_condition": 0.9469884582308636,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "6c065fbaf74d3f4071747a6f8b651071137060d391819f822af4aeac95c3452f",
+                "ratio_change_vs_reference_pct": 14.763386627425135
+              }
+            ],
+            "incidence_angle": [
+              {
+                "condition_label": "side2_d8_a30",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 30.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.09552151091531869,
+                "arnold_baseline_mean_luma": 0.09347748166555903,
+                "ratio_to_arnold_default": 1.021866541688326,
+                "response_vs_reference_condition": 0.8842061750779446,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "abad5512feb3ec856aa458ee86db91f2924291013d7b135a2d92dbc7ed8d0ab8",
+                "ratio_change_vs_reference_pct": 0.2344670346502431
+              },
+              {
+                "condition_label": "side2_d8_a60",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 60.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.05761958219659391,
+                "arnold_baseline_mean_luma": 0.05608575072943722,
+                "ratio_to_arnold_default": 1.0273479706914512,
+                "response_vs_reference_condition": 0.5333624844858806,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "8a957435463299a7267fa159b6090e8c82a0e0fa60b2bb6848022d57381f7021",
+                "ratio_change_vs_reference_pct": 0.7721381416900819
+              },
+              {
+                "condition_label": "side2_d8_a75",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 75.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 3.534137823854,
+                "native_effective": 11.584612029831785,
+                "mean_luma": 0.03033312094984808,
+                "arnold_baseline_mean_luma": 0.029459140685219154,
+                "ratio_to_arnold_default": 1.0296675410178355,
+                "response_vs_reference_condition": 0.28078212536879615,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "f6e8f44cd30915a9abe969723e4cba127d3aa2b7dfc2b928ad503ec8dd0e5e88",
+                "ratio_change_vs_reference_pct": 0.9996638370028732
+              }
+            ]
+          },
+          "axis_summaries": {
+            "reference": {
+              "conditions": [
+                "ref_side2_d8_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                1.0,
+                1.0
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                0.0,
+                0.0
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 0.0
+            },
+            "distance": {
+              "conditions": [
+                "side2_d4_a0",
+                "side2_d16_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.2622484302509598,
+                3.394153940289264
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                -3.8588910006363664,
+                11.123455350851309
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 11.123455350851309
+            },
+            "area": {
+              "conditions": [
+                "side1_d8_a0",
+                "side4_d8_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.9469884582308636,
+                1.0141959455090706
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                -3.951941578985385,
+                14.763386627425135
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 14.763386627425135
+            },
+            "incidence_angle": {
+              "conditions": [
+                "side2_d8_a30",
+                "side2_d8_a60",
+                "side2_d8_a75"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.28078212536879615,
+                0.8842061750779446
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                0.2344670346502431,
+                0.9996638370028732
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 0.9996638370028732
+            }
+          }
+        },
+        "normalized": {
+          "renderer": "renderman",
+          "measurement_scope": "same_transform_scale_historical_before_size_correction",
+          "reference_condition": "ref_side2_d8_a0",
+          "reference_mean_luma": 0.1080308118260973,
+          "reference_ratio_to_arnold_default_pct": 1.9476206059014567,
+          "conditions": {
+            "reference": [
+              {
+                "condition_label": "ref_side2_d8_a0",
+                "axis": "reference",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.1080308118260973,
+                "arnold_baseline_mean_luma": 0.10596697714379388,
+                "ratio_to_arnold_default": 1.0194762060590146,
+                "response_vs_reference_condition": 1.0,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "60bdd4f564cf2ebd8138d43b23adfaf484a6c0e82ade03862fc5243acca93740",
+                "ratio_change_vs_reference_pct": 0.0
+              }
+            ],
+            "distance": [
+              {
+                "condition_label": "side2_d4_a0",
+                "axis": "distance",
+                "width_cm": 2.0,
+                "distance_cm": 4.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.3666732056321962,
+                "arnold_baseline_mean_luma": 0.323665451076522,
+                "ratio_to_arnold_default": 1.132877186652542,
+                "response_vs_reference_condition": 3.394153940289264,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "33e5db264c2fa00f33d38af5ad6791dd381b0215b5bde9d8fe9740b056823f6c",
+                "ratio_change_vs_reference_pct": 11.123455350851309
+              },
+              {
+                "condition_label": "side2_d16_a0",
+                "axis": "distance",
+                "width_cm": 2.0,
+                "distance_cm": 16.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.02833091082013084,
+                "arnold_baseline_mean_luma": 0.028905089304288367,
+                "ratio_to_arnold_default": 0.9801357304897742,
+                "response_vs_reference_condition": 0.2622484302509598,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "0cff66f7772aa09d52397682094a1ab638ff7c9fc3a80f514844c71bfc233282",
+                "ratio_change_vs_reference_pct": -3.8588910006363664
+              }
+            ],
+            "area": [
+              {
+                "condition_label": "side1_d8_a0",
+                "axis": "area",
+                "width_cm": 1.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 1.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.10956441134408124,
+                "arnold_baseline_mean_luma": 0.11189323380801852,
+                "ratio_to_arnold_default": 0.9791871019839057,
+                "response_vs_reference_condition": 1.0141959455090706,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "a0de6ea37b1cca2df7a10cce69015cbeff68e155c18fc4540d0e26e336096e0b",
+                "ratio_change_vs_reference_pct": -3.951941578985385
+              },
+              {
+                "condition_label": "side4_d8_a0",
+                "axis": "area",
+                "width_cm": 4.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "area_cm2": 16.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.10230392351445516,
+                "arnold_baseline_mean_luma": 0.08744034770825238,
+                "ratio_to_arnold_default": 1.16998532366083,
+                "response_vs_reference_condition": 0.9469883803070831,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "51ae1702ff22892a3c1ba35591c0271afc5551077f601715e3e93b3790012292",
+                "ratio_change_vs_reference_pct": 14.763377184018633
+              }
+            ],
+            "incidence_angle": [
+              {
+                "condition_label": "side2_d8_a30",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 30.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.09552151091531869,
+                "arnold_baseline_mean_luma": 0.09347748166555903,
+                "ratio_to_arnold_default": 1.021866541688326,
+                "response_vs_reference_condition": 0.8842061750779446,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "efa09a160f6327a55f385a41be9c6475e455bac348c37c5118b711183a84e755",
+                "ratio_change_vs_reference_pct": 0.2344670346502431
+              },
+              {
+                "condition_label": "side2_d8_a60",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 60.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.05761958219659391,
+                "arnold_baseline_mean_luma": 0.05608575072943722,
+                "ratio_to_arnold_default": 1.0273479706914512,
+                "response_vs_reference_condition": 0.5333624844858806,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "540af0e9fd5d83ff3ccfa6ee006a0c2355a0ae62547c84509fc6d26d1e5629bb",
+                "ratio_change_vs_reference_pct": 0.7721381416900819
+              },
+              {
+                "condition_label": "side2_d8_a75",
+                "axis": "incidence_angle",
+                "width_cm": 2.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 75.0,
+                "area_cm2": 4.0,
+                "intensity": 1.0,
+                "exposure": 5.534137823854,
+                "native_effective": 46.338448119327154,
+                "mean_luma": 0.03033312345127115,
+                "arnold_baseline_mean_luma": 0.029459140685219154,
+                "ratio_to_arnold_default": 1.0296676259294457,
+                "response_vs_reference_condition": 0.28078214852351496,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "3260f9e01514f575a8876cbe29ddc5f0a3f1b5525b9c773a8b2214b8cbbe2e3b",
+                "ratio_change_vs_reference_pct": 0.9996721659476515
+              }
+            ]
+          },
+          "axis_summaries": {
+            "reference": {
+              "conditions": [
+                "ref_side2_d8_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                1.0,
+                1.0
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                0.0,
+                0.0
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 0.0
+            },
+            "distance": {
+              "conditions": [
+                "side2_d4_a0",
+                "side2_d16_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.2622484302509598,
+                3.394153940289264
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                -3.8588910006363664,
+                11.123455350851309
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 11.123455350851309
+            },
+            "area": {
+              "conditions": [
+                "side1_d8_a0",
+                "side4_d8_a0"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.9469883803070831,
+                1.0141959455090706
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                -3.951941578985385,
+                14.763377184018633
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 14.763377184018633
+            },
+            "incidence_angle": {
+              "conditions": [
+                "side2_d8_a30",
+                "side2_d8_a60",
+                "side2_d8_a75"
+              ],
+              "ratio_to_arnold_reference_condition": 1.0194762060590146,
+              "response_vs_reference_range": [
+                0.28078214852351496,
+                0.8842061750779446
+              ],
+              "ratio_change_vs_reference_pct_range": [
+                0.2344670346502431,
+                0.9996721659476515
+              ],
+              "max_abs_ratio_change_vs_reference_pct": 0.9996721659476515
+            }
+          }
+        }
+      },
+      "size_correction": {
+        "status": "measured_validated_both_modes_plus_numeric_derivation",
+        "previous_status": "derived_numerically_validated_for_same_scale_sweep; corrected_2x_geometry_sweep_not_directly_rendered",
+        "constants_used": {
+          "normalized_constant": 1.0000717286852994,
+          "legacy_same_scale_k": 1.0358568736784475
+        },
+        "formula": "Legacy ratio = (C_R/C_A) * K_avg(RM side) / (K_avg(ARN 2*side) * k_legacy). After size mapping RM physical side = 2*side and J_R = J_A/(C_R/C_A), so the predicted normalized ratio to Arnold is 1.0; measured/model residual quantifies numeric kernel model accuracy. Default mode additionally uses reference area x4 -> physical area with areaNormalize=False and exposure J_R = J_A / (C_R/C_A * physical_area_cm2 / reference_area_cm2 per unit).",
+        "conditions": {
+          "ref_side2_d8_a0": {
+            "condition_label": "ref_side2_d8_a0",
+            "axis": "reference",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.01464827821548396,
+            "arnold_avg_kernel_physical_2x": 0.013871738172206324,
+            "numeric_legacy_ratio_to_arnold": 1.019499682836271,
+            "measured_legacy_ratio_to_arnold": 1.0194762060590146,
+            "numeric_model_residual_pct": -0.002302774356055526,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.9999769722564394,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side2_d4_a0": {
+            "condition_label": "side2_d4_a0",
+            "axis": "distance",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.04971852230293685,
+            "arnold_avg_kernel_physical_2x": 0.04236772645594437,
+            "numeric_legacy_ratio_to_arnold": 1.132959671026517,
+            "measured_legacy_ratio_to_arnold": 1.132877186652542,
+            "numeric_model_residual_pct": -0.007280433371503747,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.999927195666285,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side2_d16_a0": {
+            "condition_label": "side2_d16_a0",
+            "axis": "distance",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.003841485879958328,
+            "arnold_avg_kernel_physical_2x": 0.003784066089527031,
+            "numeric_legacy_ratio_to_arnold": 0.9801034690212007,
+            "measured_legacy_ratio_to_arnold": 0.9801357304897742,
+            "numeric_model_residual_pct": 0.003291639055791329,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 1.000032916390558,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side1_d8_a0": {
+            "condition_label": "side1_d8_a0",
+            "axis": "area",
+            "reference_width_cm": 1.0,
+            "legacy_render_man_physical_side_cm": 1.0,
+            "arnold_physical_side_cm": 2.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.014856223722345822,
+            "arnold_avg_kernel_physical_2x": 0.01464827821548396,
+            "numeric_legacy_ratio_to_arnold": 0.9791590649993092,
+            "measured_legacy_ratio_to_arnold": 0.9791871019839057,
+            "numeric_model_residual_pct": 0.0028633738478944792,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 1.000028633738479,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 2.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side4_d8_a0": {
+            "condition_label": "side4_d8_a0",
+            "axis": "area",
+            "reference_width_cm": 4.0,
+            "legacy_render_man_physical_side_cm": 4.0,
+            "arnold_physical_side_cm": 8.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.013871738172206324,
+            "arnold_avg_kernel_physical_2x": 0.011445960909241598,
+            "numeric_legacy_ratio_to_arnold": 1.1700650917062845,
+            "measured_legacy_ratio_to_arnold": 1.16998532366083,
+            "numeric_model_residual_pct": -0.006817402383840765,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.9999318259761616,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 8.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side2_d8_a30": {
+            "condition_label": "side2_d8_a30",
+            "axis": "incidence_angle",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.012952093675985973,
+            "arnold_avg_kernel_physical_2x": 0.01223675169081229,
+            "numeric_legacy_ratio_to_arnold": 1.021892536863471,
+            "measured_legacy_ratio_to_arnold": 1.021866541688326,
+            "numeric_model_residual_pct": -0.0025438266948230037,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.9999745617330518,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side2_d8_a60": {
+            "condition_label": "side2_d8_a60",
+            "axis": "incidence_angle",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.007812830489151868,
+            "arnold_avg_kernel_physical_2x": 0.007341842281581181,
+            "numeric_legacy_ratio_to_arnold": 1.027388615642593,
+            "measured_legacy_ratio_to_arnold": 1.0273479706914512,
+            "numeric_model_residual_pct": -0.003956141865213425,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.9999604385813479,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          },
+          "side2_d8_a75": {
+            "condition_label": "side2_d8_a75",
+            "axis": "incidence_angle",
+            "reference_width_cm": 2.0,
+            "legacy_render_man_physical_side_cm": 2.0,
+            "arnold_physical_side_cm": 4.0,
+            "render_man_avg_kernel_legacy_same_scale": 0.00411296878299527,
+            "arnold_avg_kernel_physical_2x": 0.0038564388057719065,
+            "numeric_legacy_ratio_to_arnold": 1.0296754706646445,
+            "measured_legacy_ratio_to_arnold": 1.0296676259294457,
+            "numeric_model_residual_pct": -0.0007618648226848102,
+            "predicted_ratio_after_size_mapping": 1.0,
+            "empirical_corrected_ratio_estimate": 0.9999923813517732,
+            "size_mapping_xy_multiplier": 2.0,
+            "corrected_render_man_physical_side_cm": 4.0,
+            "validation_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x"
+          }
+        },
+        "summary": {
+          "max_abs_numeric_model_residual_pct": 0.007280433371503747,
+          "predicted_ratio_after_size_mapping_to_arnold": 1.0,
+          "direct_size_aligned_geometry_sweep_renders": 16,
+          "direct_size_aligned_geometry_sweep_renders_by_mode": {
+            "normalized": {
+              "max_abs_relative_error_pct": 0.006648243157791889,
+              "mean_abs_relative_error_pct": 0.003530868347075,
+              "relative_error_pct_by_condition": {
+                "ref_side2_d8_a0": -0.0021384292049453357,
+                "side2_d4_a0": -0.006648243157791889,
+                "side2_d16_a0": 0.003321540769896103,
+                "side1_d8_a0": 0.002870599405357943,
+                "side4_d8_a0": -0.006293330125173302,
+                "side2_d8_a30": -0.0024245121675425807,
+                "side2_d8_a60": -0.0038764469109997535,
+                "side2_d8_a75": -0.0006738450348930947
+              },
+              "max_abs_measured_minus_numeric_model_residual_pct": 0.0006321902137118585
+            },
+            "default": {
+              "max_abs_relative_error_pct": 0.006640276150982061,
+              "mean_abs_relative_error_pct": 0.003528866432915556,
+              "relative_error_pct_by_condition": {
+                "ref_side2_d8_a0": -0.0021304813059397354,
+                "side2_d4_a0": -0.006640276150982061,
+                "side2_d16_a0": 0.0033294717838305843,
+                "side1_d8_a0": 0.0028864528200278627,
+                "side4_d8_a0": -0.006285337493805443,
+                "side2_d8_a30": -0.002416572968766406,
+                "side2_d8_a60": -0.003868493905079262,
+                "side2_d8_a75": -0.0006738450348930947
+              },
+              "max_abs_measured_minus_numeric_model_residual_pct": 0.0006401572205216866
+            }
+          },
+          "note": "Size-aligned geometry sweep measured directly in both modes at xy scale x2, z unchanged; prior same-scale sweep retained for history."
+        }
+      },
+      "size_aligned_correction_sweep": {
+        "status": "measured_validated_both_modes",
+        "previous_status": "derived_from_measured_same_scale_sweep_and_numeric_kernel_not_directly_rendered_at_2x",
+        "description": "Direct size-aligned 2x geometry sweep for normalized and default modes at xy scale x2, z unchanged; reference and physical area metadata and single mapping applied once.",
+        "constants_used": {
+          "normalized_constant": 1.0000717286852994,
+          "default_per_reference_area_cm2_factor": 4.0002869147411975
+        },
+        "modes": {
+          "normalized": {
+            "run_label": "geometry_size_aligned_normalized",
+            "area_normalize": true,
+            "conditions": {
+              "ref_side2_d8_a0": {
+                "condition_label": "ref_side2_d8_a0",
+                "axis": "reference",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.10596471111500705,
+                "historical_arnold_baseline_mean_luma": 0.10596697714379388,
+                "ratio_to_arnold": 0.9999786157079505,
+                "relative_pct": -0.0021384292049453357,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.002302774356055526,
+                "measured_minus_numeric_model_residual_pct": 0.0001643451511101901,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "7e5681927892f5e0cc439a698e1997d2f76fb34bd7ef62920c6a9749ee77b4f3",
+                "pfm_sha256": "2a782560fa239f6ab4766817548bf51cc69c86228ec7f197f81cf288480832f8"
+              },
+              "side2_d4_a0": {
+                "condition_label": "side2_d4_a0",
+                "axis": "distance",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 4.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.3236439330103167,
+                "historical_arnold_baseline_mean_luma": 0.323665451076522,
+                "ratio_to_arnold": 0.9999335175684221,
+                "relative_pct": -0.006648243157791889,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.007280433371503747,
+                "measured_minus_numeric_model_residual_pct": 0.0006321902137118585,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "a5e1b1a11614745574d1176e2484a094a807e5e570aee9d160ff8b1745eccfe3",
+                "pfm_sha256": "d89244db3fb315a116a2eec599a2a2f15dcde02e840fb1b6858ac95a07fd1d79"
+              },
+              "side2_d16_a0": {
+                "condition_label": "side2_d16_a0",
+                "axis": "distance",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 16.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.028906049398614186,
+                "historical_arnold_baseline_mean_luma": 0.028905089304288367,
+                "ratio_to_arnold": 1.000033215407699,
+                "relative_pct": 0.003321540769896103,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": 0.003291639055791329,
+                "measured_minus_numeric_model_residual_pct": 2.9901714104774157e-05,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "a5ed751b7d485296a541ba13fd8c68d17179c98cf2213f2e4988626343245d62",
+                "pfm_sha256": "5682e771d6517455a3f962e2ccd4433913124c5cf243dc2869427ac1a32ea209"
+              },
+              "side1_d8_a0": {
+                "condition_label": "side1_d8_a0",
+                "axis": "area",
+                "reference_width_cm": 1.0,
+                "physical_width_cm": 2.0,
+                "reference_area_cm2": 1.0,
+                "physical_area_cm2": 4.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.11189644581452285,
+                "historical_arnold_baseline_mean_luma": 0.11189323380801852,
+                "ratio_to_arnold": 1.0000287059940536,
+                "relative_pct": 0.002870599405357943,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": 0.0028633738478944792,
+                "measured_minus_numeric_model_residual_pct": 7.225557463463872e-06,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "89bbca938f2a64df696d11b208b91983bed3b1ea786db21f17ffaa3e6cacb359",
+                "pfm_sha256": "670ef26a3ab23a7e43529a653f0bd529a326e3a06795cdb88112d27009696e38"
+              },
+              "side4_d8_a0": {
+                "condition_label": "side4_d8_a0",
+                "axis": "area",
+                "reference_width_cm": 4.0,
+                "physical_width_cm": 8.0,
+                "reference_area_cm2": 16.0,
+                "physical_area_cm2": 64.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.0874348447985085,
+                "historical_arnold_baseline_mean_luma": 0.08744034770825238,
+                "ratio_to_arnold": 0.9999370666987483,
+                "relative_pct": -0.006293330125173302,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.006817402383840765,
+                "measured_minus_numeric_model_residual_pct": 0.0005240722586674629,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "1f531f3a8d997e80169e4039545290958f82debe417d7d2e8d5b74acb36a60c5",
+                "pfm_sha256": "910725347b85d2234a307b1a58929f32b58fee35d2235eed9d2af3b9bd4c6fd8"
+              },
+              "side2_d8_a30": {
+                "condition_label": "side2_d8_a30",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 30.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.09347521529264213,
+                "historical_arnold_baseline_mean_luma": 0.09347748166555903,
+                "ratio_to_arnold": 0.9999757548783246,
+                "relative_pct": -0.0024245121675425807,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.0025438266948230037,
+                "measured_minus_numeric_model_residual_pct": 0.00011931452728042302,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "70cd486f936a47ac51903b87914a015057d69574c5cd20b468058760824a4fe5",
+                "pfm_sha256": "dd73822a31bc6c2c18e87def7270e9d9bb84dcfe833adb390c623956e7f5c4ba"
+              },
+              "side2_d8_a60": {
+                "condition_label": "side2_d8_a60",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 60.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.05608357659508556,
+                "historical_arnold_baseline_mean_luma": 0.05608575072943722,
+                "ratio_to_arnold": 0.99996123553089,
+                "relative_pct": -0.0038764469109997535,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.003956141865213425,
+                "measured_minus_numeric_model_residual_pct": 7.969495421367156e-05,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "a5750f7eb047ea541e8efd69e937c0e835ae5930f8daa4d4c462ff39d6fa01b2",
+                "pfm_sha256": "fa47a23c6f722d8e68eb4d0d50f4b58f77952fc8d4cd09ad8e1659b9c3cc8c89"
+              },
+              "side2_d8_a75": {
+                "condition_label": "side2_d8_a75",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 75.0,
+                "intensity": 1.0,
+                "exposure": 5.5848590218137435,
+                "native_effective": 47.99655727004811,
+                "measured_mean_luma": 0.029458942176262326,
+                "historical_arnold_baseline_mean_luma": 0.029459140685219154,
+                "ratio_to_arnold": 0.9999932615496511,
+                "relative_pct": -0.0006738450348930947,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.0007618648226848102,
+                "measured_minus_numeric_model_residual_pct": 8.801978779171549e-05,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "0315cf78effddd159e14a167c13c5826099f52e3ae354710d68f8b1662fc4b14",
+                "pfm_sha256": "eb0e1f42c4eac93d0e32a2aa5c3f73ac40f550a19404691043ddd6f0f5314526"
+              }
+            },
+            "summary": {
+              "max_abs_relative_error_pct": 0.006648243157791889,
+              "mean_abs_relative_error_pct": 0.003530868347075,
+              "relative_error_pct_by_condition": {
+                "ref_side2_d8_a0": -0.0021384292049453357,
+                "side2_d4_a0": -0.006648243157791889,
+                "side2_d16_a0": 0.003321540769896103,
+                "side1_d8_a0": 0.002870599405357943,
+                "side4_d8_a0": -0.006293330125173302,
+                "side2_d8_a30": -0.0024245121675425807,
+                "side2_d8_a60": -0.0038764469109997535,
+                "side2_d8_a75": -0.0006738450348930947
+              },
+              "max_abs_measured_minus_numeric_model_residual_pct": 0.0006321902137118585
+            }
+          },
+          "default": {
+            "run_label": "geometry_size_aligned_default",
+            "area_normalize": false,
+            "conditions": {
+              "ref_side2_d8_a0": {
+                "condition_label": "ref_side2_d8_a0",
+                "axis": "reference",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.10596471953715536,
+                "historical_arnold_baseline_mean_luma": 0.10596697714379388,
+                "ratio_to_arnold": 0.9999786951869406,
+                "relative_pct": -0.0021304813059397354,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.002302774356055526,
+                "measured_minus_numeric_model_residual_pct": 0.00017229305011579044,
+                "exr_relpath": "renders/renderman/raw.0001.exr",
+                "exr_sha256": "685d60a4523f2459568e83f7704f62ca5c91f66fd5c5e1cb1d4367ea1a5e9432",
+                "pfm_sha256": "40a97d8d5e6602907a74aa04ba0536b083a1492021fe54f2af7e77ef1f3e4f19"
+              },
+              "side2_d4_a0": {
+                "condition_label": "side2_d4_a0",
+                "axis": "distance",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 4.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.3236439587967652,
+                "historical_arnold_baseline_mean_luma": 0.323665451076522,
+                "ratio_to_arnold": 0.9999335972384902,
+                "relative_pct": -0.006640276150982061,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.007280433371503747,
+                "measured_minus_numeric_model_residual_pct": 0.0006401572205216866,
+                "exr_relpath": "renders/renderman/raw.0002.exr",
+                "exr_sha256": "4f408ef1da9d037f84282917777caaa1ba4e7c61ae8a5658a13d2ceb7603194f",
+                "pfm_sha256": "c0f75259e12cb3a1e33363a96041d84fd7b15d39d39a0e253cf460e6003d3de1"
+              },
+              "side2_d16_a0": {
+                "condition_label": "side2_d16_a0",
+                "axis": "distance",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 16.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.028906051691080847,
+                "historical_arnold_baseline_mean_luma": 0.028905089304288367,
+                "ratio_to_arnold": 1.0000332947178383,
+                "relative_pct": 0.0033294717838305843,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": 0.003291639055791329,
+                "measured_minus_numeric_model_residual_pct": 3.7832728039255414e-05,
+                "exr_relpath": "renders/renderman/raw.0003.exr",
+                "exr_sha256": "e0d4ce988cad8a46c050fcb3712c49d9a8d1f6b45e886d5adff450c693c02126",
+                "pfm_sha256": "1b437435ba1af90777d04a81c357a80b02ff04908369c10c14e429175e025b5d"
+              },
+              "side1_d8_a0": {
+                "condition_label": "side1_d8_a0",
+                "axis": "area",
+                "reference_width_cm": 1.0,
+                "physical_width_cm": 2.0,
+                "reference_area_cm2": 1.0,
+                "physical_area_cm2": 4.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": 3.584859021813744,
+                "native_effective": 11.99913931751203,
+                "measured_mean_luma": 0.1118964635534212,
+                "historical_arnold_baseline_mean_luma": 0.11189323380801852,
+                "ratio_to_arnold": 1.0000288645282003,
+                "relative_pct": 0.0028864528200278627,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": 0.0028633738478944792,
+                "measured_minus_numeric_model_residual_pct": 2.3078972133383502e-05,
+                "exr_relpath": "renders/renderman/raw.0004.exr",
+                "exr_sha256": "36962a67c890d5720d3c032346ed3e11b3651ea9ce5f988feb865e636a46b276",
+                "pfm_sha256": "8a0440423343070b538c36c2acb7854728ca5eea0dba534012e306403bb35f79"
+              },
+              "side4_d8_a0": {
+                "condition_label": "side4_d8_a0",
+                "axis": "area",
+                "reference_width_cm": 4.0,
+                "physical_width_cm": 8.0,
+                "reference_area_cm2": 16.0,
+                "physical_area_cm2": 64.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 0.0,
+                "intensity": 1.0,
+                "exposure": -0.4151409781862561,
+                "native_effective": 0.7499462073445019,
+                "measured_mean_luma": 0.08743485178729316,
+                "historical_arnold_baseline_mean_luma": 0.08744034770825238,
+                "ratio_to_arnold": 0.999937146625062,
+                "relative_pct": -0.006285337493805443,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.006817402383840765,
+                "measured_minus_numeric_model_residual_pct": 0.000532064890035322,
+                "exr_relpath": "renders/renderman/raw.0005.exr",
+                "exr_sha256": "3d4e79cd77a37bcbde7a12f9d8479e7cfe66ce3fd3c0626f77623d53bc8bd712",
+                "pfm_sha256": "e1e0ccaf8ab5edf5187ea953ecafe18fb84acda281c1ad831d763138cf7895f1"
+              },
+              "side2_d8_a30": {
+                "condition_label": "side2_d8_a30",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 30.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.09347522271400521,
+                "historical_arnold_baseline_mean_luma": 0.09347748166555903,
+                "ratio_to_arnold": 0.9999758342703123,
+                "relative_pct": -0.002416572968766406,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.0025438266948230037,
+                "measured_minus_numeric_model_residual_pct": 0.00012725372605659757,
+                "exr_relpath": "renders/renderman/raw.0006.exr",
+                "exr_sha256": "0718aeb67180c024348307482a137f99274899869a3f6ada6164327b42af3cc8",
+                "pfm_sha256": "8b6ab988a5314b12e8d89862e4c547d5c3dd650590ce1ee708b5c436ec47581d"
+              },
+              "side2_d8_a60": {
+                "condition_label": "side2_d8_a60",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 60.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.05608358105558864,
+                "historical_arnold_baseline_mean_luma": 0.05608575072943722,
+                "ratio_to_arnold": 0.9999613150609492,
+                "relative_pct": -0.003868493905079262,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.003956141865213425,
+                "measured_minus_numeric_model_residual_pct": 8.764796013416287e-05,
+                "exr_relpath": "renders/renderman/raw.0007.exr",
+                "exr_sha256": "6df9c6ec3b78fca48f73f8b111f8cf487c95503370593b32a162d9cd27e5c490",
+                "pfm_sha256": "f0a94217438be8e97fdf4befe26e72bf86d0717a4e327542542388770210f104"
+              },
+              "side2_d8_a75": {
+                "condition_label": "side2_d8_a75",
+                "axis": "incidence_angle",
+                "reference_width_cm": 2.0,
+                "physical_width_cm": 4.0,
+                "reference_area_cm2": 4.0,
+                "physical_area_cm2": 16.0,
+                "distance_cm": 8.0,
+                "incidence_angle_deg": 75.0,
+                "intensity": 1.0,
+                "exposure": 1.584859021813744,
+                "native_effective": 2.9997848293780076,
+                "measured_mean_luma": 0.029458942176262326,
+                "historical_arnold_baseline_mean_luma": 0.029459140685219154,
+                "ratio_to_arnold": 0.9999932615496511,
+                "relative_pct": -0.0006738450348930947,
+                "numeric_predicted_ratio_after_size_mapping": 1.0,
+                "numeric_model_residual_pct": -0.0007618648226848102,
+                "measured_minus_numeric_model_residual_pct": 8.801978779171549e-05,
+                "exr_relpath": "renders/renderman/raw.0008.exr",
+                "exr_sha256": "2be4500b3da733deb86f3bf190760b76c54485aa7d9ff58a9d164b961b66b338",
+                "pfm_sha256": "eb0e1f42c4eac93d0e32a2aa5c3f73ac40f550a19404691043ddd6f0f5314526"
+              }
+            },
+            "summary": {
+              "max_abs_relative_error_pct": 0.006640276150982061,
+              "mean_abs_relative_error_pct": 0.003528866432915556,
+              "relative_error_pct_by_condition": {
+                "ref_side2_d8_a0": -0.0021304813059397354,
+                "side2_d4_a0": -0.006640276150982061,
+                "side2_d16_a0": 0.0033294717838305843,
+                "side1_d8_a0": 0.0028864528200278627,
+                "side4_d8_a0": -0.006285337493805443,
+                "side2_d8_a30": -0.002416572968766406,
+                "side2_d8_a60": -0.003868493905079262,
+                "side2_d8_a75": -0.0006738450348930947
+              },
+              "max_abs_measured_minus_numeric_model_residual_pct": 0.0006401572205216866
+            }
+          }
+        },
+        "mode_comparison": {
+          "relative_difference_pct_by_condition": {
+            "ref_side2_d8_a0": 7.948068958540944e-06,
+            "side2_d4_a0": 7.967536519437601e-06,
+            "side2_d16_a0": 7.930750522966434e-06,
+            "side1_d8_a0": 1.5852959611706297e-05,
+            "side4_d8_a0": 7.993134398809332e-06,
+            "side2_d8_a30": 7.93939127774479e-06,
+            "side2_d8_a60": 7.953314229425246e-06,
+            "side2_d8_a75": 0.0
+          },
+          "max_abs_relative_difference_pct": 1.5852959611706297e-05
+        },
+        "supplementary_audit": {
+          "render_count": 16,
+          "runs": [
+            {
+              "label": "geometry_size_aligned_normalized",
+              "render_count": 8,
+              "case_count": 8,
+              "frame_logs_checked": 8,
+              "observed_render_threads": [
+                20
+              ],
+              "all_logs_20_render_threads": true,
+              "thread_limit_preflight": 20,
+              "pre_render_hook_readback_present": true,
+              "thread_preflight_verified": true,
+              "area_normalize_option": true,
+              "area_normalize_readback": true,
+              "area_normalize_configured": true,
+              "area_normalize_matches_expected": true,
+              "scale_readback_z_values": [
+                1.0
+              ],
+              "max_scale_readback_error_cm": 0.0,
+              "max_exposure_readback_error": 1.2746559896470444e-07,
+              "all_scales_match_cases": true,
+              "all_exposures_match_cases": true,
+              "all_cases_xy_2x_z_1_and_physical_4x_reference": true,
+              "max_alignment_error": 0.0,
+              "double_compensation_single_mapping_check": true
+            },
+            {
+              "label": "geometry_size_aligned_default",
+              "render_count": 8,
+              "case_count": 8,
+              "frame_logs_checked": 8,
+              "observed_render_threads": [
+                20
+              ],
+              "all_logs_20_render_threads": true,
+              "thread_limit_preflight": 20,
+              "pre_render_hook_readback_present": true,
+              "thread_preflight_verified": true,
+              "area_normalize_option": false,
+              "area_normalize_readback": false,
+              "area_normalize_configured": false,
+              "area_normalize_matches_expected": true,
+              "scale_readback_z_values": [
+                1.0
+              ],
+              "max_scale_readback_error_cm": 0.0,
+              "max_exposure_readback_error": 1.1095297969276885e-07,
+              "all_scales_match_cases": true,
+              "all_exposures_match_cases": true,
+              "all_cases_xy_2x_z_1_and_physical_4x_reference": true,
+              "max_alignment_error": 0.0,
+              "double_compensation_single_mapping_check": true
+            }
+          ],
+          "all_logs_20_render_threads": true,
+          "all_preflight_verified": true,
+          "all_scales_xy_2x_z_1_physical_4x_reference": true,
+          "all_exposures_match_requested": true,
+          "note": "New supplementary isolated Maya 2027 / RenderMan 28 RIS renders; previous same-scale sweep was not repeated."
+        }
+      },
+      "summary": {
+        "default_vs_normalized_max_abs_relative_mean_difference": 8.246506733033954e-08,
+        "reference_ratio_to_arnold_pct": 1.9476206059014567,
+        "axis_max_abs_ratio_change_pct": {
+          "area": 14.763386627425135,
+          "distance": 11.123455350851309,
+          "incidence_angle": 0.9996638370028732
+        },
+        "legacy_measurement_scope": "same_transform_scale_before_size_correction",
+        "numeric_size_correction_max_abs_residual_pct": 0.007280433371503747,
+        "predicted_ratio_after_size_mapping_to_arnold": 1.0,
+        "size_aligned_geometry_status": "measured_validated_both_modes",
+        "size_aligned_normalized_max_abs_relative_error_pct": 0.006648243157791889,
+        "size_aligned_default_max_abs_relative_error_pct": 0.006640276150982061,
+        "size_aligned_default_vs_normalized_max_abs_relative_pct": 1.5852959611706297e-05
+      },
+      "cases": {
+        "default": [
+          {
+            "id": "geom_renderman_default_reference_ref_side2_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "reference",
+            "condition_label": "ref_side2_d8_a0",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_distance_side2_d4_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d4_a0",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              4.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_distance_side2_d16_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d16_a0",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              16.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_area_side1_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "area",
+            "condition_label": "side1_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "scale_z": 1.0,
+            "light_width_cm": 1.0,
+            "light_height_cm": 1.0,
+            "light_area_cm2": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_area_side4_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "area",
+            "condition_label": "side4_d8_a0",
+            "intensity": 1.0,
+            "exposure": 1.534137823854,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_incidence_angle_side2_d8_a30",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a30",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "light_position": [
+              3.9999999999999996,
+              0.0,
+              6.92820323027551
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_incidence_angle_side2_d8_a60",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a60",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "light_position": [
+              6.928203230275509,
+              0.0,
+              4.000000000000001
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_default_incidence_angle_side2_d8_a75",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a75",
+            "intensity": 1.0,
+            "exposure": 3.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "light_position": [
+              7.7274066103125465,
+              0.0,
+              2.070552360820166
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "normalized": [
+          {
+            "id": "geom_renderman_normalized_reference_ref_side2_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "reference",
+            "condition_label": "ref_side2_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_distance_side2_d4_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d4_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              4.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_distance_side2_d16_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d16_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              16.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_area_side1_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "area",
+            "condition_label": "side1_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "scale_z": 1.0,
+            "light_width_cm": 1.0,
+            "light_height_cm": 1.0,
+            "light_area_cm2": 1.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_area_side4_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "area",
+            "condition_label": "side4_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_incidence_angle_side2_d8_a30",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a30",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "light_position": [
+              3.9999999999999996,
+              0.0,
+              6.92820323027551
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_incidence_angle_side2_d8_a60",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a60",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "light_position": [
+              6.928203230275509,
+              0.0,
+              4.000000000000001
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "geom_renderman_normalized_incidence_angle_side2_d8_a75",
+            "renderer": "renderman",
+            "role": "geometry",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a75",
+            "intensity": 1.0,
+            "exposure": 5.534137823854,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "light_position": [
+              7.7274066103125465,
+              0.0,
+              2.070552360820166
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "size_aligned_normalized_formal": [
+          {
+            "id": "geom_size_aligned_normalized_reference_ref_side2_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "reference",
+            "condition_label": "ref_side2_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_distance_side2_d4_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d4_a0",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              4.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_distance_side2_d16_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d16_a0",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              16.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_area_side1_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "area",
+            "condition_label": "side1_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 1.0,
+            "reference_height_cm": 1.0,
+            "reference_area_cm2": 1.0,
+            "physical_width_cm": 2.0,
+            "physical_height_cm": 2.0,
+            "physical_area_cm2": 4.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_area_side4_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "area",
+            "condition_label": "side4_d8_a0",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 8.0,
+            "scale_y": 8.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 4.0,
+            "reference_height_cm": 4.0,
+            "reference_area_cm2": 16.0,
+            "physical_width_cm": 8.0,
+            "physical_height_cm": 8.0,
+            "physical_area_cm2": 64.0,
+            "light_width_cm": 8.0,
+            "light_height_cm": 8.0,
+            "light_area_cm2": 64.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_incidence_angle_side2_d8_a30",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a30",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "light_position": [
+              3.9999999999999996,
+              0.0,
+              6.92820323027551
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_incidence_angle_side2_d8_a60",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a60",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "light_position": [
+              6.928203230275509,
+              0.0,
+              4.000000000000001
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_normalized_incidence_angle_side2_d8_a75",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_normalized",
+            "mode": "normalized",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a75",
+            "intensity": 1.0,
+            "exposure": 5.5848590218137435,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "light_position": [
+              7.7274066103125465,
+              0.0,
+              2.070552360820166
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman_normalized",
+            "conversion_area_parameter": "reference_area_cm2"
+          }
+        ],
+        "size_aligned_default": [
+          {
+            "id": "geom_size_aligned_default_reference_ref_side2_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "reference",
+            "condition_label": "ref_side2_d8_a0",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_distance_side2_d4_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d4_a0",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 4.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              4.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_distance_side2_d16_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "distance",
+            "condition_label": "side2_d16_a0",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 16.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              16.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_area_side1_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "area",
+            "condition_label": "side1_d8_a0",
+            "intensity": 1.0,
+            "exposure": 3.584859021813744,
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 1.0,
+            "reference_height_cm": 1.0,
+            "reference_area_cm2": 1.0,
+            "physical_width_cm": 2.0,
+            "physical_height_cm": 2.0,
+            "physical_area_cm2": 4.0,
+            "light_width_cm": 2.0,
+            "light_height_cm": 2.0,
+            "light_area_cm2": 4.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_area_side4_d8_a0",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "area",
+            "condition_label": "side4_d8_a0",
+            "intensity": 1.0,
+            "exposure": -0.4151409781862561,
+            "scale_x": 8.0,
+            "scale_y": 8.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 4.0,
+            "reference_height_cm": 4.0,
+            "reference_area_cm2": 16.0,
+            "physical_width_cm": 8.0,
+            "physical_height_cm": 8.0,
+            "physical_area_cm2": 64.0,
+            "light_width_cm": 8.0,
+            "light_height_cm": 8.0,
+            "light_area_cm2": 64.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 0.0,
+            "light_position": [
+              0.0,
+              0.0,
+              8.0
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_incidence_angle_side2_d8_a30",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a30",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 30.0,
+            "light_position": [
+              3.9999999999999996,
+              0.0,
+              6.92820323027551
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_incidence_angle_side2_d8_a60",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a60",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 60.0,
+            "light_position": [
+              6.928203230275509,
+              0.0,
+              4.000000000000001
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          },
+          {
+            "id": "geom_size_aligned_default_incidence_angle_side2_d8_a75",
+            "renderer": "renderman",
+            "role": "geometry_size_aligned_default",
+            "mode": "default",
+            "geometry_axis": "incidence_angle",
+            "condition_label": "side2_d8_a75",
+            "intensity": 1.0,
+            "exposure": 1.584859021813744,
+            "scale_x": 4.0,
+            "scale_y": 4.0,
+            "scale_z": 1.0,
+            "reference_width_cm": 2.0,
+            "reference_height_cm": 2.0,
+            "reference_area_cm2": 4.0,
+            "physical_width_cm": 4.0,
+            "physical_height_cm": 4.0,
+            "physical_area_cm2": 16.0,
+            "light_width_cm": 4.0,
+            "light_height_cm": 4.0,
+            "light_area_cm2": 16.0,
+            "distance_cm": 8.0,
+            "incidence_angle_deg": 75.0,
+            "light_position": [
+              7.7274066103125465,
+              0.0,
+              2.070552360820166
+            ],
+            "light_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "source_arnold_intensity": 1.0,
+            "source_arnold_exposure": 5.584962500721156,
+            "source_arnold_equivalent": 48.0,
+            "conversion_token": "renderman",
+            "conversion_area_parameter": "reference_area_cm2"
+          }
+        ]
+      }
+    }
   }
 }

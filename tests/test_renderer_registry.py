@@ -495,11 +495,16 @@ def _virtual_dome_config():
 
 class RegistryCompatibilityTests(unittest.TestCase):
     def test_default_registry_matches_legacy_interfaces(self):
-        self.assertEqual(registry.renderer_ids(), ("arnold", "redshift", "vray"))
-        self.assertEqual(registry.token_names(), ("arnold", "redshift", "vray", "redshift_normalized"))
-        self.assertEqual(model.RENDERERS, ("arnold", "redshift", "vray"))
-        self.assertEqual(model.RENDERER_TOKENS, ("arnold", "redshift", "vray", "redshift_normalized"))
-        self.assertEqual(model.TWO_PARAM_TOKENS, ("arnold", "redshift", "redshift_normalized"))
+        self.assertEqual(registry.renderer_ids()[:3], ("arnold", "redshift", "vray"))
+        self.assertEqual(registry.renderer_ids()[3:], ("renderman",))
+        self.assertEqual(registry.token_names()[:4],
+                         ("arnold", "redshift", "vray", "redshift_normalized"))
+        self.assertEqual(registry.token_names()[4:], ("renderman", "renderman_normalized"))
+        self.assertEqual(model.RENDERERS, registry.renderer_ids())
+        self.assertEqual(model.RENDERER_TOKENS, registry.token_names())
+        self.assertEqual(model.TWO_PARAM_TOKENS,
+                         ("arnold", "redshift", "redshift_normalized",
+                          "renderman", "renderman_normalized"))
         for renderer in ("arnold", "redshift", "vray"):
             self.assertTrue(registry.supports_light(renderer, "area"))
             self.assertTrue(registry.supports_light(renderer, "dome"))
@@ -517,17 +522,34 @@ class RegistryCompatibilityTests(unittest.TestCase):
         self.assertEqual(variant["area_power"], 0)
 
     def test_generic_case_generators_reproduce_checked_in_cases(self):
+        legacy = ("arnold", "redshift", "vray")
         with open(os.path.join(ROOT, "data", "calibration_cases.json"), encoding="utf-8") as handle:
             expected_cal = json.load(handle)
-        self.assertEqual(cases.calibration_cases(), expected_cal)
+        legacy_cal = cases.calibration_cases(renderers=legacy)
+        self.assertEqual(expected_cal[:len(legacy_cal)], legacy_cal)
+        self.assertEqual(expected_cal[len(legacy_cal):],
+                         cases.calibration_cases(renderers=("renderman",)))
+        self.assertEqual(cases.calibration_cases(), legacy_cal)
         with open(os.path.join(ROOT, "data", "dome_illumination_cases.json"), encoding="utf-8") as handle:
             expected_illum = json.load(handle)
-        self.assertEqual(experiments.dome_illumination_cases(), expected_illum)
+        legacy_illum = experiments.dome_illumination_cases(renderers=legacy)
+        self.assertEqual(expected_illum[:len(legacy_illum)], legacy_illum)
         with open(os.path.join(ROOT, "data", "dome_orientation_cases.json"), encoding="utf-8") as handle:
             expected_orientation = json.load(handle)
-        self.assertEqual(experiments.dome_orientation_cases(), expected_orientation)
+        legacy_orientation = experiments.dome_orientation_cases(renderers=legacy)
+        self.assertEqual(expected_orientation[:len(legacy_orientation)], legacy_orientation)
+        # RenderMan is opt-in for default selection but remains explicit-selectable.
+        self.assertEqual(legacy_illum, experiments.dome_illumination_cases())
+        self.assertEqual(legacy_orientation, experiments.dome_orientation_cases())
+        self.assertEqual(expected_illum[len(legacy_illum):],
+                         experiments.dome_illumination_cases(renderers=("renderman",)))
+        self.assertEqual(expected_orientation[len(legacy_orientation):],
+                         experiments.dome_orientation_cases(renderers=("renderman",)))
         self.assertEqual(len(cases.calibration_redshift_normalized_cases()), 11)
+        self.assertEqual(len(cases.real_size_cases(renderers=legacy)), 24)
+        self.assertEqual(len(cases.real_size_cases(renderers=("renderman",))), 8)
         self.assertEqual(len(cases.real_size_cases()), 24)
+        self.assertEqual(len(cases.calibration_cases(renderers=("renderman",))), 11)
 
     def test_render_dispatch_plans_follow_plugin_config(self):
         redshift_plan = dispatch.plan_render(

@@ -12,6 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from light_lab.curated_store import read_json_or_none  # noqa: E402
 
 from light_lab.model import load_mapping  # noqa: E402
 
@@ -190,7 +191,11 @@ def main(argv=None):
             "conditions": by_axis,
             "axis_summaries": summaries,
         }
-    write_json(os.path.join(args.out_dir, "area_geometry.json"), output)
+    out_path = os.path.join(args.out_dir, "area_geometry.json")
+    existing_out = read_json_or_none(out_path)
+    if isinstance(existing_out, dict) and "renderers" in existing_out:
+        output["renderers"] = existing_out["renderers"]
+    write_json(out_path, output)
     csv_path = os.path.join(args.out_dir, "area_geometry_measurements.csv")
     fields = list(csv_rows[0].keys()) if csv_rows else []
     with open(csv_path, "w", encoding="utf-8", newline="") as handle:

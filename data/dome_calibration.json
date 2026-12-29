@@ -1285,5 +1285,949 @@
       "shader_ignores_exposure0": false,
       "note": "RedshiftDomeLight mapSource=Shader ignores exposure0; mapSource=Texture applies exposure0 (measured at intensity=1)."
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_dome_v1",
+      "scope": {
+        "luminance_proxy": "full-frame mean of Rec.709-weighted raw linear EXR RGB (not ACEScg physical luminance)",
+        "illumination_scene": "lab gray diffuse card (albedo 0.5), orthographic camera, direct dome lighting, GI off",
+        "orientation_scene": "perspective camera inside the dome, rendered HDRI background only",
+        "hdr_color_space": "Linear Rec.709 (sRGB)",
+        "hdr_asset": {
+          "basename": "brown_photostudio_07_8k_adj.hdr",
+          "size_bytes": 100876871,
+          "sha256": "473b16b46eaf60807a3a26936d67fd415c9f7b658bdabe75742c4bba69137bb9",
+          "width": 8192,
+          "height": 4096,
+          "channels": 3,
+          "format_description": "float hdr"
+        },
+        "hdri_wiring": "native PxrDomeLight.lightColorMap equirectangular filename; colorMapGamma=(1,1,1); colorMapSaturation=1"
+      },
+      "illumination": {
+        "run_id": "renderman_dome_illumination",
+        "case_count": 12,
+        "fits": {
+          "white": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.2500009356162991,
+              1.0000037418867578,
+              0.2500009355453585,
+              1.0000037425961636
+            ],
+            "h_luma": 0.5000018711231379,
+            "max_abs_rel_error": 3.595166256787405e-10,
+            "mean_abs_rel_error": 2.482911244082513e-10,
+            "channels": {
+              "r": {
+                "h": 0.5000018711231379,
+                "max_abs_rel_error": 3.595166256787405e-10
+              },
+              "g": {
+                "h": 0.5000018711231379,
+                "max_abs_rel_error": 3.595166256787405e-10
+              },
+              "b": {
+                "h": 0.5000018711231379,
+                "max_abs_rel_error": 3.595166256787405e-10
+              }
+            },
+            "cases": [
+              {
+                "case_id": "ill_white_renderman_default_i1_e-1",
+                "intensity": 1.0,
+                "exposure": -1.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.2500009356162991,
+                "exr_relpath": "renders/renderman/constant/raw.0001.exr",
+                "exr_sha256": "ef25f87a0ca2c97b4912e91d32782503c3f1e60d03db95ec86d5903663351fff",
+                "requested": {
+                  "id": "ill_white_renderman_default_i1_e-1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "white",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 1.0,
+                  "exposure": -1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 1,
+                  "case_id": "ill_white_renderman_default_i1_e-1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": -1.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "white",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.2500009356162991,
+                  0.2500009356162991,
+                  0.2500009356162991
+                ],
+                "mean_luma": 0.2500009356162991,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_white_renderman_default_i1_e1",
+                "intensity": 1.0,
+                "exposure": 1.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 1.0000037418867578,
+                "exr_relpath": "renders/renderman/constant/raw.0002.exr",
+                "exr_sha256": "8d00d8f435c3a09e58102881f815305dafe4a27e3f9b4b80d424e1ca0c423996",
+                "requested": {
+                  "id": "ill_white_renderman_default_i1_e1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "white",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 1.0,
+                  "exposure": 1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 2,
+                  "case_id": "ill_white_renderman_default_i1_e1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": 1.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "white",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  1.0000037418867578,
+                  1.0000037418867578,
+                  1.0000037418867578
+                ],
+                "mean_luma": 1.0000037418867578,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_white_renderman_default_i0.5_e0",
+                "intensity": 0.5,
+                "exposure": 0.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.2500009355453585,
+                "exr_relpath": "renders/renderman/constant/raw.0003.exr",
+                "exr_sha256": "ad6c678c85f790ec3ec5824f68a55fff98a5951db0ab296e6d9abadae17a31a0",
+                "requested": {
+                  "id": "ill_white_renderman_default_i0.5_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "white",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 0.5,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 3,
+                  "case_id": "ill_white_renderman_default_i0.5_e0",
+                  "readback": {
+                    "intensity": 0.5,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "white",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.2500009355453585,
+                  0.2500009355453585,
+                  0.2500009355453585
+                ],
+                "mean_luma": 0.2500009355453585,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_white_renderman_default_i2_e0",
+                "intensity": 2.0,
+                "exposure": 0.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 1.0000037425961636,
+                "exr_relpath": "renders/renderman/constant/raw.0004.exr",
+                "exr_sha256": "f8057f421001ff7c2b865fe449ec6db42a4477412237b0afe12d994c3af4dbb6",
+                "requested": {
+                  "id": "ill_white_renderman_default_i2_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "white",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 2.0,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 4,
+                  "case_id": "ill_white_renderman_default_i2_e0",
+                  "readback": {
+                    "intensity": 2.0,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "white",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  1.0000037425961636,
+                  1.0000037425961636,
+                  1.0000037425961636
+                ],
+                "mean_luma": 1.0000037425961636,
+                "exposure_applies": true
+              }
+            ]
+          },
+          "color": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10780790344478522,
+              0.4312316140394434,
+              0.1078079034122999,
+              0.4312316140408546
+            ],
+            "h_luma": 0.21561580701048688,
+            "max_abs_rel_error": 8.621217815206863e-10,
+            "mean_abs_rel_error": 3.779624842270229e-10,
+            "channels": {
+              "r": {
+                "h": 0.5000018813158851,
+                "max_abs_rel_error": 7.249848981632876e-10
+              },
+              "g": {
+                "h": 0.5000018638007655,
+                "max_abs_rel_error": 9.849255788302808e-10
+              },
+              "b": {
+                "h": 0.5000018919365763,
+                "max_abs_rel_error": 7.383818933288323e-10
+              }
+            },
+            "cases": [
+              {
+                "case_id": "ill_color_renderman_default_i1_e-1",
+                "intensity": 1.0,
+                "exposure": -1.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.10780790344478522,
+                "exr_relpath": "renders/renderman/constant/raw.0005.exr",
+                "exr_sha256": "ef9d2852d1aaecb0b6d8878eaf9cfcd6a1b6731f873b7bdd9f91ea7dcc6b5d20",
+                "requested": {
+                  "id": "ill_color_renderman_default_i1_e-1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "color",
+                  "color": [
+                    0.8,
+                    0.35,
+                    0.15
+                  ],
+                  "intensity": 1.0,
+                  "exposure": -1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 5,
+                  "case_id": "ill_color_renderman_default_i1_e-1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": -1.0,
+                    "lightColor": [
+                      [
+                        0.800000011920929,
+                        0.3499999940395355,
+                        0.15000000596046448
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "color",
+                "color": [
+                  0.8,
+                  0.35,
+                  0.15
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.2000007523890872,
+                  0.0875003261242,
+                  0.03750014186755379
+                ],
+                "mean_luma": 0.10780790344478522,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_color_renderman_default_i1_e1",
+                "intensity": 1.0,
+                "exposure": 1.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 0.4312316140394434,
+                "exr_relpath": "renders/renderman/constant/raw.0006.exr",
+                "exr_sha256": "9d53681664bd720d3975a65141807290ce69c6cc736b3a463cead7baf97ade4e",
+                "requested": {
+                  "id": "ill_color_renderman_default_i1_e1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "color",
+                  "color": [
+                    0.8,
+                    0.35,
+                    0.15
+                  ],
+                  "intensity": 1.0,
+                  "exposure": 1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 6,
+                  "case_id": "ill_color_renderman_default_i1_e1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": 1.0,
+                    "lightColor": [
+                      [
+                        0.800000011920929,
+                        0.3499999940395355,
+                        0.15000000596046448
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "color",
+                "color": [
+                  0.8,
+                  0.35,
+                  0.15
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.8000030102602977,
+                  0.35000130464504764,
+                  0.15000056753410718
+                ],
+                "mean_luma": 0.4312316140394434,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_color_renderman_default_i0.5_e0",
+                "intensity": 0.5,
+                "exposure": 0.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.1078079034122999,
+                "exr_relpath": "renders/renderman/constant/raw.0007.exr",
+                "exr_sha256": "935864e540b49450cf16c5399406e88698a13e998a8f0257e7343a05a381f9a7",
+                "requested": {
+                  "id": "ill_color_renderman_default_i0.5_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "color",
+                  "color": [
+                    0.8,
+                    0.35,
+                    0.15
+                  ],
+                  "intensity": 0.5,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 7,
+                  "case_id": "ill_color_renderman_default_i0.5_e0",
+                  "readback": {
+                    "intensity": 0.5,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        0.800000011920929,
+                        0.3499999940395355,
+                        0.15000000596046448
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "color",
+                "color": [
+                  0.8,
+                  0.35,
+                  0.15
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.2000007523813565,
+                  0.08750032607895264,
+                  0.03750014188858586
+                ],
+                "mean_luma": 0.1078079034122999,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_color_renderman_default_i2_e0",
+                "intensity": 2.0,
+                "exposure": 0.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 0.4312316140408546,
+                "exr_relpath": "renders/renderman/constant/raw.0008.exr",
+                "exr_sha256": "f488363c1c16095b111d15a179a2b471f2994229aaa02a8514dd0df2f1f74076",
+                "requested": {
+                  "id": "ill_color_renderman_default_i2_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "color",
+                  "color": [
+                    0.8,
+                    0.35,
+                    0.15
+                  ],
+                  "intensity": 2.0,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 8,
+                  "case_id": "ill_color_renderman_default_i2_e0",
+                  "readback": {
+                    "intensity": 2.0,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        0.800000011920929,
+                        0.3499999940395355,
+                        0.15000000596046448
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "color",
+                "color": [
+                  0.8,
+                  0.35,
+                  0.15
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.8000030100211006,
+                  0.3500013047078028,
+                  0.15000056763642533
+                ],
+                "mean_luma": 0.4312316140408546,
+                "exposure_applies": true
+              }
+            ]
+          },
+          "hdri": {
+            "sample_count": 4,
+            "exposure_applies": true,
+            "native_effective": [
+              0.5,
+              2.0,
+              0.5,
+              2.0
+            ],
+            "mean_luma": [
+              0.10815567595602715,
+              0.4326227040037338,
+              0.10815567605641263,
+              0.43262270381774215
+            ],
+            "h_luma": 0.21631135195872608,
+            "max_abs_rel_error": 7.123952411993637e-10,
+            "mean_abs_rel_error": 3.395184602145682e-10,
+            "channels": {
+              "r": {
+                "h": 0.21631135195872608,
+                "max_abs_rel_error": 7.123952411993637e-10
+              },
+              "g": {
+                "h": 0.21631135195872608,
+                "max_abs_rel_error": 7.123952411993637e-10
+              },
+              "b": {
+                "h": 0.21631135195872608,
+                "max_abs_rel_error": 7.123952411993637e-10
+              }
+            },
+            "cases": [
+              {
+                "case_id": "ill_hdri_renderman_default_i1_e-1",
+                "intensity": 1.0,
+                "exposure": -1.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.10815567595602715,
+                "exr_relpath": "renders/renderman/hdri/raw.0001.exr",
+                "exr_sha256": "eeb74f5b149e2e74bd5318fac2a5a4d5b748cfaf668c35e849a538dab028f5b2",
+                "requested": {
+                  "id": "ill_hdri_renderman_default_i1_e-1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "hdri",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 1.0,
+                  "exposure": -1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 1,
+                  "case_id": "ill_hdri_renderman_default_i1_e-1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": -1.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "hdri",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.10815567595602715,
+                  0.10815567595602715,
+                  0.10815567595602715
+                ],
+                "mean_luma": 0.10815567595602715,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_hdri_renderman_default_i1_e1",
+                "intensity": 1.0,
+                "exposure": 1.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 0.4326227040037338,
+                "exr_relpath": "renders/renderman/hdri/raw.0002.exr",
+                "exr_sha256": "13bb93bc2b4cecc8b5594eb2feb65a56ac073166243e99e263fe26adc0bc2c71",
+                "requested": {
+                  "id": "ill_hdri_renderman_default_i1_e1",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "hdri",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 1.0,
+                  "exposure": 1.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 2,
+                  "case_id": "ill_hdri_renderman_default_i1_e1",
+                  "readback": {
+                    "intensity": 1.0,
+                    "exposure": 1.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "hdri",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.4326227040037338,
+                  0.4326227040037338,
+                  0.4326227040037338
+                ],
+                "mean_luma": 0.4326227040037338,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_hdri_renderman_default_i0.5_e0",
+                "intensity": 0.5,
+                "exposure": 0.0,
+                "native_effective": 0.5,
+                "measured_mean_luma": 0.10815567605641263,
+                "exr_relpath": "renders/renderman/hdri/raw.0003.exr",
+                "exr_sha256": "0db2e310060fca37a7d3eefa0f1ebf55412a4ba9da3e0cd71ff764f34e1fccfa",
+                "requested": {
+                  "id": "ill_hdri_renderman_default_i0.5_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "hdri",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 0.5,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 3,
+                  "case_id": "ill_hdri_renderman_default_i0.5_e0",
+                  "readback": {
+                    "intensity": 0.5,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "hdri",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.10815567605641263,
+                  0.10815567605641263,
+                  0.10815567605641263
+                ],
+                "mean_luma": 0.10815567605641263,
+                "exposure_applies": true
+              },
+              {
+                "case_id": "ill_hdri_renderman_default_i2_e0",
+                "intensity": 2.0,
+                "exposure": 0.0,
+                "native_effective": 2.0,
+                "measured_mean_luma": 0.43262270381774215,
+                "exr_relpath": "renders/renderman/hdri/raw.0004.exr",
+                "exr_sha256": "8309757f4349d9e38fb6f883a0ab5a639da2441574f872c83318781c3ebc060a",
+                "requested": {
+                  "id": "ill_hdri_renderman_default_i2_e0",
+                  "renderer": "renderman",
+                  "role": "dome_calibration",
+                  "scene_kind": "illumination",
+                  "material": "hdri",
+                  "color": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "intensity": 2.0,
+                  "exposure": 0.0,
+                  "yaw_world_degrees": 0.0
+                },
+                "keyframe_readback": {
+                  "frame": 4,
+                  "case_id": "ill_hdri_renderman_default_i2_e0",
+                  "readback": {
+                    "intensity": 2.0,
+                    "exposure": 0.0,
+                    "lightColor": [
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "diffuse": 1.0,
+                    "specular": 1.0
+                  }
+                },
+                "role": "dome_calibration",
+                "material": "hdri",
+                "color": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "yaw_world_degrees": 0.0,
+                "mean_rgb": [
+                  0.43262270381774215,
+                  0.43262270381774215,
+                  0.43262270381774215
+                ],
+                "mean_luma": 0.43262270381774215,
+                "exposure_applies": true
+              }
+            ]
+          }
+        },
+        "comparisons": {
+          "white": {
+            "arnold_historical_h_luma": 0.5,
+            "vray_historical_h_luma": 0.5001328546828357,
+            "relative_to_arnold_default": 1.0000037422462758,
+            "relative_deviation_vs_arnold_pct": 0.00037422462757508157,
+            "relative_deviation_vs_vray_pct": -0.026189753076899525,
+            "channel_h_relative_to_arnold_default": null
+          },
+          "color": {
+            "arnold_historical_h_luma": 0.21561497450260206,
+            "vray_historical_h_luma": 0.21555231926445803,
+            "relative_to_arnold_default": 1.0000038610856539,
+            "relative_deviation_vs_arnold_pct": 0.00038610856538667804,
+            "relative_deviation_vs_vray_pct": 0.02945352026157977,
+            "channel_h_relative_to_arnold_default": {
+              "r": 1.0000038521095478,
+              "g": 1.0000038665754878,
+              "b": 1.0000038751617366
+            }
+          },
+          "hdri": {
+            "arnold_historical_h_luma": 0.21572837480281284,
+            "vray_historical_h_luma": 0.21635968587896498,
+            "relative_to_arnold_default": 1.0027023666054413,
+            "relative_deviation_vs_arnold_pct": 0.270236660544132,
+            "relative_deviation_vs_vray_pct": -0.02233961472191126,
+            "channel_h_relative_to_arnold_default": null
+          }
+        },
+        "summary": {
+          "max_abs_deviation_from_arnold_pct": 0.270236660544132
+        }
+      },
+      "orientation": {
+        "run_id": "renderman_dome_orientation",
+        "case_count": 2,
+        "yaw_baseline_degrees": -90.0,
+        "yaws_world_degrees": [
+          0.0,
+          30.0
+        ],
+        "cases": {
+          "0.0": {
+            "case_id": "ori_renderman_yaw0",
+            "yaw_world_degrees": 0.0,
+            "readback": {
+              "frame": 1,
+              "case_id": "ori_renderman_yaw0",
+              "readback": {
+                "rotateY": -90.0,
+                "world_matrix": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  -1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "intensity": {
+                  "intensity": 1.0,
+                  "exposure": 0.0
+                }
+              }
+            },
+            "mean_luma": 0.642379086717483,
+            "exr_relpath": "renders/renderman/orientation/raw.0001.exr",
+            "exr_sha256": "d4202f63f521380beecaf2e56e7754f91b6db144707f5c00860c0a52645635e2"
+          },
+          "30.0": {
+            "case_id": "ori_renderman_yaw30",
+            "yaw_world_degrees": 30.0,
+            "readback": {
+              "frame": 2,
+              "case_id": "ori_renderman_yaw30",
+              "readback": {
+                "rotateY": -59.99999999999999,
+                "world_matrix": [
+                  0.5000000000000001,
+                  0.0,
+                  0.8660254037844386,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  -0.8660254037844386,
+                  0.0,
+                  0.5000000000000001,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "intensity": {
+                  "intensity": 1.0,
+                  "exposure": 0.0
+                }
+              }
+            },
+            "mean_luma": 0.256506595220344,
+            "exr_relpath": "renders/renderman/orientation/raw.0002.exr",
+            "exr_sha256": "27f7c295af2c0164fa60f9dffe1ca24d821993a34a52b5a019fc10aa1c6487f6"
+          }
+        },
+        "rotation_change_last_vs_first": {
+          "pixel_count": 65536,
+          "mean_abs_diff": 0.49258845286021824,
+          "max_abs_diff": 13.090342998504639,
+          "l1_relative_to_reference": 0.7668189439001112,
+          "luma_pearson": 0.10786741443425216
+        },
+        "against_vray_historical_reference": {
+          "yaw_0": {
+            "pixel_count": 65536,
+            "mean_abs_diff": 0.01728478677875837,
+            "max_abs_diff": 2.823141098022461,
+            "l1_relative_to_reference": 0.027076585744777514,
+            "luma_pearson": 0.9978452757254632
+          },
+          "yaw_30": {
+            "pixel_count": 65536,
+            "mean_abs_diff": 0.004762525723452408,
+            "max_abs_diff": 0.7768360376358032,
+            "l1_relative_to_reference": 0.018687421007177452,
+            "luma_pearson": 0.99495763391798
+          }
+        },
+        "against_vray_reference_note": "Compared against frozen historical V-Ray yaw PFMs supplied through --historical-orientation-pfm-dir."
+      }
+    }
   }
 }

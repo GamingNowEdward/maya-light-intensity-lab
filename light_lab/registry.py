@@ -163,6 +163,8 @@ def _validate_renderer(config, expected_id, path):
     config_id = _validate_renderer_id(config.get("id"), "renderer config id")
     if config_id != expected_id:
         raise ValueError("renderer config id %r does not match key %r" % (config.get("id"), expected_id))
+    if "experiment_opt_in" in config:
+        _require_bool(config["experiment_opt_in"], "renderer.experiment_opt_in")
     _require_string(config.get("adapter"), "renderer.adapter")
     plugin = _require_dict(config.get("plugin"), "renderer.plugin")
     _require_string(plugin.get("name"), "renderer.plugin.name")
@@ -206,6 +208,34 @@ def _validate_renderer(config, expected_id, path):
             _require_string(attrs.get(attr_name), "%s.attributes.%s" % (light_label, attr_name))
         _validate_intensity_model(light_cfg.get("intensity_model"), "%s.intensity_model" % light_label)
         _validate_configure(light_cfg.get("configure", {}), "%s.configure" % light_label)
+        if "size_mapping" in light_cfg:
+            size_mapping = _require_dict(
+                light_cfg["size_mapping"], "%s.size_mapping" % light_label)
+            multiplier = _require_dict(
+                size_mapping.get("scale_multiplier"),
+                "%s.size_mapping.scale_multiplier" % light_label)
+            axis_values = {}
+            for axis in ("x", "y", "z"):
+                axis_values[axis] = _require_number(
+                    multiplier.get(axis),
+                    "%s.size_mapping.scale_multiplier.%s" % (light_label, axis),
+                    positive=True)
+            factor = size_mapping.get("reference_area_to_physical_area_factor")
+            if factor is not None:
+                factor = _require_number(
+                    factor,
+                    "%s.size_mapping.reference_area_to_physical_area_factor" % light_label,
+                    positive=True)
+                if abs(factor - axis_values["x"] * axis_values["y"]) > 1e-9 * factor:
+                    raise ValueError(
+                        "%s.size_mapping.reference_area_to_physical_area_factor must "
+                        "equal scale_multiplier.x * scale_multiplier.y" % light_label)
+            for key in ("reference_convention", "target_convention",
+                        "reference_area_definition", "physical_area_definition",
+                        "basis", "status"):
+                if key in size_mapping:
+                    _require_string(size_mapping[key],
+                                    "%s.size_mapping.%s" % (light_label, key))
         if kind == "dome":
             _require_number(light_cfg.get("yaw_baseline_degrees", 0.0), "%s.yaw_baseline_degrees" % light_label)
     modes = _require_dict(config.get("modes"), "renderer.modes")
@@ -223,6 +253,9 @@ def _validate_renderer(config, expected_id, path):
         _validate_area_behavior(mode.get("area_behavior", {}), "%s.area_behavior" % label, conversion_capable)
         if "calibration_key" in mode:
             _require_string(mode["calibration_key"], "%s.calibration_key" % label)
+        for key in ("area_basis", "calibration_status"):
+            if key in mode:
+                _require_string(mode[key], "%s.%s" % (label, key))
     calibration = config.get("calibration")
     if calibration is not None:
         _require_dict(calibration, "renderer.calibration")
@@ -235,6 +268,11 @@ def _validate_renderer(config, expected_id, path):
         _require_dict(material.get("params", {}), "renderer.receiver_material.params")
     if "renderer_settings" in config:
         _require_dict(config["renderer_settings"], "renderer.renderer_settings")
+    if "maya_versions" in plugin:
+        versions = plugin["maya_versions"]
+        if (not isinstance(versions, list) or not versions
+                or any(not isinstance(item, str) or not item.strip() for item in versions)):
+            raise ValueError("renderer.plugin.maya_versions must be a non-empty list of strings")
     if "build_cli" in config:
         build_cli = _require_dict(config["build_cli"], "renderer.build_cli")
         options = _require_dict(build_cli.get("options", {}), "renderer.build_cli.options")
@@ -246,7 +284,7 @@ def _validate_renderer(config, expected_id, path):
     return config
 
 
-def _mapping_v2_factor(doc, key):
+def _mapping_v2_entry(doc, key):
     if not isinstance(doc, dict):
         raise ValueError("mapping_v2 calibration data must be an object")
     constants = doc.get("constants")
@@ -254,13 +292,13 @@ def _mapping_v2_factor(doc, key):
         raise ValueError("mapping_v2 calibration data missing constants")
     if key in ("arnold_normalized", "arnold"):
         g_arnold = _require_number(constants.get("g_arnold"), "constants.g_arnold", positive=True)
-        return 1.0
+        return {"arnold_per_effective": 1.0, "g_arnold": g_arnold}
     if key == "redshift_default":
-        return _require_number(
-            constants.get("arnold_per_redshift"), "constants.arnold_per_redshift", positive=True)
+        return {"arnold_per_effective": _require_number(
+            constants.get("arnold_per_redshift"), "constants.arnold_per_redshift", positive=True)}
     if key == "vray_default":
-        return _require_number(
-            constants.get("arnold_per_vray"), "constants.arnold_per_vray", positive=True)
+        return {"arnold_per_effective": _require_number(
+            constants.get("arnold_per_vray"), "constants.arnold_per_vray", positive=True)}
     if key == "redshift_normalize_true":
         section = (doc.get("variants") or {}).get("redshift_normalize_true")
         if not isinstance(section, dict):
@@ -268,13 +306,33 @@ def _mapping_v2_factor(doc, key):
         variant = section.get("constants", section)
         if not isinstance(variant, dict) or "arnold_per_redshift_normalized" not in variant:
             raise ValueError("mapping_v2 calibration data missing arnold_per_redshift_normalized")
-        return _require_number(
+        return {"arnold_per_effective": _require_number(
             variant["arnold_per_redshift_normalized"],
-            "variants.redshift_normalize_true.arnold_per_redshift_normalized", positive=True)
+            "variants.redshift_normalize_true.arnold_per_redshift_normalized", positive=True)}
+    if key in ("renderman_default", "renderman_normalized"):
+        section = (doc.get("renderers") or {}).get("renderman")
+        if not isinstance(section, dict):
+            raise ValueError("mapping_v2 calibration data missing renderers.renderman")
+        mode = key.split("_", 1)[1]
+        scales = section.get("scales")
+        if not isinstance(scales, dict) or not isinstance(scales.get(mode), dict):
+            raise ValueError("mapping_v2 renderers.renderman missing scales.%s" % mode)
+        entry = dict(scales[mode])
+        _require_number(entry.get("arnold_per_effective"),
+                        "renderers.renderman.scales.%s.arnold_per_effective" % mode,
+                        positive=True)
+        if entry.get("area_power") not in (0, 1):
+            raise ValueError("renderers.renderman.scales.%s.area_power must be 0 or 1" % mode)
+        return entry
     raise ValueError("unknown mapping_v2 calibration key %r" % key)
 
 
-def _scales_v1_factor(doc, key):
+def _mapping_v2_factor(doc, key):
+    entry = _mapping_v2_entry(doc, key)
+    return float(entry["arnold_per_effective"])
+
+
+def _scales_v1_entry(doc, key):
     if not isinstance(doc, dict) or not isinstance(doc.get("scales"), dict):
         raise ValueError("scales_v1 calibration data must contain a scales object")
     if key not in doc["scales"]:
@@ -285,8 +343,14 @@ def _scales_v1_factor(doc, key):
             raise ValueError("scales_v1 entry %r missing arnold_per_effective" % key)
         value = entry["arnold_per_effective"]
     else:
-        value = entry
-    return _require_number(value, "scales.%s.arnold_per_effective" % key, positive=True)
+        entry = {"arnold_per_effective": entry}
+        value = entry["arnold_per_effective"]
+    _require_number(value, "scales.%s.arnold_per_effective" % key, positive=True)
+    return entry
+
+
+def _scales_v1_factor(doc, key):
+    return float(_scales_v1_entry(doc, key)["arnold_per_effective"])
 
 
 class Registry:
@@ -404,6 +468,19 @@ class Registry:
     def plugin_name(self, renderer):
         return self._renderer(renderer)["plugin"]["name"]
 
+    def maya_versions(self, renderer):
+        plugin = self._renderer(renderer).get("plugin", {})
+        versions = plugin.get("maya_versions")
+        if versions is None:
+            return None
+        return tuple(str(item) for item in versions)
+
+    def supports_maya_version(self, renderer, version):
+        versions = self.maya_versions(renderer)
+        if versions is None:
+            return True
+        return str(version) in versions
+
     def render_command(self, renderer):
         plugin = self._renderer(renderer).get("plugin", {})
         return plugin.get("render_command", renderer)
@@ -411,6 +488,10 @@ class Registry:
     def render_one_frame_per_process(self, renderer):
         plugin = self._renderer(renderer).get("plugin", {})
         return bool(plugin.get("render_one_frame_per_process", False))
+
+    def experiment_opt_in(self, renderer):
+        """True when experiments must be requested explicitly for this renderer."""
+        return bool(self._renderer(renderer).get("experiment_opt_in", False))
 
     def default_mode(self, renderer):
         return self._renderer(renderer)["default_mode"]
@@ -435,6 +516,13 @@ class Registry:
 
     def area_behavior(self, renderer, mode=None):
         return copy.deepcopy(self.mode_config(renderer, mode).get("area_behavior", {}))
+
+    def area_size_mapping(self, renderer):
+        """Return the area light reference-to-target physical size mapping, if any."""
+        cfg = self._renderer(renderer)
+        light_cfg = cfg.get("lights", {}).get("area", {})
+        mapping = light_cfg.get("size_mapping")
+        return copy.deepcopy(mapping) if isinstance(mapping, dict) else None
 
     def light_config(self, renderer, kind):
         cfg = self._renderer(renderer)
@@ -561,6 +649,11 @@ class Registry:
             "factor": None,
             "area_power": None,
             "area_behavior": copy.deepcopy(mode_cfg.get("area_behavior", {})),
+            "area_basis": mode_cfg.get("area_basis"),
+            "measurement_status": mode_cfg.get("calibration_status", "unknown"),
+            "directly_validated": None,
+            "legacy_factor": None,
+            "size_mapping": self.area_size_mapping(renderer),
             "reason": None,
         }
         if not self.supports(renderer, "conversion", "area"):
@@ -579,15 +672,24 @@ class Registry:
         if power not in (0, 1):
             status["reason"] = "area behavior power is not calibrated for mode %r" % resolved_mode
             return status
+        entry = {}
         try:
             doc = self._load_calibration_doc(cfg, calibration)
             fmt = calibration["format"]
             if fmt == "mapping_v2":
-                factor = _mapping_v2_factor(doc, key)
+                entry = _mapping_v2_entry(doc, key)
+                factor = float(entry["arnold_per_effective"])
             else:
+                entry = _scales_v1_entry(doc, key)
                 factor = _scales_v1_factor(doc, key)
         except Exception as exc:
             status["reason"] = str(exc)
+            return status
+        if (fmt == "mapping_v2" and key.startswith("renderman_")
+                and entry.get("area_power") != int(power)):
+            status["reason"] = (
+                "mapping_v2 area_power %r does not match configured mode area_power %r"
+                % (entry.get("area_power"), power))
             return status
         status.update({
             "calibrated": True,
@@ -598,6 +700,20 @@ class Registry:
             "calibration_key": key,
             "reason": None,
         })
+        if isinstance(entry, dict):
+            if entry.get("area_basis") is not None:
+                status["area_basis"] = entry["area_basis"]
+            if entry.get("measurement_status") is not None:
+                status["measurement_status"] = entry["measurement_status"]
+            if entry.get("directly_validated") is not None:
+                status["directly_validated"] = bool(entry["directly_validated"])
+            if entry.get("validation_status") is not None:
+                status["validation_status"] = entry["validation_status"]
+            for key_name in ("legacy_factor", "legacy_arnold_per_effective",
+                             "reference_area_to_physical_area_factor",
+                             "base_normalized_constant"):
+                if key_name in entry:
+                    status[key_name] = entry[key_name]
         return status
 
     def is_calibrated(self, name, mode=None):
@@ -693,6 +809,10 @@ def area_behavior(renderer, mode=None, config=None):
     return get_registry(config).area_behavior(renderer, mode)
 
 
+def area_size_mapping(renderer, config=None):
+    return get_registry(config).area_size_mapping(renderer)
+
+
 def experiment_config(renderer, kind, config=None):
     return get_registry(config).experiment_config(renderer, kind)
 
@@ -729,6 +849,14 @@ def plugin_name(renderer, config=None):
     return get_registry(config).plugin_name(renderer)
 
 
+def maya_versions(renderer, config=None):
+    return get_registry(config).maya_versions(renderer)
+
+
+def supports_maya_version(renderer, version, config=None):
+    return get_registry(config).supports_maya_version(renderer, version)
+
+
 def adapter(renderer, config=None):
     return get_registry(config).adapter(renderer)
 
@@ -739,6 +867,10 @@ def render_command(renderer, config=None):
 
 def render_one_frame_per_process(renderer, config=None):
     return get_registry(config).render_one_frame_per_process(renderer)
+
+
+def experiment_opt_in(renderer, config=None):
+    return get_registry(config).experiment_opt_in(renderer)
 
 
 def scene_profile(name, config=None):

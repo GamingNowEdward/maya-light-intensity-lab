@@ -2112,5 +2112,216 @@
         "real_size_max_abs_relative_error_pct": 0.15736768714471605
       }
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_area_modes_v1",
+      "renderer": "renderman",
+      "description": "RenderMan PxrRectLight modes: fresh default areaNormalize=False (p=1) and normalized areaNormalize=True (p=0), with size-aligned mapping.",
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "reference_area_cm2": 1.0,
+      "reference_area_to_physical_area_factor": 4.0,
+      "modes": {
+        "default": {
+          "renderer": "renderman",
+          "areaNormalize": false,
+          "area_behavior": {
+            "type": "scaled",
+            "area_power": 1,
+            "area_sensitive": true
+          },
+          "area_basis": "reference_area_cm2",
+          "physical_area_factor": 4.0,
+          "arnold_per_effective": 4.0002869147411975,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "previous_status": "derived_unverified",
+          "note": "Size-aligned default areaNormalize=False conversion measured across 8 real_cm areas and 8 geometry-sweep conditions; reference area maps to physical area x4 once, xy scale x2, z unchanged."
+        },
+        "normalized": {
+          "renderer": "renderman",
+          "areaNormalize": true,
+          "area_behavior": {
+            "type": "normalized",
+            "area_power": 0,
+            "area_sensitive": false
+          },
+          "area_basis": "none",
+          "physical_area_factor": 4.0,
+          "arnold_per_effective": 1.0000717286852994,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "note": "Area-normalized size-aligned conversion measured directly in controlled source-exposure and formal constant-exposure real_cm, real-scene A-D and geometry-sweep renders."
+        }
+      },
+      "legacy_factor_comparison": {
+        "legacy_same_scale_k": 1.0358568736784475,
+        "normalized_size_aligned": 1.0000717286852994,
+        "default_derived_reference_area": 4.0002869147411975
+      },
+      "real_size_summary": {
+        "shape_count": 8,
+        "reference_area_range_cm2": [
+          6.25,
+          400.0
+        ],
+        "physical_area_range_cm2": [
+          25.0,
+          1600.0
+        ],
+        "aspect_ratios": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "before_legacy_same_scale": {
+          "max_abs_relative_error_pct_default": 24.986343968024947,
+          "max_abs_relative_error_pct_normalized": 24.98633629129612,
+          "relative_error_pct_by_shape_normalized": {
+            "sq2p5": -2.974455182489555,
+            "sq5": -1.48529073661684,
+            "sq10": 4.291451008138658,
+            "sq20": 24.98633629129612,
+            "rect10x2p5": 0.6741710335819828,
+            "rect2p5x10": 0.6156755469105324,
+            "rect20x5": 11.585758426705151,
+            "rect5x20": 11.441258799521648
+          }
+        },
+        "after_controlled_scale2x_source_exposure": {
+          "max_abs_relative_error_pct": 0.02606215970407666,
+          "mean_abs_relative_error_pct": 0.01987200621970109,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.014308699021936544,
+            "sq5": -0.015532628062087106,
+            "sq10": -0.021511415305819348,
+            "sq20": -0.02606215970407666,
+            "rect10x2p5": -0.014441105076479221,
+            "rect2p5x10": -0.02040468727924072,
+            "rect20x5": -0.022322717086009636,
+            "rect5x20": -0.024392638221959473
+          },
+          "spatial_pearson_range": [
+            0.9996883967946771,
+            0.9999112731689848
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002804947599547091,
+            0.001220517410269148
+          ],
+          "numeric_model_residual_pct_range": [
+            -0.03329532644484878,
+            -0.021484460367637848
+          ]
+        },
+        "after_formal_constant_prediction": {
+          "max_abs_relative_error_pct": 0.0332326445001252,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.021480026817788378,
+            "sq5": -0.022703868073425948,
+            "sq10": -0.028682226497367402,
+            "sq20": -0.0332326445001252,
+            "rect10x2p5": -0.021612423375705347,
+            "rect2p5x10": -0.02757557784922593,
+            "rect20x5": -0.029493470088104434,
+            "rect5x20": -0.03156324276200051
+          },
+          "normalized_constant": 1.0000717286852994
+        },
+        "after_formal_normalized_measured": {
+          "max_abs_relative_error_pct": 0.033236051494445196,
+          "mean_abs_relative_error_pct": 0.027046315182950587,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.02148338474793343,
+            "sq5": -0.022707307316593983,
+            "sq10": -0.02868572788988777,
+            "sq20": -0.033236051494445196,
+            "rect10x2p5": -0.021615710748523753,
+            "rect2p5x10": -0.02757893189435645,
+            "rect20x5": -0.029496709541487753,
+            "rect5x20": -0.031566697830376356
+          },
+          "spatial_pearson_range": [
+            0.9996883968616893,
+            0.9999112732140562
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002734337393254139,
+            0.0012238090165463135
+          ]
+        },
+        "after_default_size_aligned_measured": {
+          "max_abs_relative_error_pct": 0.033236051494445196,
+          "mean_abs_relative_error_pct": 0.027046315182950587,
+          "relative_error_pct_by_shape": {
+            "sq2p5": -0.02148338474793343,
+            "sq5": -0.022707307316593983,
+            "sq10": -0.02868572788988777,
+            "sq20": -0.033236051494445196,
+            "rect10x2p5": -0.021615710748523753,
+            "rect2p5x10": -0.02757893189435645,
+            "rect20x5": -0.029496709541487753,
+            "rect5x20": -0.031566697830376356
+          },
+          "spatial_pearson_range": [
+            0.9996883968616893,
+            0.9999112732140562
+          ],
+          "spatial_scaled_mean_abs_ratio_range": [
+            0.0002734337393254139,
+            0.0012238090165463135
+          ]
+        },
+        "factorization": {
+          "exposure_factor_range": [
+            1.0358569486618217,
+            1.0358569498091579
+          ],
+          "size_factor_range": [
+            0.7721905399344838,
+            0.9948371156135738
+          ],
+          "max_abs_multiplicative_residual": 1.7743374547407598e-09
+        },
+        "mode_status": {
+          "normalized_size_aligned": "measured_validated",
+          "default_size_aligned": "measured_validated"
+        },
+        "default_vs_normalized_measured_max_abs_relative_difference_pct": 0.0,
+        "default_vs_normalized_measured_relative_difference_pct_by_shape": {
+          "sq2p5": 0.0,
+          "sq5": 0.0,
+          "sq10": 0.0,
+          "sq20": 0.0,
+          "rect10x2p5": 0.0,
+          "rect2p5x10": 0.0,
+          "rect20x5": 0.0,
+          "rect5x20": 0.0
+        }
+      },
+      "internal_areaNormalize_consistency": {
+        "description": "default per-effective divided by normalized per-effective equals emitting area",
+        "max_abs_relative_error_pct": 6.209061731432541e-06
+      },
+      "supplementary_validation": {
+        "default_size_aligned_measured": true,
+        "normalized_formal_exposure_measured": true,
+        "default_max_abs_relative_error_pct": 0.033236051494445196,
+        "normalized_formal_max_abs_relative_error_pct": 0.033236051494445196
+      }
+    }
   }
 }

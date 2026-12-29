@@ -31,6 +31,9 @@ from light_lab.analysis import (  # noqa: E402
     calibration_report, fit_free_law, fit_through_origin, native_effective,
 )
 from light_lab.cases import calibration_cases, calibration_redshift_normalized_cases  # noqa: E402
+from light_lab.curated_store import (  # noqa: E402
+    merge_case_list, read_json_or_none,
+)
 
 RENDERERS = ("arnold", "redshift", "vray")
 
@@ -421,7 +424,13 @@ def main(argv=None):
         "relative_closure_error": abs(constants["arnold_per_redshift"] * constants["redshift_per_vray"] -
                                       constants["arnold_per_vray"]) / constants["arnold_per_vray"],
     }
-    write_json(os.path.join(out_dir, "calibration_fit.json"), cal_summary)
+    cal_fit_path = os.path.join(out_dir, "calibration_fit.json")
+    existing_cal_fit = read_json_or_none(cal_fit_path)
+    if isinstance(existing_cal_fit, dict):
+        preserved = (existing_cal_fit.get("per_renderer") or {}).get("renderman")
+        if preserved is not None:
+            cal_summary["per_renderer"]["renderman"] = preserved
+    write_json(cal_fit_path, cal_summary)
 
     # 2. secondary normalized Redshift calibration
     variant_section = None
@@ -515,7 +524,11 @@ def main(argv=None):
             } for r in RENDERERS
         },
     }
-    write_json(os.path.join(out_dir, "mapping.json"), mapping)
+    mapping_path = os.path.join(out_dir, "mapping.json")
+    existing_mapping = read_json_or_none(mapping_path)
+    if isinstance(existing_mapping, dict) and "renderers" in existing_mapping:
+        mapping["renderers"] = existing_mapping["renderers"]
+    write_json(mapping_path, mapping)
 
     # 4. size probe (primary)
     size_probe = size_probe_summary(cal["measurements"]["measurements"], gs)
@@ -525,8 +538,10 @@ def main(argv=None):
         "renderers": size_probe,
     })
 
-    # 5. cases (curated copies)
-    write_json(os.path.join(out_dir, "calibration_cases.json"), calibration_cases())
+    # 5. cases (curated copies); preserve renderer namespaces not managed here
+    merge_case_list(
+        os.path.join(out_dir, "calibration_cases.json"),
+        calibration_cases(), managed_renderers=RENDERERS)
     write_json(os.path.join(out_dir, "redshift_normalized_cases.json"),
                calibration_redshift_normalized_cases())
 
@@ -545,10 +560,14 @@ def main(argv=None):
         write_csv(os.path.join(out_dir, "measurements_redshift_normalized.csv"),
                   rs_rows, MEASUREMENT_FIELDS)
 
-    # 7. validation summary
+    # 7. validation summary; preserve other-renderer namespaces
     if val:
         val_summary, val_rows = build_validation(val, constants, gs["arnold"])
-        write_json(os.path.join(out_dir, "validation.json"), val_summary)
+        val_path = os.path.join(out_dir, "validation.json")
+        existing_validation = read_json_or_none(val_path)
+        if isinstance(existing_validation, dict) and "renderers" in existing_validation:
+            val_summary["renderers"] = existing_validation["renderers"]
+        write_json(val_path, val_summary)
         fields = [
             "case_id", "renderer", "group", "split_mode", "intensity", "exposure", "light_scale",
             "native_effective", "target_arnold_equivalent", "measured_mean_luma",
@@ -556,11 +575,15 @@ def main(argv=None):
         ]
         write_csv(os.path.join(out_dir, "validation.csv"), val_rows, fields)
 
-    # 8. native defaults + provenance
+    # 8. native defaults + provenance (preserve other-renderer namespaces)
     write_json(os.path.join(out_dir, "native_defaults.json"),
                build_native_defaults(cal, val, rsnorm))
-    write_json(os.path.join(out_dir, "provenance.json"),
-               build_provenance(cal, val, rsnorm, realsize, lookdev_manifest))
+    provenance = build_provenance(cal, val, rsnorm, realsize, lookdev_manifest)
+    provenance_path = os.path.join(out_dir, "provenance.json")
+    existing_provenance = read_json_or_none(provenance_path)
+    if isinstance(existing_provenance, dict) and "renderers" in existing_provenance:
+        provenance["renderers"] = existing_provenance["renderers"]
+    write_json(provenance_path, provenance)
 
     print("CURATED_OK out=%s constants=%s" % (out_dir, json.dumps(constants, ensure_ascii=True)))
     if variant_section:

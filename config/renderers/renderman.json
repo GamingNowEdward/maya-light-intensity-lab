@@ -1,0 +1,230 @@
+{
+  "schema": "maya_light_lab_renderer_v1",
+  "id": "renderman",
+  "display_name": "RenderMan",
+  "adapter": "light_lab.adapters.renderman",
+  "experiment_opt_in": true,
+  "plugin": {
+    "name": "RenderMan_for_Maya.py",
+    "render_command": "renderman",
+    "render_one_frame_per_process": true,
+    "exact_image_file": true,
+    "renderer_description_env": "MAYA_RENDER_DESC_PATH",
+    "maya_versions": ["2027"]
+  },
+  "capabilities": {
+    "lights": ["area", "dome"],
+    "experiment": ["area", "dome"],
+    "analysis": ["area", "dome"],
+    "conversion": ["area"]
+  },
+  "build_cli": {
+    "options": {
+      "area_normalize": {"flag": "renderman_area_normalize", "type": "bool"}
+    }
+  },
+  "calibration": {
+    "format": "mapping_v2",
+    "file": "data/mapping.json"
+  },
+  "default_mode": "default",
+  "modes": {
+    "default": {
+      "label": "areaNormalize=False (fresh-node default; size-aligned conversion measured and validated)",
+      "options": {"area_normalize": false},
+      "area_behavior": {"type": "scaled", "area_power": 1, "area_sensitive": true},
+      "area_basis": "reference_area_cm2",
+      "calibration_status": "measured_validated",
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "renderman_default"
+    },
+    "normalized": {
+      "label": "areaNormalize=True (size-aligned normalized conversion measured and validated)",
+      "options": {"area_normalize": true},
+      "area_behavior": {"type": "normalized", "area_power": 0, "area_sensitive": false},
+      "area_basis": "none",
+      "calibration_status": "measured_validated",
+      "capabilities": {"experiment": true, "conversion": true},
+      "calibration_key": "renderman_normalized"
+    }
+  },
+  "lights": {
+    "area": {
+      "node_type": "PxrRectLight",
+      "creation": "shading_node",
+      "shading_node_name": "areaLightShape",
+      "transform_name": "areaLight",
+      "attributes": {
+        "intensity": "intensity",
+        "exposure": "exposure",
+        "normalize": "areaNormalize",
+        "color": "lightColor"
+      },
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {"x": 2.0, "y": 2.0, "z": 1.0},
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "intensity",
+        "exposure_attr": "exposure",
+        "exposure_base": 2.0,
+        "supports_split": true
+      },
+      "configure": {
+        "static": {
+          "diffuse": 1.0,
+          "specular": 1.0,
+          "enableShadows": true,
+          "lightColor": [1.0, 1.0, 1.0]
+        },
+        "option_attrs": {
+          "area_normalize": ["areaNormalize"]
+        },
+        "required_static": {
+          "intensity": 1.0,
+          "exposure": 0.0,
+          "lightColor": [1.0, 1.0, 1.0]
+        },
+        "required_option_attrs": ["areaNormalize"],
+        "readback_attrs": ["intensity", "exposure", "areaNormalize", "lightColor", "diffuse", "specular", "enableShadows"]
+      },
+      "fresh_readback_attrs": ["intensity", "exposure", "areaNormalize", "lightColor", "diffuse", "specular", "enableShadows", "fixedSampleCount"],
+      "enum_attrs": [],
+      "alias_attrs": [],
+      "keyframe_readback_scale": true
+    },
+    "dome": {
+      "node_type": "PxrDomeLight",
+      "creation": "shading_node",
+      "shading_node_name": "domeLight",
+      "transform_name": "domeLight",
+      "attributes": {
+        "color": "lightColor",
+        "intensity": "intensity",
+        "exposure": "exposure",
+        "texture": "lightColorMap"
+      },
+      "color_channels": ["lightColorR", "lightColorG", "lightColorB"],
+      "intensity_model": {
+        "type": "intensity_exposure",
+        "intensity_attr": "intensity",
+        "exposure_attr": "exposure",
+        "exposure_base": 2.0,
+        "supports_split": false
+      },
+      "configure": {
+        "static": {
+          "diffuse": 1.0,
+          "specular": 1.0,
+          "enableShadows": true,
+          "lightColor": [1.0, 1.0, 1.0]
+        },
+        "required_static": {
+          "lightColor": [1.0, 1.0, 1.0]
+        },
+        "readback_attrs": []
+      },
+      "yaw_baseline_degrees": -90.0,
+      "readback_attrs": ["intensity", "exposure", "lightColor", "diffuse", "specular"],
+      "orientation_readback_attrs": ["intensity", "exposure"],
+      "connection_attrs": ["lightColor", "lightColorMap"],
+      "texture_readback_attrs": ["lightColorMap", "colorMapGamma", "colorMapSaturation"]
+    }
+  },
+  "receiver_material": {
+    "creation": "shading_node",
+    "node_type": "PxrDiffuse",
+    "out_attr": "outColor",
+    "params": {
+      "diffuseColor": ["albedo", "albedo", "albedo"]
+    },
+    "optional_params": {
+      "transmissionColor": [0.0, 0.0, 0.0]
+    }
+  },
+  "renderer_settings": {
+    "kind": "renderman",
+    "render_variant": "ris",
+    "globals_settings": {
+      "renderVariant": "ris",
+      "hider_minSamples": 64,
+      "hider_maxSamples": 64,
+      "ri_pixelVariance": 0.0,
+      "ri_maxDiffuseDepth": 0,
+      "ri_maxSpecularDepth": 0,
+      "enableQN": false
+    },
+    "integrator_node_type": "PxrPathTracer",
+    "integrator_settings": {
+      "maxIndirectBounces": 0,
+      "numLightSamples": 2
+    },
+    "display_driver_settings": {
+      "asrgba": true,
+      "storage": "scanline",
+      "exrpixeltype": "float",
+      "compression": "zips"
+    },
+    "thread_limit": 20,
+    "thread_count_log_regex": "Rendering with [^\\r\\n]*?(\\d+)\\s+render threads",
+    "image_format": 40,
+    "imf_plugin_key": "exr",
+    "imfkey": "exr"
+  },
+  "experiment": {
+    "area": {
+      "pilot": {
+        "id_pattern": "pilot_renderman_e{exposure:02.0f}",
+        "points": [
+          {"intensity": 1.0, "exposure": 6.0},
+          {"intensity": 1.0, "exposure": 8.0},
+          {"intensity": 1.0, "exposure": 10.0}
+        ]
+      },
+      "calibration": {
+        "id_pattern": "cal_{renderer}_i{intensity:03.0f}_e{exposure:+03.0f}",
+        "points": [
+          {"intensity": 32.0, "exposure": -2.0},
+          {"intensity": 32.0, "exposure": 0.0},
+          {"intensity": 32.0, "exposure": 2.0},
+          {"intensity": 128.0, "exposure": -2.0},
+          {"intensity": 128.0, "exposure": 0.0},
+          {"intensity": 128.0, "exposure": 2.0},
+          {"intensity": 512.0, "exposure": -2.0},
+          {"intensity": 512.0, "exposure": 0.0},
+          {"intensity": 512.0, "exposure": 2.0}
+        ]
+      },
+      "size_probes": {
+        "id_pattern": "size_{renderer}_s{light_scale:.2f}",
+        "points": [
+          {"intensity": 128.0, "exposure": 0.0, "light_scale": 0.5},
+          {"intensity": 128.0, "exposure": 0.0, "light_scale": 2.0}
+        ]
+      },
+      "real_size": {
+        "params": {"intensity": 1.0, "exposure": 0.0}
+      }
+    },
+    "dome": {
+      "id_pattern": "ill_{material}_{renderer}_{label}_i{intensity:g}_e{exposure:g}",
+      "orientation_id_pattern": "ori_{renderer}_yaw{yaw:g}",
+      "modes": [
+        {"normalize": null, "label": "default"}
+      ],
+      "points": [
+        {"intensity": 1.0, "exposure": -1.0},
+        {"intensity": 1.0, "exposure": 1.0},
+        {"intensity": 0.5, "exposure": 0.0},
+        {"intensity": 2.0, "exposure": 0.0}
+      ]
+    }
+  }
+}

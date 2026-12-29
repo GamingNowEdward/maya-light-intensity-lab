@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from light_lab.curated_store import read_json_or_none  # noqa: E402
 
 from light_lab import analysis  # noqa: E402
 from light_lab.model import load_mapping  # noqa: E402
@@ -250,7 +251,11 @@ def main(argv=None):
                 "exr_relpath": shape["mode"]["exr_relpath"],
                 "exr_sha256": shape["mode"]["exr_sha256"],
             })
-    write_json(os.path.join(args.out_dir, "area_modes.json"), output)
+    out_path = os.path.join(args.out_dir, "area_modes.json")
+    existing_out = read_json_or_none(out_path)
+    if isinstance(existing_out, dict) and "renderers" in existing_out:
+        output["renderers"] = existing_out["renderers"]
+    write_json(out_path, output)
     csv_path = os.path.join(args.out_dir, "area_modes_real_size.csv")
     os.makedirs(os.path.dirname(os.path.abspath(csv_path)), exist_ok=True)
     fields = list(all_shapes_rows[0].keys()) if all_shapes_rows else []

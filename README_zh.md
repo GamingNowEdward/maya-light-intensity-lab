@@ -2,11 +2,12 @@
 
 [English](README.md)
 
-独立实测研究仓，测量 **Maya 矩形面光在 Arnold、Redshift 与 V-Ray 之间的亮度关系**：
+独立实测研究仓，测量 **Maya 矩形面光在 Arnold、Redshift 与 V-Ray 之间的亮度关系**，并提供以渲染器命名空间并入公共数据文件的 **RenderMan 28.0 / Maya 2027** 标定与验证数据：
 
 - Arnold `aiAreaLight`：`intensity` × `2^exposure`（默认 `normalize=True`）
 - Redshift `RedshiftPhysicalLight`：`intensity` × `2^exposure`（**新建节点默认 `normalize=False`** 为主基准；显式 `normalize=True` 为单独变体）
 - V-Ray `VRayLightRectShape`：`intensityMult`（界面显示 “Intensity”；没有 exposure；默认 `units=0`）
+- RenderMan `PxrRectLight`（仅 Maya 2027，显式 opt-in）：`intensity` × `2^exposure`；尺寸对齐归一化 `areaNormalize=True`（`p=0`）使用 `C_R/C_A = 1.0000717286853` 与 xy scale ×2；新建默认 `areaNormalize=False`（`p=1`）每 1 cm² 参考面积使用 `4.0002869147412`；两模式现均实测/验证（default 保留 `previous_status=derived_unverified`，历史同尺度 `k = 1.0358568736784475` 仅保留对照）
 
 1×1 参考灯下的主测量映射（`data/mapping.json`）：
 
@@ -35,7 +36,9 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [数据说明 — English (docs/DATA.md)](docs/DATA.md) / [中文 (docs/DATA_zh.md)](docs/DATA_zh.md)：`data/` 文件与字段、原始数据与 curated 数据、重新生成方式
 - [实景验证 — English (docs/real-scene-validation/README.md)](docs/real-scene-validation/README.md) / [中文 (docs/real-scene-validation/README_zh.md)](docs/real-scene-validation/README_zh.md)：在 `light_conversion_reference.ma` 只读副本上的后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据见 [data/real_scene_validation.json](data/real_scene_validation.json)
 - [Dome、面光模式与几何标定 — English (docs/dome-area-calibration/README.md)](docs/dome-area-calibration/README.md) / [中文 (docs/dome-area-calibration/README_zh.md)](docs/dome-area-calibration/README_zh.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据见 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
+- [新渲染器接入与验收指南（中英）](docs/RENDERER_ACCEPTANCE_zh.md) / [English](docs/RENDERER_ACCEPTANCE.md)：强制接入/验收流程——授权与渲染预算、版本/隔离/20 线程启动前与运行中核验、基线冻结、默认值/物理尺寸/面积语义、适配器/注册/CLI/旧命令兼容、独立标定与留出验证、正式参数端到端实渲、能力矩阵、共享数据/再生成、实测与推导状态、误差标准、异常复测、独立验收清单/证据模板、阻塞升级与不适用范围
 - [渲染器配置与接入说明 — English (docs/RENDERERS.md)](docs/RENDERERS.md) / [中文 (docs/RENDERERS_zh.md)](docs/RENDERERS_zh.md)：`config/renderers.json` 与各渲染器配置、`light_lab/registry.py` 查询、轻量 Maya 适配器、通用 Area/Dome 实验生成/场景构建/渲染调度/基础分析/面积换算、未校准仅实验渲染器与虚拟渲染器扩展路径
+- [RenderMan 28.0 / Maya 2027 支持 — English (docs/renderman/README.md)](docs/renderman/README.md) / [中文 (docs/renderman/README_zh.md)](docs/renderman/README_zh.md)：环境/许可/线性 EXR、20 线程 CPU 保护、PxrRectLight 强度/曝光/areaNormalize 标定与验证、真实尺寸与几何边界、Dome 常量/HDRI/方向检查、尺寸约定修正（Arnold 物理边长 2× vs PxrRectLight 1×；参考面积 vs 物理面积；防止重复补偿）、真实尺寸与实景 A–D 修正前后实测对照、保留历史字段的 `data/` 嵌套命名空间、复现命令与验证范围
 
 ## 核心结果
 
@@ -46,6 +49,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - **灯尺寸行为（0.5×/1×/2× 探针）**：Redshift 默认与 V-Ray `units=0` 行为几乎一致（相对单位尺寸预测：0.5× → `0.259×`，2× → `3.518×`）；Arnold `normalize=True` 与 Redshift `normalize=True` 保持在单位尺寸附近（`1.036×` / `0.880×`，近场几何重分布）。离线模型/CLI 已通过 `--area-cm2` 支持矩形灯面积感知换算；超出已测范围、非矩形形状和极端距离尚未验证。
 - **Redshift 边界**：输出在约 `21.1` 亮度以上会饱和，因此标定点都控制在饱和区以下；Redshift 采用每帧独立 `Render.exe` 进程渲染，避免多帧 OptiX RT reset 导致的灯光状态异常。
 - **Dome、面光模式与几何标定（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [Dome、面光模式与几何标定](docs/dome-area-calibration/README_zh.md)。
+- **RenderMan 28.0 / Maya 2027（2026-12-24，合并命名空间 + 补测闭环）**：所有运行强制 20 CPU 线程（启动前回读 + 每帧日志 `20 render threads` 核实），仅在 Maya 2027 下使用 32 位浮点线性 EXR。相同 transform scale 下历史 Arnold `aiAreaLight` 物理边长为 `PxrRectLight` 的 2 倍；旧 `k=1.0358568736784475` 吸收了该几何差（`C_R/C_A=1.0000717286853`）。修正归一化换算使用 xy scale ×2、z 不变、`areaNormalize=True`、`exposure=source−log2(C_R/C_A)`。已有 40 次研究渲染离线重分析显示真实尺寸最大误差 `+24.9863%` -> 受控 `−0.0261%`、实景 A–D `+44.2503%` -> 受控 `0.0190%`；补测闭环新增 36 帧（未重复原 40 帧）：真实尺寸 formal 归一化与 default `areaNormalize=False` 多面积各自实测最大绝对 **`0.0332%`**（default 与 normalized 差 `0.0%`），修正几何扫描两模式最大绝对 **`0.00665%`/`0.00664%`**（16 帧），正式实景 A–D 最大绝对 **`0.0262%`**，空间 Pearson `0.99974–0.99995`，单一映射审计全真。两模式现均 `measured_validated`（default `previous_status=derived_unverified`）；几何核实 XY×2/Z=1、预检/20 线程/回读核查全真。Dome 常量相对 Arnold 差 ≤`0.0004%`、HDRI 差 `0.2702%`、基线 `-90°`。数据并入共享 `data/` 命名空间并保留历史字段；RenderMan 实验仍显式 opt-in（`--renderers renderman`）。详见 [RenderMan 支持](docs/renderman/README_zh.md)。
 
 ## 实景验证（`light_conversion_reference.ma` 副本的后续研究）
 
@@ -69,7 +73,12 @@ python -m light_lab constants
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold
 python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to arnold --area-cm2 25
 python -m light_lab convert --from vray --intensity 30 --to redshift
+python -m light_lab convert --from arnold --intensity 1 --exposure 0 --to renderman_normalized
+python -m light_lab convert --from arnold --intensity 1 --exposure 0 --to renderman --reference-area-cm2 25
+python -m light_lab convert --from redshift --intensity 1 --exposure 1 --to renderman --reference-area-cm2 25
 python scripts/run_experiment.py --phase calibration --out-dir <calibration-run-dir> --overwrite
+python scripts/run_experiment.py --phase calibration --renderers renderman --maya-version 2027 --out-dir <renderman-calibration-run-dir> --overwrite
+python scripts/run_renderman_real_scene.py --source-scene <path-to-light_conversion_reference.ma> --out-dir <renderman-real-scene-run-dir> --overwrite
 # 目标 Maya 2027（默认仍为 2024）；支持显式 --mayapy/--render-exe/--maya-env/--oiio 覆盖
 python scripts/run_experiment.py --phase pilot --renderers arnold --maya-version 2027 --out-dir <maya2027-run-dir> --overwrite
 python scripts/generate_validation_cases.py
@@ -82,7 +91,7 @@ python scripts/build_curated_data.py --calibration-run <calibration-run-dir> --v
 ```
 
 - `unittest` 离线运行，不需要 Maya、渲染器或网络。
-- `python -m light_lab convert` 是使用 `data/mapping.json` 中实测常数的离线参考计算器；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`；`--area-cm2` 默认 `1.0`（1×1 cm 参考灯），真实灯光应设为实际矩形灯面积（`width_cm × height_cm`）。渲染器/模式/属性/插件知识由 `light_lab/registry.py` 从 `config/renderers.json` 与各渲染器配置查询；实测常数仍保存在 `data/`。
+- `python -m light_lab convert` 是离线参考计算器，使用共享 `data/mapping.json` 中的实测常数（历史常数与 `renderers.renderman.scales`）；渲染器 token `redshift` 表示新建默认 `normalize=False`，`redshift_normalized` 表示显式 `normalize=True`，`renderman`/`renderman_normalized` 表示 RenderMan 实测/验证 default `areaNormalize=False`/归一化 `areaNormalize=True`。`--area-cm2`（或 `--reference-area-cm2`）是相对 1×1 cm 参考灯的参考/名义面积（默认 `1.0`）；`--physical-area-cm2` 提供带尺寸映射渲染器的实际发光面积（RenderMan 参考面积映射为物理面积 ×4）。两种形式互斥，不会重复乘 ×4。渲染器/模式/属性/插件知识由 `light_lab/registry.py` 从 `config/renderers.json` 与各渲染器配置查询；实测常数仍保存在 `data/`。RenderMan 实验必须显式 `--renderers renderman`；旧默认命令不会选择 opt-in 的 RenderMan。
 - 无头运行器默认 Maya 2024，支持 `--maya-version 2027` 以及显式 `--mayapy`、`--render-exe`、`--maya-env`、`--oiio` 覆盖。`light_lab/maya_tools.py` 按版本解析 Windows 工具且不做跨版本回退，覆盖运行目录前会探测 `mayapy` 的实际 Maya 版本，运行 manifest 记录请求/实际版本及解析出的工具路径。`python -m light_lab.extract` 与 `run_experiment.py --extract-only` 在未指定 `--maya-version` 时沿用已有运行 manifest 记录的版本（无版本记录的旧 manifest 默认 2024）；显式冲突版本会在写入提取输出前失败，而 `--oiio`（`--oiiotool` 别名）仍可覆盖工具路径。新建运行仍默认 Maya 2024。路径规则、覆盖优先级与 Maya 2027 冒烟范围见 [docs/RENDERING_zh.md](docs/RENDERING_zh.md)。
 尖括号占位符由用户替换为选定的目录/文件路径；所选运行目录由 `.gitignore` 忽略。`run_lookdev_test.py` 需要显式提供 `--source-scene` 与 `--run-dir`，`build_curated_data.py` 的各个运行目录参数必须指向前述命令生成的对应 run 目录。
 
@@ -95,6 +104,6 @@ light_lab/        离线模型/CLI、registry、experiments、dispatch、按版�
 config/           渲染器 manifest 与各渲染器配置（节点、属性、插件、强度模型、模式、实验参数、能力）
 scripts/          run_experiment.py、run_lookdev_test.py、analyze_real_size.py、数据构建脚本
 data/             curated 映射常数/变体、原生默认值、case、测量、验证、真实尺寸/lookDev 与实景验证数据、provenance
-docs/            中英文研究文档（含 `dome-area-calibration/` 与 `real-scene-validation/` 双语专题）
+docs/            中英文研究文档（含 `dome-area-calibration/`、`real-scene-validation/` 与 `renderman/` 双语专题）
 tests/            离线标准库 unittest 套件（含虚拟渲染器 registry/扩展测试）
 ```

@@ -95,19 +95,23 @@ def probe_redshift_default_cases():
     return cases
 
 
-def cases_for_phase(phase):
+def cases_for_phase(phase, renderers=None):
     if phase == "pilot":
-        return pilot_cases()
+        return pilot_cases(renderers)
     if phase == "calibration":
-        return calibration_cases()
+        return calibration_cases(renderers)
     if phase == "validation":
-        return validation_cases()
+        cases = validation_cases()
+        if renderers is not None:
+            selected = set(renderers)
+            cases = [case for case in cases if case.get("renderer") in selected]
+        return cases
     if phase == "calibration_redshift_normalized":
         return calibration_redshift_normalized_cases()
     if phase == "probe_redshift_default":
         return probe_redshift_default_cases()
     if phase == "real_size":
-        return real_size_cases()
+        return real_size_cases(renderers)
     raise ValueError("unknown phase: %r" % (phase,))
 
 

@@ -33,6 +33,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from light_lab import dispatch, extract as ex, maya_tools as mt, registry  # noqa: E402
+from light_lab import renderman_support  # noqa: E402
 from light_lab.cases import validate_dome_cases  # noqa: E402
 from light_lab.pfm import image_stats, read_pfm  # noqa: E402
 
@@ -48,8 +49,16 @@ def _dome_experiment_renderers(config=None):
 
 
 def default_dome_renderers(cases=None, config=None):
-    """Renderers with Dome experiment capability, optionally restricted to case renderers."""
-    capable = _dome_experiment_renderers(config)
+    """Default (legacy opt-out) Dome experiment renderers.
+
+    Renderers declaring ``experiment_opt_in`` (RenderMan) require an explicit
+    ``--renderers`` selection and are never selected implicitly by old commands.
+    """
+    reg = registry.get_registry(config)
+    capable = tuple(
+        renderer for renderer in _dome_experiment_renderers(config)
+        if not reg.experiment_opt_in(renderer)
+    )
     if cases is None:
         return capable
     present = {
@@ -369,6 +378,10 @@ def native_effective(case, map_source="shader"):
 
 def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
                  manifest, manifest_path, toolchain):
+    renderer_cfg = registry.renderer_config(renderer)
+    thread_guard = renderman_support.thread_guard_config(renderer_cfg)
+    env_build_r = renderman_support.renderer_process_environment(renderer_cfg, build_env)
+    env_render_r = renderman_support.renderer_process_environment(renderer_cfg, render_env)
     scene_kind = "orientation" if group == "orientation" else "illumination"
     tag = "%s_%s" % (renderer, group)
     input_dir = os.path.join(run_dir, "input")
@@ -392,7 +405,7 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
         ] + (["--hdr", args.hdr] if args.hdr else []),
     )
     log("build %s (%d frames)" % (tag, len(cases)))
-    build_res = run_process(build_cmd, run_dir, build_env,
+    build_res = run_process(build_cmd, run_dir, env_build_r,
                             os.path.join(logs_dir, "build_%s.log" % tag), args.build_timeout)
     manifest["processes"]["build_%s" % tag] = build_res
     write_json(manifest_path, manifest)
@@ -407,6 +420,25 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
             build_report, toolchain["maya_version"], renderer=tag)
     except mt.MayaToolError as exc:
         raise RuntimeError(str(exc)) from exc
+    if thread_guard is not None:
+        settings_report = build_report.get("renderer_settings") or {}
+        if settings_report.get("thread_limit") != thread_guard["limit"]:
+            raise RuntimeError(
+                "thread-limit preflight failed for %s: build report limit %r != %r" % (
+                    tag, settings_report.get("thread_limit"), thread_guard["limit"]))
+        hook_mel = settings_report.get("thread_hook_mel")
+        pre_readback = settings_report.get("readback_globals_pre") or {}
+        if not hook_mel or not any(
+                value == hook_mel for value in pre_readback.values() if isinstance(value, str)):
+            raise RuntimeError(
+                "thread-limit preflight failed for %s: pre-render hook readback missing" % tag)
+        manifest.setdefault("thread_limits", {})[tag] = {
+            "limit": thread_guard["limit"],
+            "thread_hook_mel": hook_mel,
+            "pre_render_readback": pre_readback,
+            "verified_before_render": True,
+        }
+        write_json(manifest_path, manifest)
     cam_shape = build_report["camera"]["shape"]
     frame_count = len(cases)
     wait_renderer_idle()
@@ -426,8 +458,18 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
             frame_index = frame_rec["frame"]
             frame_prefix = frame_rec["output_prefix"]
             frame_log = frame_rec["log_path"]
-            frame_res = run_process(
-                frame_rec["command"], run_dir, render_env, frame_log, args.render_timeout)
+            if thread_guard is not None:
+                frame_res = renderman_support.run_process_guarded(
+                    frame_rec["command"], run_dir, env_render_r, frame_log,
+                    args.render_timeout, thread_guard)
+            else:
+                frame_res = run_process(
+                    frame_rec["command"], run_dir, render_env, frame_log,
+                    args.render_timeout)
+            if thread_guard is not None:
+                evidence = frame_res.get("thread_guard") or \
+                    renderman_support.validate_renderer_thread_log(frame_log, thread_guard)
+                frame_res["thread_guard"] = evidence
             frame_text = tail_file(frame_log, 4_000_000)
             frame_hits = sorted(set(m.group(0) for m in re.finditer(
                 r"(watermark|failed authorization|could not checkout a license|"
@@ -440,14 +482,23 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
                     or frame_res["spawn_error"] or frame_hits):
                 raise RuntimeError("render failed for %s frame %d: %r log=%s\n%s" % (
                     tag, frame_index, frame_res["returncode"], frame_log, tail_file(frame_log)))
-            produced = sorted(glob.glob(frame_prefix + "*.exr"))
+            if thread_guard is not None and not frame_res["thread_guard"].get("ok"):
+                raise RuntimeError(
+                    "render thread-limit verification failed for %s frame %d: %s" % (
+                        tag, frame_index, frame_res["thread_guard"].get("reason")))
+            if frame_rec.get("exact_output"):
+                target = frame_rec["target"]
+                produced = [target] if os.path.isfile(target) else []
+            else:
+                produced = sorted(glob.glob(frame_prefix + "*.exr"))
             if len(produced) != 1:
                 raise RuntimeError("expected one EXR for %s frame %d, got %r" % (
                     tag, frame_index, produced))
             target = frame_rec["target"]
-            if os.path.exists(target):
-                os.remove(target)
-            os.replace(produced[0], target)
+            if not frame_rec.get("exact_output"):
+                if os.path.exists(target):
+                    os.remove(target)
+                os.replace(produced[0], target)
         render_res = {
             "command": "per-frame Render.exe", "log_path": summary_log,
             "returncode": 0, "timed_out": False, "spawn_error": None,
@@ -456,8 +507,13 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
         }
     else:
         log("render %s (%d frames)" % (tag, frame_count))
-        render_res = run_process(
-            plan["batch"], run_dir, render_env, summary_log, args.render_timeout)
+        if thread_guard is not None:
+            render_res = renderman_support.run_process_guarded(
+                plan["batch"], run_dir, env_render_r, summary_log,
+                args.render_timeout, thread_guard)
+        else:
+            render_res = run_process(
+                plan["batch"], run_dir, render_env, summary_log, args.render_timeout)
         text = ""
         if os.path.isfile(summary_log):
             with open(summary_log, "r", encoding="utf-8", errors="replace") as handle:
@@ -466,6 +522,16 @@ def render_group(renderer, group, cases, run_dir, args, build_env, render_env,
             r"(watermark|failed authorization|could not checkout a license|"
             r"aborting render|license checkout failed|not licensed)", text, re.I)))
         render_res["watermark_license_hits"] = hits
+        if thread_guard is not None:
+            evidence = render_res.get("thread_guard") or \
+                renderman_support.validate_renderer_thread_log(summary_log, thread_guard)
+            render_res["thread_guard"] = evidence
+            if not evidence.get("ok"):
+                manifest["processes"]["render_%s" % tag] = render_res
+                write_json(manifest_path, manifest)
+                raise RuntimeError(
+                    "render thread-limit verification failed for %s: %s" % (
+                        tag, evidence.get("reason")))
         if hits:
             raise RuntimeError("render log reports watermark/license failure: %r" % (hits,))
     manifest["processes"]["render_%s" % tag] = render_res
@@ -575,6 +641,16 @@ def main(argv=None):
         renderers = list(default_dome_renderers(cases))
         if not renderers:
             parser.error("no registered Dome experiment renderer matches the selected cases")
+    for renderer in list(renderers):
+        if not registry.supports_maya_version(renderer, toolchain["maya_version"]):
+            if explicit_renderers:
+                parser.error(
+                    "renderer %s requires Maya %s, but target Maya %s was selected" % (
+                        renderer, ",".join(registry.maya_versions(renderer) or ()),
+                        toolchain["maya_version"]))
+            renderers.remove(renderer)
+    if not renderers:
+        parser.error("no selected Dome renderer supports target Maya %s" % toolchain["maya_version"])
     selected_set = set(renderers)
     run_cases = [case for case in cases if case["renderer"] in selected_set]
 

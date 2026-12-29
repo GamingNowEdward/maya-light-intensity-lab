@@ -36,6 +36,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from light_lab import dispatch, maya_tools as mt, registry  # noqa: E402
+from light_lab import renderman_support  # noqa: E402
 from light_lab.cases import (  # noqa: E402
     cases_for_phase, cases_for_renderer, validate_area_cases,
 )
@@ -53,8 +54,16 @@ def _area_experiment_renderers(config=None):
 
 
 def default_area_renderers(cases=None, config=None):
-    """Renderers with Area experiment capability, optionally restricted to case renderers."""
-    capable = _area_experiment_renderers(config)
+    """Default (legacy opt-out) Area experiment renderers.
+
+    Renderers declaring ``experiment_opt_in`` (RenderMan) are never selected
+    implicitly; they require an explicit ``--renderers`` selection.
+    """
+    reg = registry.get_registry(config)
+    capable = tuple(
+        renderer for renderer in _area_experiment_renderers(config)
+        if not reg.experiment_opt_in(renderer)
+    )
     if cases is None:
         return capable
     present = {
@@ -237,6 +246,8 @@ def build_parser():
                         help="RedshiftPhysicalLight.unitsType for the built scene")
     parser.add_argument("--vray-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
                         help="VRayLightRectShape.units for the built scene")
+    parser.add_argument("--renderman-area-normalize", choices=("true", "false"), default="false",
+                        help="PxrRectLight.areaNormalize for the built scene (fresh node default is false)")
     parser.add_argument("--scene-profile", choices=("auto", "lab", "real_cm", "geometry"), default="auto",
                         help="auto: real_cm for phase real_size, lab otherwise")
     parser.add_argument("--out-dir", default=None)
@@ -296,7 +307,7 @@ def _validate_run_arguments(parser, args):
         parser.error("--out-dir must not be empty")
 
 
-def _load_area_cases(parser, args):
+def _load_area_cases(parser, args, explicit_renderers=False):
     if args.phase == "custom":
         if not args.cases_json:
             parser.error("--cases-json is required with --phase custom")
@@ -308,8 +319,11 @@ def _load_area_cases(parser, args):
     else:
         if args.cases_json:
             parser.error("--cases-json is only supported with --phase custom")
+        renderers = None
+        if explicit_renderers:
+            renderers = [r.strip().lower() for r in args.renderers.split(",") if r.strip()]
         try:
-            cases = cases_for_phase(args.phase)
+            cases = cases_for_phase(args.phase, renderers=renderers)
         except (OSError, ValueError) as exc:
             parser.error("cannot load cases for phase %s: %s" % (args.phase, exc))
     try:
@@ -404,13 +418,23 @@ def main(argv=None):
     explicit_renderers = bool(getattr(args, "renderers_explicit", False))
     if explicit_renderers:
         resolve_area_renderers(parser, args.renderers)
-    cases = _load_area_cases(parser, args)
+    cases = _load_area_cases(parser, args, explicit_renderers=explicit_renderers)
     if explicit_renderers:
         renderers = resolve_area_renderers(parser, args.renderers, cases=cases)
     else:
         renderers = list(default_area_renderers(cases))
         if not renderers:
             parser.error("no registered Area experiment renderer matches the selected cases")
+    for renderer in list(renderers):
+        if not registry.supports_maya_version(renderer, toolchain["maya_version"]):
+            if explicit_renderers:
+                parser.error(
+                    "renderer %s requires Maya %s, but target Maya %s was selected" % (
+                        renderer, ",".join(registry.maya_versions(renderer) or ()),
+                        toolchain["maya_version"]))
+            renderers.remove(renderer)
+    if not renderers:
+        parser.error("no selected Area renderer supports target Maya %s" % toolchain["maya_version"])
     selected_set = set(renderers)
     run_cases = [case for case in cases if case["renderer"] in selected_set]
 
@@ -450,10 +474,12 @@ def main(argv=None):
         "arnold_normalize": args.arnold_normalize == "true",
         "redshift_units": args.redshift_units,
         "vray_units": args.vray_units,
+        "renderman_area_normalize": args.renderman_area_normalize == "true",
         "scene_profile": args.scene_profile,
         "app_dirs": {"build": app_build, "render": app_render},
         "processes": {},
         "renderers": {},
+        "thread_limits": {},
     }
     manifest.update(mt.manifest_environment(toolchain, probe_info))
     manifest_path = os.path.join(run_dir, "json", "render_manifest.json")
@@ -461,6 +487,10 @@ def main(argv=None):
     try:
         for renderer in renderers:
             renderer_cases = cases_for_renderer(run_cases, renderer)
+            renderer_cfg = registry.renderer_config(renderer)
+            thread_guard = renderman_support.thread_guard_config(renderer_cfg)
+            env_build_r = renderman_support.renderer_process_environment(renderer_cfg, build_env)
+            env_render_r = renderman_support.renderer_process_environment(renderer_cfg, render_env)
             scene_path = os.path.join(run_dir, "scenes", "%s.ma" % renderer)
             build_report_path = os.path.join(run_dir, "json", "build_report_%s.json" % renderer)
             cases_path = os.path.join(run_dir, "input", "cases_%s.json" % renderer)
@@ -475,11 +505,12 @@ def main(argv=None):
                     "--arnold-normalize", args.arnold_normalize,
                     "--redshift-units", str(args.redshift_units),
                     "--vray-units", str(args.vray_units),
+                    "--renderman-area-normalize", args.renderman_area_normalize,
                     "--scene-profile", scene_profile,
                 ],
             )
             log("build %s" % renderer)
-            build_res = run_process(build_cmd, run_dir, build_env,
+            build_res = run_process(build_cmd, run_dir, env_build_r,
                                     os.path.join(run_dir, "logs", "build_%s.log" % renderer),
                                     args.build_timeout)
             manifest["processes"]["build_%s" % renderer] = build_res
@@ -499,6 +530,25 @@ def main(argv=None):
                     build_report, toolchain["maya_version"], renderer=renderer)
             except mt.MayaToolError as exc:
                 raise RuntimeError(str(exc)) from exc
+            if thread_guard is not None:
+                settings_report = build_report.get("renderer_settings") or {}
+                if settings_report.get("thread_limit") != thread_guard["limit"]:
+                    raise RuntimeError(
+                        "thread-limit preflight failed for %s: build report limit %r != %r" % (
+                            renderer, settings_report.get("thread_limit"), thread_guard["limit"]))
+                hook_mel = settings_report.get("thread_hook_mel")
+                pre_readback = settings_report.get("readback_globals_pre") or {}
+                if not hook_mel or not any(
+                        value == hook_mel for value in pre_readback.values() if isinstance(value, str)):
+                    raise RuntimeError(
+                        "thread-limit preflight failed for %s: pre-render hook readback missing" % renderer)
+                manifest["thread_limits"][renderer] = {
+                    "limit": thread_guard["limit"],
+                    "thread_hook_mel": hook_mel,
+                    "pre_render_readback": pre_readback,
+                    "verified_before_render": True,
+                }
+                write_json(manifest_path, manifest)
             cam_shape = build_report["camera"]["shape"]
             frame_count = len(renderer_cases)
             frames_dir = os.path.join(run_dir, "renders", renderer)
@@ -522,10 +572,19 @@ def main(argv=None):
                     frame_index = frame_rec["frame"]
                     frame_prefix = frame_rec["output_prefix"]
                     frame_log = frame_rec["log_path"]
-                    frame_res = run_process(
-                        frame_rec["command"], run_dir, render_env, frame_log,
-                        args.render_timeout)
+                    if thread_guard is not None:
+                        frame_res = renderman_support.run_process_guarded(
+                            frame_rec["command"], run_dir, env_render_r, frame_log,
+                            args.render_timeout, thread_guard)
+                    else:
+                        frame_res = run_process(
+                            frame_rec["command"], run_dir, render_env, frame_log,
+                            args.render_timeout)
                     frame_res["frame"] = frame_index
+                    if thread_guard is not None:
+                        evidence = frame_res.get("thread_guard") or \
+                            renderman_support.validate_renderer_thread_log(frame_log, thread_guard)
+                        frame_res["thread_guard"] = evidence
                     frame_text = tail_file(frame_log, 4_000_000)
                     frame_hits = sorted(set(m.group(0) for m in WATERMARK_RE.finditer(frame_text)))
                     frame_res["watermark_license_hits"] = frame_hits
@@ -551,17 +610,33 @@ def main(argv=None):
                         raise RuntimeError("render failed for %s frame %d: rc=%r hits=%r log=%s\n%s" % (
                             renderer, frame_index, frame_res["returncode"], frame_hits,
                             frame_log, tail_file(frame_log)))
-                    produced = sorted(glob.glob(frame_prefix + "*.exr"))
-                    if not produced:
-                        produced = sorted(glob.glob(os.path.join(
-                            frames_dir, "raw_f%04d*.exr" % frame_index).replace("\\", "/")))
+                    if thread_guard is not None and not frame_res["thread_guard"].get("ok"):
+                        manifest["processes"]["render_%s" % renderer] = {
+                            "command": "per-frame Render.exe (-s k -e k); see frame_processes",
+                            "cwd": run_dir, "log_path": log_path,
+                            "returncode": frame_res["returncode"],
+                            "frame_processes": frame_results,
+                        }
+                        write_json(manifest_path, manifest)
+                        raise RuntimeError(
+                            "render thread-limit verification failed for %s frame %d: %s" % (
+                                renderer, frame_index, frame_res["thread_guard"].get("reason")))
+                    if frame_rec.get("exact_output"):
+                        target = frame_rec["target"]
+                        produced = [target] if os.path.isfile(target) else []
+                    else:
+                        produced = sorted(glob.glob(frame_prefix + "*.exr"))
+                        if not produced:
+                            produced = sorted(glob.glob(os.path.join(
+                                frames_dir, "raw_f%04d*.exr" % frame_index).replace("\\", "/")))
                     if len(produced) != 1:
                         raise RuntimeError("expected one EXR for %s frame %d, got %r" % (
                             renderer, frame_index, produced))
                     target = frame_rec["target"]
-                    if os.path.exists(target):
-                        os.remove(target)
-                    os.replace(produced[0], target)
+                    if not frame_rec.get("exact_output"):
+                        if os.path.exists(target):
+                            os.remove(target)
+                        os.replace(produced[0], target)
                 watermark_hits = sorted(set(all_hits))
                 render_res = {
                     "command": "per-frame Render.exe (-s k -e k); see frame_processes",
@@ -575,8 +650,13 @@ def main(argv=None):
                 log("rendered %s: %d frames" % (renderer, frame_count))
             else:
                 log("render %s (%d frames)" % (renderer, frame_count))
-                render_res = run_process(plan["batch"], run_dir, render_env,
-                                         log_path, args.render_timeout)
+                if thread_guard is not None:
+                    render_res = renderman_support.run_process_guarded(
+                        plan["batch"], run_dir, env_render_r, log_path,
+                        args.render_timeout, thread_guard)
+                else:
+                    render_res = run_process(plan["batch"], run_dir, render_env,
+                                             log_path, args.render_timeout)
                 manifest["processes"]["render_%s" % renderer] = render_res
                 log_text = ""
                 if os.path.isfile(log_path):
@@ -584,6 +664,15 @@ def main(argv=None):
                         log_text = handle.read()
                 watermark_hits = sorted(set(m.group(0) for m in WATERMARK_RE.finditer(log_text)))
                 render_res["watermark_license_hits"] = watermark_hits
+                if thread_guard is not None:
+                    evidence = render_res.get("thread_guard") or \
+                        renderman_support.validate_renderer_thread_log(log_path, thread_guard)
+                    render_res["thread_guard"] = evidence
+                    if not evidence.get("ok"):
+                        write_json(manifest_path, manifest)
+                        raise RuntimeError(
+                            "render thread-limit verification failed for %s: %s" % (
+                                renderer, evidence.get("reason")))
                 if watermark_hits:
                     write_json(manifest_path, manifest)
                     raise RuntimeError("render log for %s reports watermark/license failure: %r" % (

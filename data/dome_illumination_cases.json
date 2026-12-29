@@ -946,5 +946,185 @@
     "intensity": 4.0,
     "exposure": 0.0,
     "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_renderman_default_i1_e-1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_renderman_default_i1_e1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_renderman_default_i0.5_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_white_renderman_default_i2_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "white",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_renderman_default_i1_e-1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_renderman_default_i1_e1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_renderman_default_i0.5_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_color_renderman_default_i2_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "color",
+    "color": [
+      0.8,
+      0.35,
+      0.15
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_renderman_default_i1_e-1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": -1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_renderman_default_i1_e1",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 1.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_renderman_default_i0.5_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 0.5,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ill_hdri_renderman_default_i2_e0",
+    "renderer": "renderman",
+    "role": "dome_calibration",
+    "scene_kind": "illumination",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 2.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
   }
 ]

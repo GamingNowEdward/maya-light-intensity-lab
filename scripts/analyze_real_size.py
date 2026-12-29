@@ -20,6 +20,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from light_lab.model import load_mapping  # noqa: E402
+from light_lab.curated_store import read_json_or_none  # noqa: E402
 
 RENDERERS = ("arnold", "redshift", "vray")
 
@@ -222,7 +223,11 @@ def main(argv=None):
             "log_log_fit_squares_only": area_fit(lambda s: abs(s["width_cm"] - s["height_cm"]) < 1e-9),
         },
     }
-    write_json(os.path.join(out_dir, "real_size_validation.json"), summary)
+    real_size_path = os.path.join(out_dir, "real_size_validation.json")
+    existing_real = read_json_or_none(real_size_path)
+    if isinstance(existing_real, dict) and "renderers" in existing_real:
+        summary["renderers"] = existing_real["renderers"]
+    write_json(real_size_path, summary)
     fields = [
         "shape_label", "width_cm", "height_cm", "area_cm2", "renderer", "case_id",
         "intensity", "exposure", "native_effective", "measured_mean_luma",

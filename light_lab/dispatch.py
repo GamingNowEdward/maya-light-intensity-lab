@@ -37,9 +37,17 @@ def plan_render(render_exe, renderer, scene_path, cam_shape, renders_dir,
     reg = registry.get_registry(config)
     render_command = reg.render_command(renderer)
     per_frame = reg.render_one_frame_per_process(renderer)
+    plugin = reg.plugin(renderer)
+    exact_image_file = bool(plugin.get("exact_image_file", False))
     tag = log_tag or renderer
     if not per_frame:
+        if exact_image_file and frame_count > 1:
+            raise ValueError(
+                "renderer %s writes exact image paths and requires one frame per process "
+                "for multi-frame runs" % renderer)
         prefix = os.path.join(renders_dir, "raw").replace("\\", "/")
+        if exact_image_file:
+            prefix = os.path.join(renders_dir, "raw.%04d.exr" % 1).replace("\\", "/")
         command = [
             render_exe, "-r", render_command, "-cam", cam_shape,
             "-s", "1", "-e", str(frame_count), "-im", prefix,
@@ -49,6 +57,7 @@ def plan_render(render_exe, renderer, scene_path, cam_shape, renders_dir,
             "mode": "batch",
             "render_command": render_command,
             "summary_log": os.path.join(logs_dir, "render_%s.log" % tag),
+            "exact_output": exact_image_file,
             "batch": command,
             "frames": [],
         }
@@ -56,9 +65,11 @@ def plan_render(render_exe, renderer, scene_path, cam_shape, renders_dir,
     for frame_index in range(1, frame_count + 1):
         frame_prefix = os.path.join(
             renders_dir, "raw_f%04d" % frame_index).replace("\\", "/")
+        target = os.path.join(renders_dir, "raw.%04d.exr" % frame_index).replace("\\", "/")
+        image_file = target if exact_image_file else frame_prefix
         command = [
             render_exe, "-r", render_command, "-cam", cam_shape,
-            "-s", str(frame_index), "-e", str(frame_index), "-im", frame_prefix,
+            "-s", str(frame_index), "-e", str(frame_index), "-im", image_file,
             scene_path.replace("\\", "/"),
         ]
         frames.append({
@@ -66,12 +77,14 @@ def plan_render(render_exe, renderer, scene_path, cam_shape, renders_dir,
             "command": command,
             "log_path": os.path.join(logs_dir, "render_%s_f%04d.log" % (tag, frame_index)),
             "output_prefix": frame_prefix,
-            "target": os.path.join(renders_dir, "raw.%04d.exr" % frame_index),
+            "target": target,
+            "exact_output": exact_image_file,
         })
     return {
         "mode": "per_frame",
         "render_command": render_command,
         "summary_log": os.path.join(logs_dir, "render_%s.log" % tag),
+        "exact_output": exact_image_file,
         "batch": None,
         "frames": frames,
     }

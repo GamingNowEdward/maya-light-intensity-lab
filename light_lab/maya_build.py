@@ -68,6 +68,8 @@ def parse_args(argv=None):
                         help="RedshiftPhysicalLight.unitsType value (default 0 = Image)")
     parser.add_argument("--vray-units", type=int, choices=(0, 1, 2, 3, 4), default=0,
                         help="VRayLightRectShape.units value (default 0 = default/image)")
+    parser.add_argument("--renderman-area-normalize", choices=("true", "false"), default="false",
+                        help="PxrRectLight.areaNormalize value (fresh node default is false)")
     parser.add_argument("--scene-profile", choices=("lab", "real_cm", "geometry"), default="lab",
                         help="lab: 1x1 reference light at 5.3 units; real_cm: 10x10 cm card, light at ~34 cm; "
                              "geometry: 40x40 cm card, narrow ortho view, case-driven light position/size")
@@ -234,7 +236,8 @@ def resolve_build_options(renderer, args):
 
 
 def configure_light(cmds, renderer, transform, shape, redshift_normalize=True,
-                    arnold_normalize=True, redshift_units=0, vray_units=0):
+                    arnold_normalize=True, redshift_units=0, vray_units=0,
+                    renderman_area_normalize="false"):
     """Static (non-animated) light setup. Returns readback of configured values."""
     renderer_cfg = registry.renderer_config(renderer)
     adapter = registry.adapter(renderer)
@@ -243,6 +246,9 @@ def configure_light(cmds, renderer, transform, shape, redshift_normalize=True,
         "redshift_normalize": "true" if redshift_normalize else "false",
         "redshift_units": redshift_units,
         "vray_units": vray_units,
+        "renderman_area_normalize": (
+            "true" if renderman_area_normalize is True else
+            "false" if renderman_area_normalize is False else renderman_area_normalize),
     }
     options = registry.mode_options(renderer, registry.default_mode(renderer))
     for option_key, spec in renderer_cfg.get("build_cli", {}).get("options", {}).items():
@@ -413,6 +419,7 @@ def main(argv=None):
                              "arnold_normalize": args.arnold_normalize == "true",
                              "redshift_units": args.redshift_units,
                              "vray_units": args.vray_units,
+                             "renderman_area_normalize": args.renderman_area_normalize == "true",
                              "scene_profile": args.scene_profile}
         renderer_cfg = registry.renderer_config(renderer)
         adapter = registry.adapter(renderer)

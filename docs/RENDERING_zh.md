@@ -124,10 +124,22 @@ python scripts/run_experiment.py --phase pilot --extract-only --maya-version 202
 - Arnold 源参数：曝光相对场景原值统一 `-2` 档（`14.0 / 15.5 / 19.0`，`intensity=1`，`normalize=True`）以避开 Redshift 约 `21.1` 输出饱和；Redshift/V-Ray 目标灯用面积感知模型逐灯换算参数（`Redshift default I=1, E≈0.712/2.212/5.712`；`V-Ray intensityMult≈1.636/4.626/52.338`）并在同位置创建原生灯。
 - 渲染分辨率 `500×400`，原始 32-bit float 线性 EXR，仅直接光，无降噪/色调映射/钳制；同一相机 `cameraShape1`。比较三渲染器全画面 mean luma 与 5×5 分区均值。
 
-- 用户指定的运行目录已在 `.gitignore` 中忽略；生成结果只写运行目录，`data/` 仅由 `build_curated_data.py` 显式写入。
+- 用户指定的运行目录已在 `.gitignore` 中忽略；生成结果只写运行目录，`data/` 仅由 `build_curated_data.py`（历史三渲染器数据）与 `analyze_renderman.py`（RenderMan 命名空间）显式写入，互不覆盖其他引擎数据。
 - Windows 安装路径由 `light_lab/maya_tools.py` 按 `--maya-version` 解析（`mayapy.exe`、`Render.exe`、`~/Documents/maya/<version>/Maya.env`、Arnold `maya<version>/bin/oiiotool.exe`），可用显式 `--mayapy`、`--render-exe`、`--maya-env`、`--oiio` 覆盖；`light_lab/extract.py` 使用相同的按版本 oiiotool 解析（`--oiio`，保留旧别名 `--oiiotool`），未指定 `--maya-version` 时沿用 manifest 记录版本（旧数据默认 2024；显式冲突在写入前失败）。工具不会自动搜索或安装，缺失时绝不回退到其它 Maya 版本。实际 Maya 版本在覆盖前通过 `mayapy` 探测，并在构建后由构建报告复核；`Render.exe` 与 `oiiotool.exe` 不做独立版本探测，其默认路径依赖版本选择，显式覆盖路径由用户提供。
 - 实测运行环境（历史数据）：Maya 2024（API 20240200），Windows 10.0.26300，Arnold 7.4.5.2 / MtoA 5.5.6.2，Redshift 2027.1.0，V-Ray 7（日志 7.40.02 / core 7.40.01）。
 
 ### Maya 2027 支持与冒烟验证
 
 Area、Dome、lookDev 与提取入口均支持 `--maya-version 2027` 及显式工具覆盖。历史常数与实测记录仍为 Maya 2024 数据，未进行 Maya 2027 重新标定。在本机 Maya 2027（实际版本 `2027`、API `20270300`、MtoA `5.6.4`）与 Arnold `maya2027` oiiotool 上，于全新隔离临时目录（复制 2027 `Maya.env`）完成一帧合成 Area 冒烟（单个 Arnold case，`intensity=100`、`exposure=0`、64×64）：场景构建、`Render.exe` 批渲染与 EXR→PFM 提取全部完成，请求/实际 Maya 均为 `2027`/`2027`，得到 1 条测量，全画面平均亮度 `0.3612221816`，无水印/许可命中，且用户 `Documents/maya/2027/Maya.env` 的 SHA-256 未变。不带 `--maya-version` 的匹配运行（默认 Maya 2024，API `20240200`，MtoA `5.5.6.2`）同样完成，请求/实际为 `2024`/`2024`，平均亮度同为 `0.3612221816`，`Documents/maya/2024/Maya.env` 的 SHA-256 未变。这些冒烟仅覆盖合成 Area/Arnold 路径；Dome 照明/方向、lookDev 派生场景、Redshift 与 V-Ray 未做冒烟。提取版本继承、冲突拒绝与显式 `--oiio` 覆盖已由离线测试套件覆盖。
+
+### RenderMan 28.0 / Maya 2027 渲染说明
+
+RenderMan 仅在 Maya 2027 路径支持（`config/renderers/renderman.json` 声明 `maya_versions: ["2027"]`），并沿用现有注册/适配器/运行器框架，结果写入共享 `data/` 渲染器命名空间并保留历史字段：
+
+- **无头渲染器描述：** `scripts/run_experiment.py`、`scripts/run_dome_experiment.py` 与 `scripts/run_renderman_real_scene.py` 从 `RMANTREE`/Pixar 安装根解析 RenderMan `etc` 目录并加入隔离渲染进程的 `MAYA_RENDER_DESC_PATH`；`Render.exe -r renderman` 加载 RenderMan for Maya 28.0（`RenderMan_for_Maya.py`）。
+- **输出与调度：** RenderMan 按 `-im` 精确路径写出、不追加帧后缀，因此使用 `plugin.exact_image_file=true` 与每帧独立 `Render.exe` 进程；每进程输出 32 位浮点线性 EXR（`d_openexr`、`exrpixeltype=float`），提取继续走共享的 oiiotool EXR→PFM 路径。
+- **CPU 线程限制：** `renderer_settings.thread_limit=20` 通过构建报告中隔离渲染前钩子的回读预检（`preRenderMel`/`preMel` 仅在渲染进程内追加 `-numThreads 20`），并且每条渲染日志都监控/核实实际 `20 render threads` 行。缺失或超过 20 的证据会使运行失败；不修改用户偏好。
+- **显式 opt-in：** RenderMan 设置 `experiment_opt_in: true`；不带 `--renderers renderman` 的旧命令绝不选择它，也不会启动 RenderMan 渲染。默认 case 生成排除 RenderMan；显式 `--renderers renderman` 才包含（包括 `--phase calibration`/`validation` 等内置阶段）。
+- **Area 实验与换算：** `run_experiment.py` 支持 `--renderman-area-normalize true/false`（默认 `false`，新建节点默认）设置 `PxrRectLight.areaNormalize`。RenderMan case 存放于合并后的共享 JSON：`data/validation_cases.json`（`renderer=renderman` 条目）、`data/real_size_validation.json#renderers.renderman.cases.default/normalized/size_aligned_normalized_formal/size_aligned_default`、`data/area_geometry.json#renderers.renderman.cases.default/normalized/size_aligned_normalized_formal/size_aligned_default`；`scripts/renderman_supplement_cases.py --out-dir <case-dir>` 从共享数据/配置再生成补测 JSON 后，用 `--phase custom --cases-json <case-json> --renderers renderman --scene-profile real_cm|geometry` 运行。尺寸映射将 RenderMan xy transform scale 翻倍（z 不变），参考面积映射为物理面积 ×4 且只应用一次；归一化换算使用 `exposure = source exposure − log2(C_R/C_A)`，default `areaNormalize=False` 使用其经实测/验证的参考面积 ×4 因子（`--area-cm2`/`--reference-area-cm2` 与 `--physical-area-cm2` 互斥；36 帧补测闭环后两模式均为 `measured_validated`）。
+- **正交相机对齐与 Dome 接线：** RenderMan 适配器将可渲染正交相机胶片光圈设为 `2.0 × 2.0`，使 screen window 与 `orthographicWidth` 一致；透视相机不改动。Dome HDRI 使用原生 `PxrDomeLight.lightColorMap`（等距柱状路径）与 `colorMapGamma=(1,1,1)`；连接 Maya `file` 节点在 RenderMan 28 中渲染为黑图。
+- **实景运行器：** `scripts/run_renderman_real_scene.py` 将 `light_conversion_reference.ma` 只读复制到忽略运行目录，派生四个静态 RenderMan 条件场景（A–D），应用 xy scale ×2（z 不变）、`areaNormalize=True` 与修正归一化因子，执行相同的工具/版本/线程预检并每帧独立进程渲染；`scripts/analyze_renderman.py` 从保留运行目录离线整理 RenderMan 数据到共享命名空间。首版提交的 RenderMan 数据为离线整理；补测闭环随后新增 36 帧渲染，均记录于 [RenderMan 支持](renderman/README_zh.md)。完整命令、修正前后实测对照与结果见该文档。

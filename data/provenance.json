@@ -629,5 +629,160 @@
         "watermark_license_hits": []
       }
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_provenance_v1",
+      "scope": "RenderMan measurements on Maya 2027 merged into the shared curated data files; historical Arnold/Redshift/V-Ray fields, values, coefficients and semantics are preserved unchanged.",
+      "runtime": {
+        "renderer": "renderman",
+        "maya_version": "2027",
+        "maya_api_version": 20270300,
+        "plugin": {
+          "name": "RenderMan_for_Maya.py",
+          "loaded": true,
+          "version": "28.0 @ 2437931"
+        },
+        "settings": {
+          "render_variant": "ris",
+          "hider_min_samples": null,
+          "hider_max_samples": null,
+          "pixel_variance": 0.0,
+          "integrator": "PxrPathTracer",
+          "integrator_settings": {
+            "maxIndirectBounces": 0,
+            "numLightSamples": 2
+          },
+          "display_driver": {
+            "asrgba": true,
+            "compression": "zips",
+            "exrpixeltype": "float",
+            "storage": "scanline"
+          },
+          "thread_limit": 20,
+          "thread_hook_readback_present": true,
+          "camera_film_aperture": [
+            {
+              "camera": "lab_orthoShape1",
+              "before": {
+                "horizontalFilmAperture": 1.4173200000000001,
+                "verticalFilmAperture": 0.94488,
+                "filmFit": 0
+              },
+              "after": {
+                "horizontalFilmAperture": 2.0,
+                "verticalFilmAperture": 2.0,
+                "filmFit": 0
+              }
+            }
+          ]
+        }
+      },
+      "historical_inputs_read_only": {
+        "mapping": "data/mapping.json (legacy fields)",
+        "validation": "data/validation.csv",
+        "real_size": "data/real_size_validation.json (legacy top-level)",
+        "area_geometry": "data/area_geometry.json (legacy top-level)",
+        "dome": "data/dome_calibration.json (legacy top-level)",
+        "real_scene": "data/real_scene_validation.json (legacy top-level)"
+      },
+      "frozen_input_sha256_at_analysis_time": {
+        "data/mapping.json": "97fdae3a1710dbcab93c4c36357ee7799f9cd8230e52c488fb671612f24b185a",
+        "data/validation.csv": "0d6b430fd604d5519f0e34d5509b5fa568624870994e2b8d3b7572ecb2568958",
+        "data/real_size_validation.json": "0a795d0f79c60fda263e2fb876366253eca9df29dd0649376f631ea3d790f944",
+        "data/area_geometry.json": "dbb1dac6c1ce279b6835da9fb438e2407adbd852dd90a45980d5e70ab73d14ba",
+        "data/dome_calibration.json": "b3bbd68c586c3eb9cf07c9f363ba85b832ad53ec2b1eeb256c3334520354bbfc",
+        "data/real_scene_validation.json": "0eec36fa002a7cc3989c944c56e292809c810fc524f9d2170ef19615150336e4"
+      },
+      "outputs": [
+        "data/area_geometry.json#renderers.renderman",
+        "data/area_modes.json#renderers.renderman",
+        "data/calibration_fit.json#per_renderer.renderman",
+        "data/dome_calibration.json#renderers.renderman",
+        "data/dome_illumination_cases.json[renderman]",
+        "data/dome_orientation_cases.json[renderman]",
+        "data/mapping.json#renderers.renderman",
+        "data/real_scene_validation.json#renderers.renderman",
+        "data/real_size_validation.json#renderers.renderman",
+        "data/validation.json#renderers.renderman",
+        "data/validation_cases.json[renderman]"
+      ],
+      "case_inputs": [
+        "data/calibration_cases.json[renderer=renderman]",
+        "data/validation_cases.json[renderer=renderman]",
+        "data/real_size_validation.json#renderers.renderman.cases.default",
+        "data/real_size_validation.json#renderers.renderman.cases.normalized",
+        "data/real_size_validation.json#renderers.renderman.cases.size_aligned_normalized_formal",
+        "data/real_size_validation.json#renderers.renderman.cases.size_aligned_default",
+        "data/real_size_validation.json#renderers.renderman.derived_size_aligned_cases",
+        "data/area_geometry.json#renderers.renderman.cases.default",
+        "data/area_geometry.json#renderers.renderman.cases.normalized",
+        "data/area_geometry.json#renderers.renderman.cases.size_aligned_normalized_formal",
+        "data/area_geometry.json#renderers.renderman.cases.size_aligned_default",
+        "data/dome_illumination_cases.json[renderer=renderman]",
+        "data/dome_orientation_cases.json[renderer=renderman]"
+      ],
+      "standalone_renderman_data_files": [],
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "validation_scope": {
+        "measured_directly": [
+          "Maya 2027 / RenderMan 28 RIS lab 1x1 calibration and size probes for default and normalized modes",
+          "Lab 1x1 same-scale historical validation (native linearity at historical reference scale)",
+          "Real-size cm 8 shapes: size-aligned normalized formal exposure measured (+24 research frames reused from controlled decomposition)",
+          "Real-size cm 8 shapes: size-aligned default areaNormalize=False multi-area measured with reference area x4 mapping applied once",
+          "Corrected geometry sweep (8 conditions: area/distance/incidence) measured in both normalized and default modes at xy x2, z unchanged",
+          "Real-scene A-D formal normalized constant exposure measured with xy x2, z unchanged, single mapping and 20-thread verification",
+          "Real-scene A-D controlled source-exposure factorization and intensity_zero vs hide_others isolation (16 research renders)",
+          "Dome constants/HDRI/orientation checks"
+        ],
+        "derived_or_not_directly_measured": [
+          "C_R/C_A numeric Lambert kernel ratio derivation from lab measured g_R/g_A (then directly validated by all formal size-aligned renders)",
+          "Historical same-scale pre-correction geometry sweep ratios numerically explained but retained as historical measurements",
+          "Historical published same-scale summaries/legacy factor retained only for before/after comparison"
+        ],
+        "not_measured": [
+          "Default areaNormalize=False real-scene A-D renders (default mode validated by multi-area real-size and geometry sweeps only)",
+          "Indirect/GI, PBR/specular/textured/translucent materials, shadow/occlusion scenarios, animation, multiple cameras, non-rectangular shapes",
+          "GPU/XPU, other Maya/RenderMan versions, non-Windows platforms",
+          "Re-rendering historical Arnold/Redshift/V-Ray data (frozen baselines only)"
+        ]
+      },
+      "supplementary_renders": {
+        "render_count": 36,
+        "render_breakdown": {
+          "real_size_normalized_formal": 8,
+          "real_size_default_size_aligned": 8,
+          "geometry_normalized_formal": 8,
+          "geometry_default_size_aligned": 8,
+          "real_scene_formal": 4
+        },
+        "all_thread_preflight_verified": true,
+        "all_logs_20_render_threads": true,
+        "all_scales_xy_2x_z_1_physical_4x_reference": true,
+        "all_exposures_match_requested_or_formal_formula": true,
+        "single_mapping_no_double_compensation": true,
+        "all_source_scenes_unchanged": true,
+        "note": "Supplementary isolated Maya 2027 / RenderMan 28 RIS renders for size-aligned default multi-area, corrected geometry sweep both modes, and formal normalized exposure real-size/real-scene; existing 40 research renders were not repeated."
+      },
+      "reproduction": {
+        "documentation": "docs/renderman/README.md",
+        "analysis_script": "scripts/analyze_renderman.py",
+        "case_generator": "scripts/renderman_supplement_cases.py",
+        "note": "Case files and supplementary render evidence are reproducible from shared data/config via scripts/renderman_supplement_cases.py and the documented explicit RenderMan commands; no temporary run directory paths are stored in formal data."
+      }
+    }
   }
 }

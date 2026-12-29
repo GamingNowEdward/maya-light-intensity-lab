@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-本仓库是独立的三渲染器 Maya 面光亮度映射实测研究仓，覆盖：
+本仓库是独立的三渲染器 Maya 面光亮度映射实测研究仓，覆盖 Arnold、Redshift 与 V-Ray，并提供并入共享数据命名空间的 **RenderMan 28.0 / Maya 2027** 标定与验证数据：
 
 - Arnold `aiAreaLight`：`intensity` × `2^exposure`（默认 `normalize=True`）
 - Redshift `RedshiftPhysicalLight`：`intensity` × `2^exposure`（**新建节点默认 `normalize=False`** 为主基准；显式 `normalize=True` 为单独变体）
@@ -36,6 +36,8 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - [实景验证（中英）](real-scene-validation/README_zh.md) / [English](real-scene-validation/README.md)：`light_conversion_reference.ma` 只读副本后续验证（三灯、Lambert/PBR、GI 0/1/4 次反弹、V-Ray 遮挡、区域/像素指标、几何对照）；精炼数据 `data/real_scene_validation.json`
 - [Dome、面光模式与几何标定（中英）](dome-area-calibration/README_zh.md) / [English](dome-area-calibration/README.md)：2026-12-23 Dome 常量/HDRI/方向、Arnold `normalize=false`、V-Ray `units=1..4` 与面积/距离/入射角适用范围；精炼数据 `data/dome_calibration.json`、`data/area_modes.json`、`data/area_geometry.json`
 - [渲染器配置与接入说明（中英）](RENDERERS_zh.md) / [English](RENDERERS.md)：`config/renderers.json` 与各渲染器配置、`light_lab/registry.py` 统一查询、轻量 Maya 适配器、通用 Area/Dome 实验生成/场景构建/渲染调度/基础分析/面积换算、未校准仅实验规则与虚拟渲染器扩展路径
+- [RenderMan 28.0 / Maya 2027 支持（中英）](renderman/README_zh.md) / [English](renderman/README.md)：环境/许可/线性 EXR、20 线程 CPU 保护、PxrRectLight 强度/曝光/areaNormalize 标定/验证、尺寸约定修正与参考/物理面积语义、真实尺寸与实景 A–D 修正前后实测对照、Dome 常量/HDRI/方向、验证范围与复现；共享 `data/` 合并命名空间并保留历史字段
+- [新渲染器接入与验收指南（中英）](RENDERER_ACCEPTANCE_zh.md) / [English](RENDERER_ACCEPTANCE.md)：范围与授权、版本/隔离/20 线程上限与启动前运行中核验、基线冻结、属性默认值与发光尺寸/面积语义、适配器/注册/CLI/旧命令兼容、独立标定与留出验证、正式参数端到端实渲、能力矩阵、共享数据/可复现再生成/历史兼容、实测与推导分离、误差口径与验收标准、异常定位复测、独立验收清单/证据模板、阻塞升级与不适用项。
 
 ## 核心结果
 
@@ -46,6 +48,7 @@ S = J_A = 4.000374317 × area_cm2 × J_R = 4.006909711 × area_cm2 × J_V
 - **灯尺寸行为（0.5×/1×/2× 探针）**：Redshift 默认与 V-Ray `units=0` 行为几乎一致（相对单位尺寸预测：0.5× → `0.259×`，2× → `3.518×`）；Arnold `normalize=True` 与 Redshift `normalize=True` 保持在单位尺寸附近（`1.036×` / `0.880×`，近场几何重分布）。离线模型/CLI 已通过 `--area-cm2` 支持矩形灯面积感知换算；超出已测范围、非矩形形状和极端距离尚未验证。
 - **Redshift 边界**：输出在约 `21.1` 亮度以上会饱和，因此标定点都控制在饱和区以下；Redshift 采用每帧独立 `Render.exe` 进程渲染，避免多帧 OptiX RT reset 导致的灯光状态异常。
 - **Dome、面光模式与几何标定（2026-12-23）**：Dome 白/彩色常量相对 Arnold 差 ≤0.037%、指定 8k HDRI 差 ≤0.313%，全部使用 `factor=1.0` 原始有效强度 profile；Redshift Shader 模式忽略 `exposure0`，Texture 模式应用它（曝光 ±1 时比值 4×）。Arnold `normalize=false` 测得 `k=4.0, p=1`；V-Ray `units=1..4` 测得 `k=6.377634…/0.008014286…/4355.871…/5.473849…`、`p=0/1/0/1`，5×5 cm real_cm 最大误差 ≤0.157%。几何扫描（1–16 cm²、4–16 cm、0–75°）给出 Redshift 相对 Arnold ≤0.012 pp、V-Ray 角度残差最大约 1.07 pp；近场绝对响应仍随尺寸/距离/角度变化。详见 [Dome、面光模式与几何标定](dome-area-calibration/README_zh.md)。
+- **RenderMan 28.0 / Maya 2027（2026-12-24，合并命名空间 + 补测闭环）**：标定 `g_R=0.003741831806222641`（拟合最大残差 `1.6976e-7`）；历史 `k=1.0358568736784475` 吸收了 Arnold 物理边长 2× vs PxrRectLight 1×；归一化常数 `C_R/C_A=1.0000717286853` 与 default `4.0002869147412`/参考 cm² 现均实测/验证（default `previous_status=derived_unverified`）。已有 40 次研究渲染离线重分析：真实尺寸 `+24.9863%` -> 受控 `−0.0261%`，实景 A–D `+44.2503%` -> 受控 `0.0190%`，几何数值残差 `≤0.0073%`。补测闭环 36 新帧（不重复原 40 帧）：真实尺寸 formal 归一化与 default 多面积各自最大绝对 `0.0332%`（default 与 normalized 差 `0.0%`），修正几何扫描归一化/default 最大绝对 `0.00665%`/`0.00664%`（16 帧），正式实景 A–D 最大绝对 `0.0262%`（Pearson `≥0.9997`）；全部 36 条日志观测 20 线程并通过预检/XY×2/Z=1/回读审计。Dome 常量差 ≤`0.0004%`、HDRI 差 `0.2702%`、基线 `-90°`。旧命令不会隐式选择 opt-in RenderMan，需显式 `--renderers renderman`。详见 [RenderMan 支持](renderman/README_zh.md) 与 [新渲染器接入与验收指南](RENDERER_ACCEPTANCE_zh.md)。
 
 ## 快速开始
 

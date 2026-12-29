@@ -17,6 +17,7 @@ if ROOT not in sys.path:
 
 from light_lab.cases import VALIDATION_LEVELS  # noqa: E402
 from light_lab.model import params_for_arnold_equivalent  # noqa: E402
+from light_lab.curated_store import merge_case_list  # noqa: E402
 
 
 def main():
@@ -51,13 +52,9 @@ def main():
             "light_scale": 1.0,
         })
     out_path = os.path.join(ROOT, "data", "validation_cases.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    tmp = out_path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as handle:
-        json.dump(cases, handle, indent=2, ensure_ascii=True)
-        handle.write("\n")
-    os.replace(tmp, out_path)
-    print("WROTE %s (%d cases)" % (out_path, len(cases)))
+    merged = merge_case_list(
+        out_path, cases, managed_renderers=("arnold", "redshift", "vray"))
+    print("WROTE %s (%d generated, %d total)" % (out_path, len(cases), len(merged)))
     return 0
 
 

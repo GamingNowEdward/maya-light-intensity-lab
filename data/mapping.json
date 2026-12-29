@@ -135,5 +135,57 @@
       "free_law_rms_ln_residual": 5.835003253762353e-05,
       "free_law_max_abs_rel_residual": 0.00011024139803406108
     }
+  },
+  "renderers": {
+    "renderman": {
+      "schema": "maya_light_lab_renderman_mapping_v1",
+      "source": "calibration_fit.json#per_renderer.renderman",
+      "reference_area_cm2": 1.0,
+      "size_mapping": {
+        "reference_convention": "arnold_aiAreaLight_normalize_true_transform_scale",
+        "target_convention": "PxrRectLight_physical_side_equals_xy_transform_scale",
+        "scale_multiplier": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "reference_area_to_physical_area_factor": 4.0,
+        "reference_area_definition": "Nominal rectangular light area from source Arnold transform scales (width_cm * height_cm).",
+        "physical_area_definition": "Actual PxrRectLight emitting area after applying the xy scale multiplier: reference_area_cm2 * 4.",
+        "basis": "Paired Maya 2027 / RenderMan 28 lab, real_cm, geometry sweep and real-scene measurements plus Lambert kernel integration: historical Arnold aiAreaLight physical edge = 2 x transform scale; PxrRectLight physical edge = 1 x transform scale.",
+        "status": "measured"
+      },
+      "scales": {
+        "default": {
+          "arnold_per_effective": 4.0002869147411975,
+          "area_power": 1,
+          "area_basis": "reference_area_cm2",
+          "base_normalized_constant": 1.0000717286852994,
+          "reference_area_to_physical_area_factor": 4.0,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "validation_status": "validated_by_size_aligned_default_real_cm_8_shapes_and_geometry_8_conditions",
+          "previous_status": "derived_unverified",
+          "legacy_factor": 1.0358568736784475,
+          "legacy_arnold_per_effective": 1.0358568736784475,
+          "run_id": "renderman_calibration_default"
+        },
+        "normalized": {
+          "arnold_per_effective": 1.0000717286852994,
+          "area_power": 0,
+          "area_basis": "none",
+          "base_normalized_constant": 1.0000717286852994,
+          "reference_area_to_physical_area_factor": 4.0,
+          "measurement_status": "measured_validated",
+          "directly_validated": true,
+          "validation_status": "validated_by_controlled_source_exposure_and_formal_exposure_size_aligned_real_cm_real_scene_and_geometry_renders",
+          "legacy_factor": 1.0358568736784475,
+          "legacy_arnold_per_effective": 1.0358568736784475,
+          "run_id": "renderman_calibration_normalized"
+        }
+      },
+      "legacy_factor": 1.0358568736784475,
+      "notes": "Normalized conversion is size-aligned (xy transform scale x2, z unchanged) and validated by controlled source-exposure and formal-exposure renders; Default areaNormalize=False size-aligned conversion is measured/validated across 8 real_cm areas and 8 geometry-sweep conditions with reference area mapping x4 applied once (xy scale x2, z unchanged)."
+    }
   }
 }

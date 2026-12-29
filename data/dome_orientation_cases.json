@@ -88,5 +88,35 @@
     "intensity": 1.0,
     "exposure": 0.0,
     "yaw_world_degrees": 30.0
+  },
+  {
+    "id": "ori_renderman_yaw0",
+    "renderer": "renderman",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 0.0
+  },
+  {
+    "id": "ori_renderman_yaw30",
+    "renderer": "renderman",
+    "role": "dome_orientation",
+    "scene_kind": "orientation",
+    "material": "hdri",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intensity": 1.0,
+    "exposure": 0.0,
+    "yaw_world_degrees": 30.0
   }
 ]

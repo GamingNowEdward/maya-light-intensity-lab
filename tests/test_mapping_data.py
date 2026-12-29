@@ -82,7 +82,8 @@ class MappingDataTests(unittest.TestCase):
         cal = [r for r in rows if r["role"] == "calibration" and float(r["light_scale"]) == 1.0]
         self.assertEqual(len(cal), 26)
         constants = load_mapping()["constants"]
-        for renderer in RENDERERS:
+        legacy_renderers = ("arnold", "redshift", "vray")
+        for renderer in legacy_renderers:
             recs = [r for r in cal if r["renderer"] == renderer]
             js = [float(r["native_effective"]) for r in recs]
             ys = [float(r["mean_luma"]) for r in recs]
